@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gray Zone Warfare - Hideout Checkliste</title>
+  <meta name="description" content="Material-Checkliste für den Hideout-Ausbau in Gray Zone Warfare 0.5 Rogue Ops.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Light Mode - Feldhandbuch, kühles Khaki */
+      --bg: #e2e4dc;
+      --surface: #f1f2ec;
+      --surface-2: #d9dcd1;
+      --fg: #1b211a;
+      --muted: #5c6459;
+      --line: #c2c6b8;
+      --accent: #8a5712;
+      --accent-soft: #e8d9bd;
+      --ok: #3c6b38;
+      --warn: #8b3b26;
+
+      --font-display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+      --font-body: "Barlow", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode - taktisches HUD */
+      --bg: #14170f;
+      --surface: #1d2118;
+      --surface-2: #262b20;
+      --fg: #e7e9df;
+      --muted: #99a18f;
+      --line: #333a2b;
+      --accent: #dda23c;
+      --accent-soft: #35301d;
+      --ok: #86b56e;
+      --warn: #dd8a63;
+
+      color-scheme: dark;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px 56px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      text-wrap: balance;
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 700;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(1.35rem, 3.4vw, 1.8rem);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Kopfbereich */
+    header.page {
+      padding: 40px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    header.page .lede {
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gate {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 2px;
+    }
+
+    .gate b {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    button {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--fg);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    /* Fortschrittsleiste */
+    .tally {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin: 0 -16px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 22px;
+    }
+
+    .tally .stat {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+
+    .tally .num {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tally .lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .bar {
+      flex: 1 1 140px;
+      min-width: 100px;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      transition: width 0.2s;
+    }
+
+    /* Abschnitte */
+    section {
+      padding: 34px 0 0;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .sec-head .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 70ch;
+    }
+
+    /* Materialkarten */
+    .mats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(216px, 1fr));
+      gap: 8px;
+    }
+
+    .mat {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4px 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--line);
+      border-radius: 2px;
+      padding: 9px 10px;
+      min-width: 0;
+    }
+
+    .mat.done { border-left-color: var(--ok); }
+    .mat.part { border-left-color: var(--accent); }
+
+    .mat .nm {
+      grid-column: 1;
+      grid-row: 1;
+      font-weight: 500;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .mat .cat {
+      grid-column: 1;
+      grid-row: 2;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .mat .ctrl {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mat .cnt {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-width: 3.6em;
+      text-align: center;
+    }
+
+    .mat .cnt .of {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .mat button {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    /* Räume und Stationen */
+    .room {
+      margin-bottom: 26px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .room > header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .room > header .sub {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .station {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px 12px;
+      padding: 13px 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .station:first-of-type { border-top: 0; }
+    .station.built { background: var(--accent-soft); }
+
+    .station input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .station .body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .station .ttl {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 9px;
+      cursor: pointer;
+    }
+
+    .station .ttl .dev {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .station .fx {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .station .fx .pre { color: var(--warn); }
+
+    .cost {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 3px 7px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--bg);
+      white-space: nowrap;
+    }
+
+    .chip.have {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    /* Tabellen */
+    .tw {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--surface);
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    td.mono {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    td .dev-note {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .callout {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .callout .hd {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .callout p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Fundorte */
+    ul.spots {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    ul.spots li {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-left: 13px;
+      border-left: 2px solid var(--line);
+    }
+
+    ul.spots .tagc {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    ul.spots .what { font-weight: 500; }
+
+    ul.spots .where {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    footer.page {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    footer.page p,
+    footer.page li {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer.page a { color: var(--accent); }
+
+    footer.page ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="page">
+    <span class="eyebrow" id="eyebrow">Gray Zone Warfare 0.5 &middot; Rogue Ops</span>
+    <h1 id="h-title">Hideout-Ausbau</h1>
+    <p class="lede" id="h-lede"></p>
+    <div class="toolbar">
+      <button type="button" class="lang-toggle" onclick="toggleLanguage()">🌐 English</button>
+      <button type="button" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+      <button type="button" onclick="resetData()" id="btn-reset">🔄 Zurücksetzen</button>
+    </div>
+    <div class="gates" id="gates"></div>
+  </header>
+
+  <div class="tally">
+    <div class="stat"><span class="num" id="t-parts">0</span><span class="lbl" id="t-parts-lbl"></span></div>
+    <div class="bar"><i id="t-bar"></i></div>
+    <div class="stat"><span class="num" id="t-stations">0</span><span class="lbl" id="t-stations-lbl"></span></div>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <h2 id="s1-h"></h2>
+      <p class="note" id="s1-note"></p>
+    </div>
+    <div class="mats" id="mats"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 id="s2-h"></h2>
+      <p class="note" id="s2-note"></p>
+    </div>
+    <div id="rooms"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 id="s3-h"></h2>
+      <p class="note" id="s3-note"></p>
+    </div>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th id="th-station"></th>
+            <th id="th-level"></th>
+            <th id="th-material"></th>
+            <th id="th-money"></th>
+          </tr>
+        </thead>
+        <tbody id="tiers"></tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="hd" id="co-h"></span>
+      <p id="co-p1"></p>
+      <p id="co-p2"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 id="s4-h"></h2>
+      <p class="note" id="s4-note"></p>
+    </div>
+    <ul class="spots" id="spots"></ul>
+  </section>
+
+  <footer class="page">
+    <p id="f-reliability"></p>
+    <ul id="f-sources"></ul>
+    <p id="f-note"></p>
+  </footer>
+
+</div>
+
+<script>
+  // Übersetzungen
+  const translations = {
+    de: {
+      title: 'Hideout-Ausbau',
+      lede: 'Alle Materialien für die zwölf Stationen auf Stufe 1 — zusammengerechnet als Einkaufsliste und einzeln pro Station. Zähler und Häkchen bleiben im Browser gespeichert.',
+      gates: [
+        ['Freischaltung: ', 'Lab Rat 2', ' + ', 'Artisan 2'],
+        ['Schmuggel-Aufträge: ', 'Banshee 3'],
+        ['Vierter Raum: ', 'noch gesperrt']
+      ],
+      partsLbl: 'von 52 Teilen',
+      stationsLbl: 'von 12 Stationen gebaut',
+      s1h: 'Einkaufsliste Stufe 1',
+      s1note: 'Die Summe über alle zwölf Stationen: 28 verschiedene Materialien, 52 Teile. Stufe-1-Bauten kosten ausschließlich Material, kein Geld.',
+      s2h: 'Stationen und Baureihenfolge',
+      s2note: 'Einige Stationen setzen die Kapazität einer anderen voraus — die steht jeweils in Rot dabei. Der Generator liefert den Strom für alles Weitere und gehört deshalb zuerst gebaut.',
+      s3h: 'Stufe 2 und 3',
+      s3note: 'Hier ist der öffentliche Wissensstand lückenhaft. Für die meisten Stationen sind die höheren Stufen nirgends dokumentiert, die Spiele-Wikis führen sie noch als Platzhalter. Was belegt ist:',
+      s4h: 'Woher das Zeug kommt',
+      s4note: 'Die Spawns sind größtenteils zufällig und teilen sich gemeinsame Pools. Eine Ortsangabe ist deshalb eine Wahrscheinlichkeit, keine Garantie.',
+      thStation: 'Station',
+      thLevel: 'Stufe',
+      thMaterial: 'Material',
+      thMoney: 'Geld',
+      coH: 'Was du auf Stufe 3 einplanen solltest',
+      coP1: 'Ab Stufe 3 kommt zum Material Geld dazu, nach Spielerberichten grob $30.000 bis $45.000 pro Station. Namentlich bekannt sind der Multiple Burner Array mit $40.000 und ein Stainless Steel Tank mit $45.000 — bei letzterem ist offen, zu welcher Station und Stufe er gehört.',
+      coP2: 'Zwei gemeldete Eigenheiten: Die Karte des Cooling Fan springt von Stufe 1 direkt auf Stufe 3, und manche Karten zeigen ihr Rezept erst, wenn die vorhergehende Station steht. Beides ist Community-Bericht, nicht bestätigt.',
+      reliability: 'Belastbarkeit der Zahlen: Die Stufe-1-Kosten stimmen über vier unabhängige Guides hinweg überein. Sie stammen aber aus Community-Quellen, nicht aus offiziellen Patch Notes — prüf sie im Zweifel an der Baumaske im Spiel nach, besonders nach einem Hotfix. Stand: Update 0.5 Rogue Ops vom 22. Oktober 2026, Hotfix 0.5.0.2.',
+      footerNote: 'Speichert den Fortschritt lokal im Browser (localStorage). Nichts wird hochgeladen, und auf einem anderen Gerät fängst du bei null an.',
+      reset: '🔄 Zurücksetzen',
+      resetConfirm: 'Wirklich alle Zähler und Häkchen zurücksetzen?',
+      langButton: '🌐 English',
+      themeDark: '🌙 Dark Mode',
+      themeLight: '☀️ Light Mode',
+      cats: { struct: 'Bau', mech: 'Mechanik', chem: 'Chemie', elec: 'Elektronik', tool: 'Werkzeug' },
+      tags: { main: 'Hauptquelle', confirmed: 'Bestätigt', reported: 'Gemeldet', nofixed: 'Kein fester Spawn', pc: 'PC-Teile' }
+    },
+    en: {
+      title: 'Hideout Build-Out',
+      lede: 'Every material for all twelve level 1 stations — summed up as a shopping list and broken down per station. Counters and checkmarks are kept in your browser.',
+      gates: [
+        ['Unlock: ', 'Lab Rat 2', ' + ', 'Artisan 2'],
+        ['Smuggling tasks: ', 'Banshee 3'],
+        ['Fourth room: ', 'still locked']
+      ],
+      partsLbl: 'of 52 parts',
+      stationsLbl: 'of 12 stations built',
+      s1h: 'Shopping List, Level 1',
+      s1note: 'The sum across all twelve stations: 28 different materials, 52 parts. Level 1 builds cost materials only, no cash.',
+      s2h: 'Stations and Build Order',
+      s2note: 'Some stations require capacity from another one — shown in red below. The generator powers everything else, so build it first.',
+      s3h: 'Level 2 and 3',
+      s3note: 'Public knowledge is patchy here. For most stations the higher levels are documented nowhere, and the game wikis still list them as placeholders. What is backed up:',
+      s4h: 'Where the Stuff Comes From',
+      s4note: 'Spawns are largely random and draw from shared pools. A location is therefore a probability, not a guarantee.',
+      thStation: 'Station',
+      thLevel: 'Level',
+      thMaterial: 'Materials',
+      thMoney: 'Cash',
+      coH: 'What to Budget for at Level 3',
+      coP1: 'From level 3 on, cash is added on top of materials — player reports put it at roughly $30,000 to $45,000 per station. Two are known by name: the Multiple Burner Array at $40,000 and a Stainless Steel Tank at $45,000, though it is unclear which station and level the latter belongs to.',
+      coP2: 'Two reported quirks: the Cooling Fan card jumps from level 1 straight to level 3, and some cards only reveal their recipe once the preceding station is built. Both are community reports, not confirmed.',
+      reliability: 'How solid these numbers are: the level 1 costs agree across four independent guides. They come from community sources rather than official patch notes, so check them against the in-game build screen if in doubt, especially after a hotfix. As of update 0.5 Rogue Ops, released 22 October 2026, hotfix 0.5.0.2.',
+      footerNote: 'Progress is stored locally in your browser (localStorage). Nothing is uploaded, and on another device you start from zero.',
+      reset: '🔄 Reset',
+      resetConfirm: 'Really reset all counters and checkmarks?',
+      langButton: '🌐 Deutsch',
+      themeDark: '🌙 Dark Mode',
+      themeLight: '☀️ Light Mode',
+      cats: { struct: 'Structural', mech: 'Mechanical', chem: 'Chemical', elec: 'Electronic', tool: 'Tools' },
+      tags: { main: 'Main source', confirmed: 'Confirmed', reported: 'Reported', nofixed: 'No fixed spawn', pc: 'PC parts' }
+    }
+  };
+
+  let currentLanguage = 'de';
+
+  function t(key) {
+    return translations[currentLanguage][key];
+  }
+
+  // Materialien. Die Namen bleiben englisch, so heißen sie im Spiel.
+  const MAT = {
+    steel:      { name: 'Steel', cat: 'struct' },
+    wood:       { name: 'Wood', cat: 'struct' },
+    constr:     { name: 'Construction Material', cat: 'struct' },
+    copper:     { name: 'Copper', cat: 'struct' },
+    glass:      { name: 'Glass', cat: 'chem' },
+    fabrics:    { name: 'Fabrics', cat: 'chem' },
+    plastics:   { name: 'Plastics', cat: 'chem' },
+    silicone:   { name: 'Silicone Sealant', cat: 'chem' },
+    flask:      { name: 'Laboratory Flask', cat: 'chem' },
+    electrode:  { name: 'Complex Glass Electrode', cat: 'chem' },
+    mparts:     { name: 'Mechanical Parts', cat: 'mech' },
+    pparts:     { name: 'Plumbing Parts', cat: 'mech' },
+    motoroil:   { name: 'Motor Oil', cat: 'mech' },
+    dynamo:     { name: 'Dynamo', cat: 'mech' },
+    indicator:  { name: 'Analog Indicator', cat: 'mech' },
+    eparts:     { name: 'Electrical Parts', cat: 'elec' },
+    circuit:    { name: 'Circuit Board', cat: 'elec' },
+    mobo:       { name: 'Motherboard', cat: 'elec' },
+    gpu:        { name: 'Graphics Card', cat: 'elec' },
+    cpu:        { name: 'CPU', cat: 'elec' },
+    ram:        { name: 'RAM', cat: 'elec' },
+    psu:        { name: 'Power Supply', cat: 'elec' },
+    pcfan:      { name: 'PC Fan', cat: 'elec' },
+    civsw:      { name: 'Civilian Software', cat: 'elec' },
+    milsw:      { name: 'Military Software', cat: 'elec' },
+    toolset:    { name: 'Tool Set', cat: 'tool' },
+    solder:     { name: 'Soldering Iron', cat: 'tool' },
+    multimeter: { name: 'Multimeter', cat: 'tool' }
+  };
+
+  // Räume, Stationen und ihre Baukosten auf Stufe 1
+  const ROOMS = [
+    {
+      name: 'Utility Room',
+      sub: {
+        de: 'Von Anfang an verfügbar · liefert den Strom für alles Weitere',
+        en: 'Available from the start · powers everything else'
+      },
+      stations: [
+        { key: 'generator', name: 'Generator', dev: 'Two-Stroke Engine', fx: '+9 kW Available Power',
+          cost: { steel: 1, mparts: 1, motoroil: 1, dynamo: 1 } }
+      ]
+    },
+    {
+      name: 'Laboratory',
+      sub: {
+        de: 'Heizen, filtern, analysieren — die Chemie-Kette',
+        en: 'Heating, filtering, analysing — the chemistry chain'
+      },
+      stations: [
+        { key: 'heat', name: 'Heat Source', dev: 'Open Fire Pit', fx: '+1 Heat Control',
+          cost: { steel: 3, constr: 2, wood: 1 } },
+        { key: 'extraction', name: 'Extraction Vessel', dev: 'Oil Tank', fx: '+2 Extraction & Reaction',
+          pre: { de: 'braucht +1 Heat Control', en: 'requires +1 Heat Control' },
+          cost: { steel: 1, copper: 1, pparts: 1, indicator: 1 } },
+        { key: 'reaction', name: 'Reaction Vessel', dev: 'Plastic Drums', fx: '+1 Extraction & Reaction',
+          cost: { plastics: 2, constr: 1, silicone: 1 } },
+        { key: 'filtration', name: 'Filtration', dev: 'Cloth Sheet Filter', fx: '+1 Filtration & Processing',
+          pre: { de: 'braucht +1 Extraction & Reaction', en: 'requires +1 Extraction & Reaction' },
+          cost: { wood: 2, fabrics: 4 } },
+        { key: 'glassware', name: 'Glassware', dev: 'Basic Glass Set', fx: '+1 Analysis & Precision',
+          cost: { glass: 1, plastics: 1, flask: 1 } },
+        { key: 'analysis', name: 'Analysis', dev: 'PH Meter', fx: '+3 Analysis & Precision',
+          pre: { de: 'braucht +1 Analysis & Precision', en: 'requires +1 Analysis & Precision' },
+          cost: { plastics: 2, eparts: 1, circuit: 1, electrode: 1 } }
+      ]
+    },
+    {
+      name: 'Electronics Workshop',
+      sub: {
+        de: 'Militärelektronik zerlegen und neu aufbauen',
+        en: 'Stripping and rebuilding military electronics'
+      },
+      stations: [
+        { key: 'hardware', name: 'Hardware', dev: 'Scavenged PC Rig', fx: '+1 Compute Capacity',
+          cost: { mobo: 1, gpu: 1, cpu: 1, pcfan: 1, ram: 1, psu: 1 } },
+        { key: 'software', name: 'Software', dev: 'Leaked Military Firmware', fx: '+2 Compute Capacity',
+          pre: { de: 'braucht Compute Capacity', en: 'requires Compute Capacity' },
+          cost: { civsw: 3, milsw: 1 } },
+        { key: 'micro', name: 'Micro Electronics', dev: 'Basic Electronics Bench', fx: '+1 Electronics Capability',
+          cost: { solder: 1, multimeter: 1, toolset: 1, psu: 1, wood: 1 } },
+        { key: 'machine', name: 'Machine Tools', dev: 'Manual Tooling Rig', fx: '+1 Mechanical Engineering',
+          cost: { wood: 1, steel: 1, toolset: 1 } },
+        { key: 'storage', name: 'Storage Equipment', dev: 'Salvaged Wooden Crate', fx: '+1 Storage Capacity',
+          cost: { wood: 1, mparts: 1 } }
+      ]
+    }
+  ];
+
+  // Belegte Stufe-2- und Stufe-3-Rezepte
+  const TIERS = [
+    { station: 'Generator', level: 2, mats: '2 Steel, 2 Mechanical Parts, 1 Motor Oil, 1 Dynamo, 1 Plumbing Parts, 1 Electrical Parts', cash: '—' },
+    { station: 'Heat Source', level: 2, mats: '4 Steel, 2 Plumbing Parts, 3 Construction Material, 1 Burner Head', cash: '—' },
+    { station: 'Heat Source', dev: 'Multiple Burner Array', level: 3, mats: '10 Steel, 5 Plumbing Parts, 5 Construction Material, 2 Burner Head, 2 Mechanical Parts', cash: '$40.000' },
+    { station: 'Reaction Vessel', level: 2, mats: '4 Steel, 2 Chemicals, 1 Zinc Electrode', cash: '—' },
+    { station: 'Hardware', level: 2, mats: '1 Motherboard, 1 Graphics Card, 1 CPU, 2 Plumbing Parts, 3 RAM, 1 Power Supply', cash: '—' },
+    { station: 'Hardware', level: 3, mats: '1 Motherboard, 1 Server CPU, 5 Electrical Parts, 4 RAM, 1 Power Supply', cash: '$45.000' }
+  ];
+
+  // Fundorte
+  const SPOTS = [
+    {
+      tag: 'main',
+      what: { de: 'Blaue Building Materials Crate', en: 'Blue Building Materials Crate' },
+      where: {
+        de: 'Längliche Holzkisten mit blauer Farbe an beiden Seiten, auf der Karte als „Building Material Crate" beschriftet. Das Spiel kennzeichnet den Inhalt ausdrücklich als nützlich für Bau und Ausbau der Hideout-Stationen. Bekannte Standorte: Baustelle bei 150,168 östlich von Crimson Shield · Military Warehouse bei 137,151 · Zementfabrik in Tiger Bay · Supply Yard und Offices in Northern Reach · Small Marketplace · Schuppen hinter dem alten Flugfeld-Eingang in Fort Narith (145-126). Der Inhalt schwankt stark von Kiste zu Kiste.',
+        en: 'Rectangular wooden crates with blue paint on both sides, labelled "Building Material Crate" on the map. The game marks the contents as useful for building and upgrading hideout stations. Known spots: construction site at 150,168 east of Crimson Shield · Military Warehouse at 137,151 · cement factory in Tiger Bay · Supply Yard and Offices at Northern Reach · Small Marketplace · shack past the old Airfield Entrance at Fort Narith (145-126). Contents vary a lot from crate to crate.'
+      }
+    },
+    {
+      tag: 'confirmed',
+      what: { de: 'Wood', en: 'Wood' },
+      where: {
+        de: 'Sawmill — laut Wiki ein fester Spawn, im Balance-Pass zum Start ausdrücklich ergänzt.',
+        en: 'Sawmill — a fixed spawn according to the wiki, explicitly added in the launch balance pass.'
+      }
+    },
+    {
+      tag: 'reported',
+      what: { de: 'Fine Metal Mesh', en: 'Fine Metal Mesh' },
+      where: {
+        de: 'Zementfabrik Tiger Bay, am Boden links vom Schuppen mit der mechanischen Codetür. Schuppen in Fort Narith sollen ebenfalls gute Chancen haben.',
+        en: "Tiger Bay cement factory, on the ground left of the shack with the mechanical code door. Sheds at Fort Narith are also said to have good odds."
+      }
+    },
+    {
+      tag: 'reported',
+      what: { de: 'Refrigerant', en: 'Refrigerant' },
+      where: {
+        de: 'Regal am Proben-Kühlschrank in Hunters Paradise.',
+        en: 'Shelf by the sample fridge in Hunters Paradise.'
+      }
+    },
+    {
+      tag: 'nofixed',
+      what: { de: 'Dynamo, Motor Oil, Plastics, Refrigerant', en: 'Dynamo, Motor Oil, Plastics, Refrigerant' },
+      where: {
+        de: 'Laut Wiki ohne festen Fundort. Dynamos kommen über Industriecontainer herein, eine andere Quelle nennt Wartungsregale und Mitarbeiterbereiche. Hier hilft nur Masse an durchsuchten Containern.',
+        en: 'No fixed spawn according to the wiki. Dynamos arrive through industrial containers; another source points to maintenance shelves and employee areas. Volume of containers searched is what helps here.'
+      }
+    },
+    {
+      tag: 'pc',
+      what: { de: 'Motherboard, GPU, CPU, RAM, Power Supply, PC Fan', en: 'Motherboard, GPU, CPU, RAM, Power Supply, PC Fan' },
+      where: {
+        de: 'Zivile, saubere Orte — Büros und Wohnbereiche. Dazu kommt Disassembly: militärische Elektronik im Hideout zerlegen, je 12 Stunden pro Gerät, läuft auch offline weiter. Die Ausbeute landet im Lager der Electronics Workshop.',
+        en: 'Clean civilian locations — offices and living areas. Plus disassembly: break down military electronics in the hideout, 12 hours per device, and it keeps running while you are offline. The output lands in the Electronics Workshop storage.'
+      }
+    }
+  ];
+
+  const SOURCES = [
+    ['GZW Wiki — Hideout Guide & Build Order', 'https://grayzonewarfaregame.wiki/hideout/hideout-guide/'],
+    ['GZW Wiki — Materials & Spawns', 'https://grayzonewarfaregame.wiki/hideout/materials/'],
+    ['games.gg — Rooms, Stations and Build Order', 'https://games.gg/gray-zone-warfare/guides/hideout-rooms-stations-build-order/'],
+    ['Games Horizon — The Ultimate Hideout Guide', 'https://gameshorizon.com/guides/gray-zone-warfare-0-5-hideout-guide/'],
+    ['Fandom Wiki — Hideout (Stufe 2/3, teilweise)', 'https://gray-zone-warfare.fandom.com/wiki/Hideout']
+  ];
+
+  // Die Einkaufsliste wird aus den Stationen gerechnet, damit beide nie auseinanderlaufen.
+  const NEED = {};
+  const ALL_STATIONS = [];
+  ROOMS.forEach(room => room.stations.forEach(st => {
+    ALL_STATIONS.push(st);
+    Object.entries(st.cost).forEach(([m, q]) => { NEED[m] = (NEED[m] || 0) + q; });
+  }));
+  const MAT_KEYS = Object.keys(MAT).filter(k => NEED[k]);
+  const TOTAL_PARTS = Object.values(NEED).reduce((a, b) => a + b, 0);
+
+  let state = { have: {}, built: {} };
+
+  function $(id) { return document.getElementById(id); }
+
+  // Aufbau der Oberfläche
+  function buildMats() {
+    const box = $('mats');
+    box.innerHTML = '';
+    MAT_KEYS.forEach(k => {
+      const el = document.createElement('div');
+      el.className = 'mat';
+      el.dataset.mat = k;
+      el.innerHTML =
+        '<span class="nm"></span>' +
+        '<span class="cat"></span>' +
+        '<span class="ctrl">' +
+          '<button type="button" data-step="-1" aria-label="-">&minus;</button>' +
+          '<span class="cnt"></span>' +
+          '<button type="button" data-step="1" aria-label="+">+</button>' +
+        '</span>';
+      el.querySelector('.nm').textContent = MAT[k].name;
+      el.querySelector('.cat').textContent = t('cats')[MAT[k].cat];
+      box.appendChild(el);
+    });
+  }
+
+  function buildRooms() {
+    const box = $('rooms');
+    box.innerHTML = '';
+    ROOMS.forEach(room => {
+      const card = document.createElement('div');
+      card.className = 'room';
+
+      const hd = document.createElement('header');
+      hd.innerHTML = '<h3></h3><span class="sub"></span>';
+      hd.querySelector('h3').textContent = room.name;
+      hd.querySelector('.sub').textContent = room.sub[currentLanguage];
+      card.appendChild(hd);
+
+      room.stations.forEach(st => {
+        const row = document.createElement('div');
+        row.className = 'station';
+        row.dataset.station = st.key;
+        const cid = 'st-' + st.key;
+        row.innerHTML =
+          '<input type="checkbox" id="' + cid + '">' +
+          '<div class="body">' +
+            '<label class="ttl" for="' + cid + '"><strong></strong><span class="dev"></span></label>' +
+            '<span class="fx"></span>' +
+            '<div class="cost"></div>' +
+          '</div>';
+        row.querySelector('strong').textContent = st.name;
+        row.querySelector('.dev').textContent = st.dev;
+
+        const fx = row.querySelector('.fx');
+        fx.textContent = st.fx;
+        if (st.pre) {
+          const pre = document.createElement('span');
+          pre.className = 'pre';
+          pre.textContent = ' · ' + st.pre[currentLanguage];
+          fx.appendChild(pre);
+        }
+
+        const cost = row.querySelector('.cost');
+        Object.entries(st.cost).forEach(([m, q]) => {
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.dataset.mat = m;
+          chip.innerHTML = '<b>' + q + '&times;</b> ';
+          chip.appendChild(document.createTextNode(MAT[m].name));
+          cost.appendChild(chip);
+        });
+
+        card.appendChild(row);
+      });
+
+      box.appendChild(card);
+    });
+  }
+
+  function buildTiers() {
+    const body = $('tiers');
+    body.innerHTML = '';
+    TIERS.forEach(row => {
+      const tr = document.createElement('tr');
+      const station = document.createElement('td');
+      station.textContent = row.station;
+      if (row.dev) {
+        const note = document.createElement('div');
+        note.className = 'dev-note';
+        note.textContent = row.dev;
+        station.appendChild(note);
+      }
+      const level = document.createElement('td');
+      level.textContent = row.level;
+      const mats = document.createElement('td');
+      mats.className = 'mono';
+      mats.textContent = row.mats;
+      const cash = document.createElement('td');
+      cash.className = 'mono';
+      cash.textContent = row.cash;
+      tr.append(station, level, mats, cash);
+      body.appendChild(tr);
+    });
+  }
+
+  function buildSpots() {
+    const box = $('spots');
+    box.innerHTML = '';
+    SPOTS.forEach(spot => {
+      const li = document.createElement('li');
+      const tag = document.createElement('span');
+      tag.className = 'tagc';
+      tag.textContent = t('tags')[spot.tag];
+      const what = document.createElement('span');
+      what.className = 'what';
+      what.textContent = spot.what[currentLanguage];
+      const where = document.createElement('span');
+      where.className = 'where';
+      where.textContent = spot.where[currentLanguage];
+      li.append(tag, what, where);
+      box.appendChild(li);
+    });
+  }
+
+  function buildGates() {
+    const box = $('gates');
+    box.innerHTML = '';
+    t('gates').forEach(parts => {
+      const el = document.createElement('span');
+      el.className = 'gate';
+      parts.forEach((part, i) => {
+        if (i % 2 === 1) {
+          const b = document.createElement('b');
+          b.textContent = part;
+          el.appendChild(b);
+        } else {
+          el.appendChild(document.createTextNode(part));
+        }
+      });
+      box.appendChild(el);
+    });
+  }
+
+  function buildSources() {
+    const box = $('f-sources');
+    box.innerHTML = '';
+    SOURCES.forEach(([label, url]) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = label;
+      li.appendChild(a);
+      box.appendChild(li);
+    });
+  }
+
+  function applyTexts() {
+    document.documentElement.lang = currentLanguage;
+    $('h-title').textContent = t('title');
+    $('h-lede').textContent = t('lede');
+    $('t-parts-lbl').textContent = t('partsLbl');
+    $('t-stations-lbl').textContent = t('stationsLbl');
+    $('s1-h').textContent = t('s1h');
+    $('s1-note').textContent = t('s1note');
+    $('s2-h').textContent = t('s2h');
+    $('s2-note').textContent = t('s2note');
+    $('s3-h').textContent = t('s3h');
+    $('s3-note').textContent = t('s3note');
+    $('s4-h').textContent = t('s4h');
+    $('s4-note').textContent = t('s4note');
+    $('th-station').textContent = t('thStation');
+    $('th-level').textContent = t('thLevel');
+    $('th-material').textContent = t('thMaterial');
+    $('th-money').textContent = t('thMoney');
+    $('co-h').textContent = t('coH');
+    $('co-p1').textContent = t('coP1');
+    $('co-p2').textContent = t('coP2');
+    $('f-reliability').textContent = t('reliability');
+    $('f-note').textContent = t('footerNote');
+    $('btn-reset').textContent = t('reset');
+    document.querySelector('.lang-toggle').textContent = t('langButton');
+    document.title = 'Gray Zone Warfare - ' +
+      (currentLanguage === 'de' ? 'Hideout Checkliste' : 'Hideout Checklist');
+  }
+
+  function updateView() {
+    let parts = 0;
+    MAT_KEYS.forEach(k => {
+      const need = NEED[k];
+      const have = Math.min(state.have[k] || 0, need);
+      parts += have;
+      const el = document.querySelector('.mat[data-mat="' + k + '"]');
+      if (!el) return;
+      el.querySelector('.cnt').innerHTML = have + '<span class="of">/' + need + '</span>';
+      el.classList.toggle('done', have >= need);
+      el.classList.toggle('part', have > 0 && have < need);
+      el.querySelector('[data-step="-1"]').disabled = have === 0;
+      el.querySelector('[data-step="1"]').disabled = have >= need;
+    });
+
+    let built = 0;
+    ALL_STATIONS.forEach(st => {
+      const on = !!state.built[st.key];
+      if (on) built++;
+      const row = document.querySelector('.station[data-station="' + st.key + '"]');
+      if (!row) return;
+      row.querySelector('input').checked = on;
+      row.classList.toggle('built', on);
+      row.querySelectorAll('.chip').forEach(chip => {
+        chip.classList.toggle('have', (state.have[chip.dataset.mat] || 0) >= st.cost[chip.dataset.mat]);
+      });
+    });
+
+    $('t-parts').textContent = parts;
+    $('t-stations').textContent = built;
+    $('t-bar').style.width = Math.round((parts / TOTAL_PARTS) * 100) + '%';
+  }
+
+  // Speichern und Laden
+  function saveData() {
+    try {
+      localStorage.setItem('gzw-hideout-data', JSON.stringify(state));
+    } catch (e) {
+      // Privater Modus oder blockierter Speicher: die Seite funktioniert trotzdem
+    }
+  }
+
+  function loadData() {
+    try {
+      const saved = localStorage.getItem('gzw-hideout-data');
+      if (!saved) return;
+      const parsed = JSON.parse(saved);
+      state = {
+        have: Object.assign({}, parsed.have || {}),
+        built: Object.assign({}, parsed.built || {})
+      };
+    } catch (e) {
+      state = { have: {}, built: {} };
+    }
+  }
+
+  function resetData() {
+    if (confirm(t('resetConfirm'))) {
+      state = { have: {}, built: {} };
+      try { localStorage.removeItem('gzw-hideout-data'); } catch (e) {}
+      updateView();
+    }
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const button = document.querySelector('.theme-toggle');
+    const newTheme = (html.getAttribute('data-theme') || 'light') === 'light' ? 'dark' : 'light';
+
+    html.setAttribute('data-theme', newTheme);
+    button.textContent = newTheme === 'light' ? t('themeDark') : t('themeLight');
+    try { localStorage.setItem('gzw-theme', newTheme); } catch (e) {}
+  }
+
+  function loadTheme() {
+    let saved = 'light';
+    try { saved = localStorage.getItem('gzw-theme') || 'light'; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', saved);
+    document.querySelector('.theme-toggle').textContent = saved === 'light' ? t('themeDark') : t('themeLight');
+  }
+
+  function toggleLanguage() {
+    currentLanguage = currentLanguage === 'de' ? 'en' : 'de';
+    try { localStorage.setItem('gzw-language', currentLanguage); } catch (e) {}
+    renderAll();
+  }
+
+  function renderAll() {
+    applyTexts();
+    buildGates();
+    buildMats();
+    buildRooms();
+    buildTiers();
+    buildSpots();
+    buildSources();
+    loadTheme();
+    updateView();
+  }
+
+  // Ereignisse
+  $('mats').addEventListener('click', ev => {
+    const btn = ev.target.closest('button[data-step]');
+    if (!btn) return;
+    const k = btn.closest('.mat').dataset.mat;
+    const next = Math.max(0, Math.min(NEED[k], (state.have[k] || 0) + Number(btn.dataset.step)));
+    if (next === (state.have[k] || 0)) return;
+    if (next === 0) delete state.have[k]; else state.have[k] = next;
+    updateView();
+    saveData();
+  });
+
+  $('rooms').addEventListener('change', ev => {
+    const cb = ev.target.closest('input[type="checkbox"]');
+    if (!cb) return;
+    const k = cb.closest('.station').dataset.station;
+    if (cb.checked) state.built[k] = true; else delete state.built[k];
+    updateView();
+    saveData();
+  });
+
+  // Initialisierung
+  try { currentLanguage = localStorage.getItem('gzw-language') || 'de'; } catch (e) {}
+  loadData();
+  renderAll();
+</script>
+
+</body>
+</html>
