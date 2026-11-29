@@ -2601,6 +2601,7 @@
       };
       // Früher hatten die seltenen Teile eigene Zähler in einem eigenen
       // Abschnitt. Deren Stand wandert in die normalen Materialzähler.
+      let migriert = Object.keys(state.special).length > 0;
       Object.entries(state.special).forEach(([k, n]) => {
         if (MAT[k]) state.have[k] = Math.max(state.have[k] || 0, n);
       });
@@ -2613,7 +2614,12 @@
         const target = (k === 'storage' ? 'wsstorage' : k) + '-1';
         state.built[target] = true;
         delete state.built[k];
+        migriert = true;
       });
+
+      // Umgeschriebenen Stand gleich festschreiben, damit die alte Form
+      // nicht liegen bleibt und von einer künftigen Fassung übersehen wird
+      if (migriert) saveData();
     } catch (e) {
       state = { have: {}, built: {}, special: {}, recipes: {}, ingredients: {} };
     }
