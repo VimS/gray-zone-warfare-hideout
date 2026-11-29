@@ -21,7 +21,8 @@ An interactive checklist for the materials you need to build out your Hideout in
 - 🌐 **Bilingual** - switch between English and German
 - 🌙 **Dark Mode** - comfortable dark theme
 - 📱 **Responsive** - works on desktop, tablet & mobile
-- ⚡ **Offline** - works without an internet connection
+- ⚡ **Offline** - genuinely self-contained: fonts are in the repo, nothing is fetched from anywhere
+- 🔒 **No cookies, no tracking** - no analytics, no third-party requests, nothing leaves your device
 
 ## 🚀 Usage
 
@@ -84,6 +85,20 @@ The checklist automatically saves your progress in **browser storage (localStora
 ```javascript
 localStorage.getItem('gzw-hideout-data')
 ```
+
+## 🔒 Privacy
+
+The page sets **no cookies**, runs no analytics, and makes no requests to third parties. There is nothing to consent to and no banner to click away.
+
+It stores three keys in your browser's `localStorage` — your progress, your theme and your language — and that is all. Remembering your ticks *is* the point of the page, so this is the strictly necessary kind of storage that needs no consent under GDPR/ePrivacy. The data never leaves your device and is never readable by anyone else.
+
+The three fonts are **self-hosted in `fonts/`** rather than loaded from Google Fonts, so no visitor IP is passed to Google. They are licensed under the SIL Open Font License 1.1; the license texts ship alongside them:
+
+- Saira Condensed - Copyright 2016 The Saira Project Authors (`fonts/OFL-SairaCondensed.txt`)
+- Barlow - Copyright 2017 The Barlow Project Authors (`fonts/OFL-Barlow.txt`)
+- JetBrains Mono - Copyright 2020 The JetBrains Mono Project Authors (`fonts/OFL-JetBrainsMono.txt`)
+
+The only outbound links are the source references in the footer, and those only do anything when you click them. GitHub Pages logs visitor IPs as the host, which is outside this repository's control.
 
 ## 🔧 Development
 

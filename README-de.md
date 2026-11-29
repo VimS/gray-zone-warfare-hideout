@@ -21,7 +21,8 @@ Eine interaktive Checkliste für die Materialien, die du zum Ausbau deines Hideo
 - 🌐 **Zweisprachig** - Deutsch & Englisch Unterstützung
 - 🌙 **Dark Mode** - komfortables dunkles Theme
 - 📱 **Responsive** - funktioniert auf Desktop, Tablet & Mobile
-- ⚡ **Offline** - funktioniert ohne Internetverbindung
+- ⚡ **Offline** - wirklich eigenständig: die Schriften liegen im Repo, es wird nichts nachgeladen
+- 🔒 **Keine Cookies, kein Tracking** - kein Analytics, keine Drittanbieter, nichts verlässt dein Gerät
 
 ## 🚀 Verwendung
 
@@ -84,6 +85,20 @@ Die Checkliste speichert deine Fortschritte automatisch im **Browser-Speicher (l
 ```javascript
 localStorage.getItem('gzw-hideout-data')
 ```
+
+## 🔒 Datenschutz
+
+Die Seite setzt **keine Cookies**, nutzt kein Analytics und ruft keine Drittanbieter auf. Es gibt nichts einzuwilligen und kein Banner wegzuklicken.
+
+Gespeichert werden drei Schlüssel im `localStorage` des Browsers — dein Fortschritt, dein Theme und deine Sprache, mehr nicht. Das Merken der Häkchen *ist* der Zweck der Seite, damit fällt es unter die unbedingt erforderliche Speicherung nach § 25 Abs. 2 TDDDG und braucht keine Einwilligung. Die Daten verlassen dein Gerät nicht und sind für niemanden sonst lesbar.
+
+Die drei Schriften liegen **lokal in `fonts/`** statt bei Google Fonts, es wird also keine Besucher-IP an Google übertragen. Sie stehen unter der SIL Open Font License 1.1, die Lizenztexte liegen daneben:
+
+- Saira Condensed - Copyright 2016 The Saira Project Authors (`fonts/OFL-SairaCondensed.txt`)
+- Barlow - Copyright 2017 The Barlow Project Authors (`fonts/OFL-Barlow.txt`)
+- JetBrains Mono - Copyright 2020 The JetBrains Mono Project Authors (`fonts/OFL-JetBrainsMono.txt`)
+
+Nach außen gehen nur die Quellen-Links im Fuß, und die tun erst etwas, wenn man sie anklickt. GitHub Pages protokolliert als Hoster die Besucher-IPs, darauf hat dieses Repository keinen Einfluss.
 
 ## 🔧 Entwicklung
 
