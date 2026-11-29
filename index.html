@@ -279,11 +279,58 @@
       cursor: default;
     }
 
-    /* Fortschrittsleiste */
-    .tally {
+    /* Sprungnavigation */
+    .pagenav {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin: 0 -16px;
+      padding: 8px 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .pagenav a {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 9px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .pagenav a:hover,
+    .pagenav a:focus-visible { color: var(--fg); border-color: var(--line); }
+    .pagenav a.active { color: var(--accent); border-color: var(--accent); }
+
+    section { scroll-margin-top: 52px; }
+
+    /* Umschalter Stufe 1 / Komplett */
+    .scope {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .scope button.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* Fortschrittsleiste */
+    .tally {
       background: var(--surface);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
@@ -445,18 +492,43 @@
       font-size: 0.85rem;
     }
 
-    .station {
+    .station { border-top: 1px solid var(--line); }
+    .station:first-of-type { border-top: 0; }
+
+    .st-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px 2px;
+    }
+
+    .st-head strong {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.98rem;
+    }
+
+    .st-prog {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .st-prog.full { color: var(--ok); }
+
+    .level {
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 10px 12px;
-      padding: 13px 14px;
-      border-top: 1px solid var(--line);
+      padding: 9px 14px 12px;
     }
 
-    .station:first-of-type { border-top: 0; }
-    .station.built { background: var(--accent-soft); }
+    .level.built { background: var(--accent-soft); }
 
-    .station input[type="checkbox"] {
+    .level input[type="checkbox"] {
       width: 19px;
       height: 19px;
       margin-top: 3px;
@@ -464,14 +536,14 @@
       cursor: pointer;
     }
 
-    .station .body {
+    .lv-body {
       min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
-    .station .ttl {
+    .lv-ttl {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
@@ -479,18 +551,71 @@
       cursor: pointer;
     }
 
-    .station .ttl .dev {
+    .lv-num {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 1px 5px;
+      min-width: 2.2em;
+      text-align: center;
     }
 
-    .station .fx {
+    .lv-ttl strong {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .fx {
       font-size: 0.85rem;
       color: var(--muted);
     }
 
-    .station .fx .pre { color: var(--warn); }
+    .fx .pre { color: var(--warn); }
+
+    /* Rezepte */
+    .recipe {
+      border-top: 1px solid var(--line);
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rc-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 9px;
+    }
+
+    .rc-time {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--accent);
+    }
+
+    .rc-cap,
+    .rc-use {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .rc-cap {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .sub-h {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      margin-top: 28px;
+    }
 
     .cost {
       display: flex;
@@ -784,6 +909,8 @@
     <div class="gates" id="gates"></div>
   </header>
 
+  <nav class="pagenav" id="pagenav" aria-label="Seitennavigation"></nav>
+
   <div class="tally">
     <div class="stat"><span class="num" id="t-parts">0</span><span class="lbl" id="t-parts-lbl"></span></div>
     <div class="bar"><i id="t-bar"></i></div>
@@ -791,15 +918,19 @@
     <div class="stat"><span class="num" id="t-special">0</span><span class="lbl" id="t-special-lbl"></span></div>
   </div>
 
-  <section>
+  <section id="material">
     <div class="sec-head">
       <h2 id="s1-h"></h2>
       <p class="note" id="s1-note"></p>
     </div>
+    <div class="scope" id="scope">
+      <button type="button" data-scope="l1"></button>
+      <button type="button" data-scope="all"></button>
+    </div>
     <div class="mats" id="mats"></div>
   </section>
 
-  <section>
+  <section id="stationen">
     <div class="sec-head">
       <h2 id="s2-h"></h2>
       <p class="note" id="s2-note"></p>
@@ -807,32 +938,29 @@
     <div id="rooms"></div>
   </section>
 
-  <section>
+  <section id="rezepte">
     <div class="sec-head">
       <h2 id="s3-h"></h2>
       <p class="note" id="s3-note"></p>
     </div>
+    <div id="crafting"></div>
+    <h3 class="sub-h" id="dis-h"></h3>
+    <p class="note" id="dis-note"></p>
     <div class="tw">
       <table>
         <thead>
           <tr>
-            <th id="th-station"></th>
-            <th id="th-level"></th>
-            <th id="th-material"></th>
-            <th id="th-money"></th>
+            <th id="th-input"></th>
+            <th id="th-output"></th>
+            <th id="th-time"></th>
           </tr>
         </thead>
-        <tbody id="tiers"></tbody>
+        <tbody id="disasm"></tbody>
       </table>
-    </div>
-    <div class="callout">
-      <span class="hd" id="co-h"></span>
-      <p id="co-p1"></p>
-      <p id="co-p2"></p>
     </div>
   </section>
 
-  <section>
+  <section id="spezial">
     <div class="sec-head">
       <h2 id="s5-h"></h2>
       <p class="note" id="s5-note"></p>
@@ -840,7 +968,7 @@
     <div class="specials" id="specials"></div>
   </section>
 
-  <section>
+  <section id="routen">
     <div class="sec-head">
       <h2 id="s6-h"></h2>
       <p class="note" id="s6-note"></p>
@@ -848,7 +976,7 @@
     <div class="routes" id="routes"></div>
   </section>
 
-  <section>
+  <section id="fundorte">
     <div class="sec-head">
       <h2 id="s4-h"></h2>
       <p class="note" id="s4-note"></p>
@@ -875,15 +1003,27 @@
         ['Schmuggel-Aufträge: ', 'Banshee 3'],
         ['Vierter Raum: ', 'noch gesperrt']
       ],
-      partsLbl: 'von 52 Teilen',
-      stationsLbl: 'von 12 Stationen gebaut',
+      partsLbl: 'von {n} Teilen',
+      stationsLbl: 'von {n} Ausbaustufen',
       specialLbl: 'von {n} Spezialteilen',
-      s1h: 'Einkaufsliste Stufe 1',
-      s1note: 'Die Summe über zwölf Stationen: 28 verschiedene Materialien, 52 Teile. Stufe-1-Bauten kosten ausschließlich Material, kein Geld. Drei weitere Stationen existieren — Laboratory Storage, Ventilation System und RF Sensors — deren Stufe-1-Rezept ist öffentlich noch nicht vollständig dokumentiert.',
-      s2h: 'Stationen und Baureihenfolge',
-      s2note: 'Einige Stationen setzen die Kapazität einer anderen voraus — die steht jeweils in Rot dabei. Der Generator liefert den Strom für alles Weitere und gehört deshalb zuerst gebaut.',
-      s3h: 'Stufe 2 und 3',
-      s3note: 'Hier ist der öffentliche Wissensstand lückenhaft. Für die meisten Stationen sind die höheren Stufen nirgends dokumentiert, die Spiele-Wikis führen sie noch als Platzhalter. Was belegt ist:',
+      nav: ['Material', 'Stationen', 'Rezepte', 'Spezialteile', 'Loot-Routen', 'Fundorte'],
+      scopeL1: 'Stufe 1',
+      scopeAll: 'Komplettausbau',
+      needs: 'braucht',
+      needsCap: 'Braucht',
+      recipesWord: 'Rezepte',
+      oneSource: 'nur eine Quelle',
+      s1h: 'Einkaufsliste',
+      s1note: 'Umschaltbar: nur die erste Stufe aller fünfzehn Stationen, oder der komplette Ausbau über alle Stufen. Die Liste wird aus den Stationsdaten gerechnet, die Zähler gelten für beide Ansichten.',
+      s2h: 'Stationen und Ausbaustufen',
+      s2note: 'Jede Stufe einzeln zum Abhaken. Eine höhere Stufe setzt immer die darunter voraus, zusätzliche Bedingungen stehen in Rot dabei. Nicht jede Station hat drei Stufen — Ventilation springt sogar von 1 auf 3.',
+      s3h: 'Rezepte',
+      s3note: 'Was die Stationen herstellen. Rezepte schalten sich automatisch frei, sobald der Raum genug Kapazitätspunkte liefert — es gibt keinen Rezeptkauf. Die Punkte stammen aus den Stufen, die du oben gebaut hast.',
+      disH: 'Disassembly',
+      disNote: 'Militärelektronik im Hideout zerlegen. Liefert genau die Bauteile, die die Hacking-Tools brauchen, und läuft weiter, während du offline bist. Die Ausbeute landet im Lager der Electronics Workshop.',
+      thInput: 'Gerät',
+      thOutput: 'Ergibt',
+      thTime: 'Dauer',
       s4h: 'Woher das Zeug kommt',
       s4note: 'Die Spawns sind größtenteils zufällig und teilen sich gemeinsame Pools. Eine Ortsangabe ist deshalb eine Wahrscheinlichkeit, keine Garantie.',
       s5h: 'Spezialteile',
@@ -893,14 +1033,7 @@
       specialsFor: 'Gebraucht für',
       alsoLvl1: 'auch Stufe 1',
       noLocation: 'Kein Fundort bekannt — bisher hat niemand einen gemeldet.',
-      thStation: 'Station',
-      thLevel: 'Stufe',
-      thMaterial: 'Material',
-      thMoney: 'Geld',
-      coH: 'Was du auf Stufe 3 einplanen solltest',
-      coP1: 'Ab Stufe 3 kommt zum Material Geld dazu, nach Spielerberichten grob $30.000 bis $45.000 pro Station. Namentlich bekannt sind der Multiple Burner Array mit $40.000 und ein Stainless Steel Tank mit $45.000 — bei letzterem ist offen, zu welcher Station und Stufe er gehört.',
-      coP2: 'Zwei gemeldete Eigenheiten: Die Karte des Cooling Fan springt von Stufe 1 direkt auf Stufe 3, und manche Karten zeigen ihr Rezept erst, wenn die vorhergehende Station steht. Beides ist Community-Bericht, nicht bestätigt.',
-      reliability: 'Belastbarkeit der Zahlen: Alles hier stammt aus Community-Quellen, nicht aus offiziellen Patch Notes — prüf es im Zweifel an der Baumaske im Spiel nach. Die Stufe-1-Kosten stimmen über mehrere unabhängige Guides überein. Die Fundorte sind durchweg Spielermeldungen, keiner davon ist ein garantierter Spawn: Die Beute hängt an gemeinsamen Container-Pools, dieselbe Kiste kann beim nächsten Mal etwas ganz anderes enthalten. Bei Zinc Electrode, Server CPU und Vapor Lamp hat bisher niemand einen Fundort gemeldet. Stand: 0.5.1.1, Stationsdaten geprüft im November 2026.',
+      reliability: 'Belastbarkeit der Zahlen: Alles hier stammt aus Community-Quellen, nicht aus offiziellen Patch Notes — prüf es im Zweifel an der Baumaske im Spiel nach. Die Baukosten über alle 36 Ausbaustufen haben eine Gegenprobe bestanden: Ihre Summen ergeben exakt die Gesamtwerte, die gzwhideout.com unabhängig ausweist (92 Steel, 27 Mechanical Parts, 23 Plumbing Parts, 11 Construction Material, 11 Glass, 340.000 $). Schwächer belegt sind die Rezepte — bei den Produktionszeiten der Morphin-Kette widersprechen sich die Quellen, deshalb stehen dort Spannen. Drei Heroin-Rezepte führt nur eine einzige Quelle, sie sind entsprechend markiert. Die Fundorte sind durchweg Spielermeldungen, keiner davon ein garantierter Spawn: Die Beute hängt an gemeinsamen Container-Pools. Bei Zinc Electrode, Server CPU und Vapor Lamp hat bisher niemand einen Fundort gemeldet. Stand: 0.5.1.1, geprüft im November 2026.',
       footerNote: 'Speichert den Fortschritt lokal im Browser (localStorage). Nichts wird hochgeladen, und auf einem anderen Gerät fängst du bei null an.',
       reset: '🔄 Zurücksetzen',
       resetConfirm: 'Wirklich alle Zähler und Häkchen zurücksetzen?',
@@ -918,15 +1051,27 @@
         ['Smuggling tasks: ', 'Banshee 3'],
         ['Fourth room: ', 'still locked']
       ],
-      partsLbl: 'of 52 parts',
-      stationsLbl: 'of 12 stations built',
+      partsLbl: 'of {n} parts',
+      stationsLbl: 'of {n} upgrade levels',
       specialLbl: 'of {n} special parts',
-      s1h: 'Shopping List, Level 1',
-      s1note: 'The sum across twelve stations: 28 different materials, 52 parts. Level 1 builds cost materials only, no cash. Three further stations exist — Laboratory Storage, Ventilation System and RF Sensors — whose level 1 recipe is not fully documented in public yet.',
-      s2h: 'Stations and Build Order',
-      s2note: 'Some stations require capacity from another one — shown in red below. The generator powers everything else, so build it first.',
-      s3h: 'Level 2 and 3',
-      s3note: 'Public knowledge is patchy here. For most stations the higher levels are documented nowhere, and the game wikis still list them as placeholders. What is backed up:',
+      nav: ['Materials', 'Stations', 'Recipes', 'Special parts', 'Loot routes', 'Spawns'],
+      scopeL1: 'Level 1',
+      scopeAll: 'Full build-out',
+      needs: 'requires',
+      needsCap: 'Requires',
+      recipesWord: 'recipes',
+      oneSource: 'single source',
+      s1h: 'Shopping List',
+      s1note: 'Switchable: level 1 of all fifteen stations, or the full build-out across every level. The list is calculated from the station data, and the counters apply to both views.',
+      s2h: 'Stations and Upgrade Levels',
+      s2note: 'Every level individually tickable. A higher level always needs the one below it; additional conditions are shown in red. Not every station has three levels — Ventilation even jumps from 1 to 3.',
+      s3h: 'Recipes',
+      s3note: 'What the stations produce. Recipes unlock automatically once the room supplies enough capability points — there is no recipe to buy. Those points come from the levels you built above.',
+      disH: 'Disassembly',
+      disNote: 'Break down military electronics in the hideout. It yields exactly the components the hacking tools need and keeps running while you are offline. The output lands in the Electronics Workshop storage.',
+      thInput: 'Device',
+      thOutput: 'Yields',
+      thTime: 'Time',
       s4h: 'Where the Stuff Comes From',
       s4note: 'Spawns are largely random and draw from shared pools. A location is therefore a probability, not a guarantee.',
       s5h: 'Special Parts',
@@ -936,14 +1081,7 @@
       specialsFor: 'Needed for',
       alsoLvl1: 'also level 1',
       noLocation: 'No known location — nobody has reported one yet.',
-      thStation: 'Station',
-      thLevel: 'Level',
-      thMaterial: 'Materials',
-      thMoney: 'Cash',
-      coH: 'What to Budget for at Level 3',
-      coP1: 'From level 3 on, cash is added on top of materials — player reports put it at roughly $30,000 to $45,000 per station. Two are known by name: the Multiple Burner Array at $40,000 and a Stainless Steel Tank at $45,000, though it is unclear which station and level the latter belongs to.',
-      coP2: 'Two reported quirks: the Cooling Fan card jumps from level 1 straight to level 3, and some cards only reveal their recipe once the preceding station is built. Both are community reports, not confirmed.',
-      reliability: 'How solid these numbers are: everything here comes from community sources rather than official patch notes, so check it against the in-game build screen if in doubt. The level 1 costs agree across several independent guides. The locations are all player reports and none of them is a guaranteed spawn: loot draws from shared container pools, and the same crate can hold something entirely different next time. For Zinc Electrode, Server CPU and Vapor Lamp nobody has reported a location at all. As of 0.5.1.1, station data checked in November 2026.',
+      reliability: 'How solid these numbers are: everything here comes from community sources rather than official patch notes, so check it against the in-game build screen if in doubt. The build costs across all 36 levels passed a cross-check: their totals match exactly the aggregates gzwhideout.com publishes independently (92 Steel, 27 Mechanical Parts, 23 Plumbing Parts, 11 Construction Material, 11 Glass, $340,000). The recipes are on weaker ground — sources disagree on the morphine chain production times, so ranges are shown, and three heroin recipes rest on a single source and are marked as such. The locations are all player reports and none is a guaranteed spawn: loot draws from shared container pools. For Zinc Electrode, Server CPU and Vapor Lamp nobody has reported a location at all. As of 0.5.1.1, checked in November 2026.',
       footerNote: 'Progress is stored locally in your browser (localStorage). Nothing is uploaded, and on another device you start from zero.',
       reset: '🔄 Reset',
       resetConfirm: 'Really reset all counters and checkmarks?',
@@ -990,10 +1128,33 @@
     milsw:      { name: 'Military Software', cat: 'elec' },
     toolset:    { name: 'Tool Set', cat: 'tool' },
     solder:     { name: 'Soldering Iron', cat: 'tool' },
-    multimeter: { name: 'Multimeter', cat: 'tool' }
+    multimeter: { name: 'Multimeter', cat: 'tool' },
+    // ab Stufe 2 und 3
+    burnerhead:  { name: 'Burner Head', cat: 'mech' },
+    waterpump:   { name: 'Water Pump', cat: 'mech' },
+    hepa:        { name: 'HEPA Filter', cat: 'mech' },
+    sssheet:     { name: 'Stainless Steel Sheet', cat: 'struct' },
+    mesh:        { name: 'Fine Metal Mesh', cat: 'struct' },
+    chemicals:   { name: 'Chemicals', cat: 'chem' },
+    zinc:        { name: 'Zinc Electrode', cat: 'chem' },
+    refrigerant: { name: 'Refrigerant', cat: 'chem' },
+    pipette:     { name: 'Mechanical Pipette', cat: 'chem' },
+    prism:       { name: 'Crystal Prism', cat: 'chem' },
+    vaporlamp:   { name: 'Vapor Lamp', cat: 'elec' },
+    servercpu:   { name: 'Server CPU', cat: 'elec' },
+    siggen:      { name: 'Signal Generator', cat: 'elec' },
+    lasertube:   { name: 'Laser Tube', cat: 'elec' },
+    oscilloscope:{ name: 'Oscilloscope', cat: 'tool' },
+    microscope:  { name: 'Microscope', cat: 'tool' },
+    cncbits:     { name: 'CNC Drill Bits', cat: 'tool' },
+    coolant:     { name: 'Tooling Coolant', cat: 'tool' }
   };
 
-  // Räume, Stationen und ihre Baukosten auf Stufe 1
+  // Räume, Stationen und alle Ausbaustufen.
+  // "req" ist die Kapazität, die vorhanden sein muss; eine höhere Stufe setzt
+  // immer die darunter voraus. Nicht jede Station hat drei Stufen: Extraction
+  // Vessel, Filtration, Glassware, Analysis, Software, Machine Tools und
+  // RF Sensors enden bei 2, Ventilation springt von 1 auf 3.
   const ROOMS = [
     {
       name: 'Utility Room',
@@ -1002,8 +1163,12 @@
         en: 'Available from the start · powers everything else'
       },
       stations: [
-        { key: 'generator', name: 'Generator', dev: 'Two-Stroke Engine', fx: '+9 kW Available Power',
-          cost: { steel: 1, mparts: 1, motoroil: 1, dynamo: 1 } }
+        { key: 'generator', name: 'Generator', levels: [
+          { lvl: 1, dev: 'Two-Stroke Engine', fx: 'Available Power +9 kW',
+            cost: { steel: 1, mparts: 1, motoroil: 1, dynamo: 1 } },
+          { lvl: 2, dev: 'Diesel Generator', fx: 'Available Power +9 kW',
+            cost: { steel: 2, mparts: 2, motoroil: 1, dynamo: 1, pparts: 2, eparts: 2 } }
+        ]}
       ]
     },
     {
@@ -1013,21 +1178,60 @@
         en: 'Heating, filtering, analysing — the chemistry chain'
       },
       stations: [
-        { key: 'heat', name: 'Heat Source', dev: 'Open Fire Pit', fx: '+1 Heat Control',
-          cost: { steel: 3, constr: 2, wood: 1 } },
-        { key: 'extraction', name: 'Extraction Vessel', dev: 'Oil Tank', fx: '+2 Extraction & Reaction',
-          pre: { de: 'braucht +1 Heat Control', en: 'requires +1 Heat Control' },
-          cost: { steel: 1, copper: 1, pparts: 1, indicator: 1 } },
-        { key: 'reaction', name: 'Reaction Vessel', dev: 'Plastic Drums', fx: '+1 Extraction & Reaction',
-          cost: { plastics: 2, constr: 1, silicone: 1 } },
-        { key: 'filtration', name: 'Filtration', dev: 'Cloth Sheet Filter', fx: '+1 Filtration & Processing',
-          pre: { de: 'braucht +1 Extraction & Reaction', en: 'requires +1 Extraction & Reaction' },
-          cost: { wood: 2, fabrics: 4 } },
-        { key: 'glassware', name: 'Glassware', dev: 'Basic Glass Set', fx: '+1 Analysis & Precision',
-          cost: { glass: 1, plastics: 1, flask: 1 } },
-        { key: 'analysis', name: 'Analysis', dev: 'PH Meter', fx: '+3 Analysis & Precision',
-          pre: { de: 'braucht +1 Analysis & Precision', en: 'requires +1 Analysis & Precision' },
-          cost: { plastics: 2, eparts: 1, circuit: 1, electrode: 1 } }
+        { key: 'heat', name: 'Heat Source', levels: [
+          { lvl: 1, dev: 'Open Fire Pit', fx: 'Heat Control +1',
+            cost: { steel: 3, constr: 2, wood: 1 } },
+          { lvl: 2, dev: 'Single Burner', fx: 'Heat Control +1', req: 'Safety 1',
+            cost: { steel: 4, pparts: 2, constr: 3, burnerhead: 1 } },
+          { lvl: 3, dev: 'Multiple Burner Array', fx: 'Heat Control +2', cash: 40000,
+            cost: { steel: 10, pparts: 5, constr: 5, burnerhead: 2, mparts: 2 } }
+        ]},
+        { key: 'extraction', name: 'Extraction Vessel', levels: [
+          { lvl: 1, dev: 'Oil Tank', fx: 'Extraction & Reaction +2', req: 'Heat Control 1',
+            cost: { steel: 1, copper: 1, pparts: 1, indicator: 1 } },
+          { lvl: 2, dev: 'Copper Distillation Still', fx: 'Extraction & Reaction +3', req: 'Heat Control 2',
+            cost: { copper: 5, pparts: 1, indicator: 1, waterpump: 1 } }
+        ]},
+        { key: 'reaction', name: 'Reaction Vessel', levels: [
+          { lvl: 1, dev: 'Plastic Drums', fx: 'Extraction & Reaction +1',
+            cost: { plastics: 2, constr: 1, silicone: 1 } },
+          { lvl: 2, dev: 'Galvanized Tank', fx: 'Extraction & Reaction +1',
+            cost: { steel: 4, chemicals: 2, zinc: 1 } },
+          { lvl: 3, dev: 'Stainless Steel Tank', fx: 'Extraction & Reaction +2', cash: 45000,
+            cost: { steel: 12, sssheet: 3, mparts: 6 } }
+        ]},
+        { key: 'filtration', name: 'Filtration', levels: [
+          { lvl: 1, dev: 'Cloth Sheet Filter', fx: 'Filtration & Processing +1', req: 'Extraction & Reaction 1',
+            cost: { wood: 2, fabrics: 4 } },
+          { lvl: 2, dev: 'Metal Sieve', fx: 'Filtration & Processing +1',
+            cost: { steel: 3, mesh: 3 } }
+        ]},
+        { key: 'glassware', name: 'Glassware', levels: [
+          { lvl: 1, dev: 'Basic Glass Set', fx: 'Analysis & Precision +1',
+            cost: { glass: 1, plastics: 1, flask: 1 } },
+          { lvl: 2, dev: 'Laboratory Glass Set', fx: 'Analysis & Precision +2',
+            cost: { glass: 2, plastics: 1, flask: 1, pipette: 1 } }
+        ]},
+        { key: 'analysis', name: 'Analysis', levels: [
+          { lvl: 1, dev: 'PH Meter', fx: 'Analysis & Precision +3', req: 'Analysis & Precision 1 · 1 kW',
+            cost: { plastics: 2, eparts: 1, circuit: 1, electrode: 1 } },
+          { lvl: 2, dev: 'Spectrometer', fx: 'Analysis & Precision +2', req: 'Analysis & Precision 5 · 1 kW', cash: 35000,
+            cost: { plastics: 2, eparts: 4, circuit: 3, mparts: 2, vaporlamp: 1, prism: 1 } }
+        ]},
+        { key: 'labstorage', name: 'Storage Equipment', levels: [
+          { lvl: 1, dev: 'Rusty Old Fridge', fx: 'Storage Capacity +1', req: '1 kW',
+            cost: { steel: 1, eparts: 1, refrigerant: 1, pparts: 1 } },
+          { lvl: 2, dev: 'Beverage Cooler', fx: 'Storage Capacity +3', req: '1 kW',
+            cost: { steel: 3, glass: 3, pparts: 2, eparts: 1, refrigerant: 1 } },
+          { lvl: 3, dev: 'Laboratory Fridge', fx: 'Storage Capacity +2', req: '1 kW', cash: 45000,
+            cost: { steel: 6, glass: 5, pparts: 2, refrigerant: 2, eparts: 2, circuit: 2 } }
+        ]},
+        { key: 'ventilation', name: 'Ventilation System', levels: [
+          { lvl: 1, dev: 'Fan', fx: 'Safety +1', req: '1 kW',
+            cost: { eparts: 2, plastics: 2, pcfan: 2 } },
+          { lvl: 3, dev: 'Ventilation', fx: 'Safety +2', req: '2 kW', cash: 35000,
+            cost: { steel: 10, eparts: 5, pparts: 5, pcfan: 3, hepa: 1 } }
+        ]}
       ]
     },
     {
@@ -1037,30 +1241,50 @@
         en: 'Stripping and rebuilding military electronics'
       },
       stations: [
-        { key: 'hardware', name: 'Hardware', dev: 'Scavenged PC Rig', fx: '+1 Compute Capacity',
-          cost: { mobo: 1, gpu: 1, cpu: 1, pcfan: 1, ram: 1, psu: 1 } },
-        { key: 'software', name: 'Software', dev: 'Leaked Military Firmware', fx: '+2 Compute Capacity',
-          pre: { de: 'braucht Compute Capacity', en: 'requires Compute Capacity' },
-          cost: { civsw: 3, milsw: 1 } },
-        { key: 'micro', name: 'Micro Electronics', dev: 'Basic Electronics Bench', fx: '+1 Electronics Capability',
-          cost: { solder: 1, multimeter: 1, toolset: 1, psu: 1, wood: 1 } },
-        { key: 'machine', name: 'Machine Tools', dev: 'Manual Tooling Rig', fx: '+1 Mechanical Engineering',
-          cost: { wood: 1, steel: 1, toolset: 1 } },
-        { key: 'storage', name: 'Storage Equipment', dev: 'Salvaged Wooden Crate', fx: '+1 Storage Capacity',
-          cost: { wood: 1, mparts: 1 } }
+        { key: 'hardware', name: 'Hardware', levels: [
+          { lvl: 1, dev: 'Scavenged PC Rig', fx: 'Compute Capacity +1', req: '1 kW',
+            cost: { mobo: 1, gpu: 1, cpu: 1, pcfan: 1, ram: 1, psu: 1 } },
+          { lvl: 2, dev: 'High-End Workstation', fx: 'Compute Capacity +2', req: '1 kW',
+            cost: { mobo: 1, gpu: 1, cpu: 1, pparts: 2, ram: 3, psu: 1 } },
+          { lvl: 3, dev: 'Dedicated Server Rack', fx: 'Compute Capacity +2', req: '1 kW', cash: 45000,
+            cost: { mobo: 1, servercpu: 1, eparts: 5, ram: 4, psu: 1 } }
+        ]},
+        { key: 'software', name: 'Software', levels: [
+          { lvl: 1, dev: 'Leaked Military Firmware Bypass', fx: 'Compute Capacity +2', req: 'Compute Capacity 1',
+            cost: { civsw: 3, milsw: 1 } },
+          { lvl: 2, dev: 'GPU-Accelerated Brute-Force Matrix', fx: 'Compute Capacity +2', req: 'Compute Capacity 5',
+            cost: { civsw: 6, milsw: 2, gpu: 1 } }
+        ]},
+        { key: 'micro', name: 'Micro Electronics', levels: [
+          { lvl: 1, dev: 'Basic Electronics Bench', fx: 'Electronics Capability +1',
+            cost: { solder: 1, multimeter: 1, toolset: 1, psu: 1, wood: 1 } },
+          { lvl: 2, dev: 'Advanced Technical Workbench', fx: 'Electronics Capability +2', req: '2 kW',
+            cost: { solder: 2, multimeter: 1, psu: 1, oscilloscope: 1, eparts: 4 } },
+          { lvl: 3, dev: 'Microelectronics Station', fx: 'Electronics Capability +3', req: '1 kW', cash: 35000,
+            cost: { microscope: 1, multimeter: 1, circuit: 2, psu: 1, oscilloscope: 1, eparts: 5 } }
+        ]},
+        { key: 'machine', name: 'Machine Tools', levels: [
+          { lvl: 1, dev: 'Manual Tooling Rig', fx: 'Mechanical Engineering +1',
+            cost: { wood: 1, steel: 1, toolset: 1 } },
+          { lvl: 2, dev: 'CNC System', fx: 'Mechanical Engineering +2', req: '2 kW',
+            cost: { steel: 3, mparts: 2, eparts: 1, coolant: 1, cncbits: 1 } }
+        ]},
+        { key: 'rf', name: 'RF Sensors', levels: [
+          { lvl: 1, dev: 'Signal Diagnostics Bench', fx: 'Sensor & RF Processing +1', req: '1 kW',
+            cost: { wood: 1, steel: 1, eparts: 1, siggen: 1, solder: 1 } },
+          { lvl: 2, dev: 'Electro-Optics & Radar Suite', fx: 'Sensor & RF Processing +2', req: '1 kW', cash: 30000,
+            cost: { steel: 6, mparts: 2, eparts: 4, siggen: 1, oscilloscope: 1, lasertube: 1 } }
+        ]},
+        { key: 'wsstorage', name: 'Storage Equipment', levels: [
+          { lvl: 1, dev: 'Salvaged Wooden Crate', fx: 'Storage Capacity +1',
+            cost: { wood: 1, mparts: 1 } },
+          { lvl: 2, dev: 'Heavy-Duty Steel Locker', fx: 'Storage Capacity +3',
+            cost: { steel: 9, mparts: 3 } },
+          { lvl: 3, dev: 'Modified Server Cabinet', fx: 'Storage Capacity +2', cash: 30000,
+            cost: { steel: 12, mparts: 6, sssheet: 4 } }
+        ]}
       ]
     }
-  ];
-
-  // Belegte Stufe-2- und Stufe-3-Rezepte
-  const TIERS = [
-    { station: 'Generator', level: 2, mats: '2 Steel, 2 Mechanical Parts, 1 Motor Oil, 1 Dynamo, 1 Plumbing Parts, 1 Electrical Parts', cash: '—' },
-    { station: 'Heat Source', level: 2, mats: '4 Steel, 2 Plumbing Parts, 3 Construction Material, 1 Burner Head', cash: '—' },
-    { station: 'Heat Source', dev: 'Multiple Burner Array', level: 3, mats: '10 Steel, 5 Plumbing Parts, 5 Construction Material, 2 Burner Head, 2 Mechanical Parts', cash: '$40.000' },
-    { station: 'Reaction Vessel', level: 2, mats: '4 Steel, 2 Chemicals, 1 Zinc Electrode', cash: '—' },
-    { station: 'Hardware', level: 2, mats: '1 Motherboard, 1 Graphics Card, 1 CPU, 2 Plumbing Parts, 3 RAM, 1 Power Supply', cash: '—' },
-    { station: 'Hardware', level: 3, mats: '1 Motherboard, 1 Server CPU, 5 Electrical Parts, 4 RAM, 1 Power Supply', cash: '$45.000' },
-    { station: 'Machine Tools', dev: 'CNC System', level: 2, mats: '3 Steel, 2 Mechanical Parts, 1 Electrical Parts, 1 Tooling Coolant, 1 CNC Drill Bits · braucht 2 kW', cash: '—' }
   ];
 
   // Seltene Teile: Gesamtbedarf über alle Stationen und Stufen.
@@ -1208,6 +1432,98 @@
   ];
 
   // Fundorte
+  // Craft-Rezepte. Sie schalten sich automatisch frei, sobald der Raum die
+  // nötigen Kapazitätspunkte liefert — es gibt keinen Rezeptkauf.
+  // "single" markiert Rezepte, die nur eine einzige Quelle führt.
+  const CRAFTING = [
+    {
+      group: { de: 'Electronics Workshop', en: 'Electronics Workshop' },
+      items: [
+        { name: 'Basic Hacking Tool', cap: 'Mechanical Engineering 1 · Compute Capacity 1',
+          inputs: ['Multi-Bus Converter', 'CPU Card', 'Spoofing ASIC Module'],
+          use: { de: 'Öffnet einfache elektronische Schlösser', en: 'Bypasses basic electronic locks' } },
+        { name: 'Advanced Hacking Tool', cap: 'Compute Capacity 5',
+          inputs: ['FPGA Module', 'Avionics Processor Board', 'Server RAM Module'],
+          use: { de: 'Für anspruchsvollere Schließsysteme', en: 'For more sophisticated lock systems' } },
+        { name: 'Superior Hacking Tool', cap: 'Compute Capacity 9',
+          inputs: ['Oven-Controlled Crystal Oscillator', 'High-Speed Digital Processor Board', 'Digital Synthesis Engine'],
+          use: { de: 'Für hochgesicherte Systeme', en: 'For highly secure systems' } },
+        { name: 'Basic Tracking Tag', cap: 'Sensor & RF Processing 1 · Electronics Capability 1 · Storage Capacity 1',
+          inputs: ['Electrical Parts', 'Civilian Software'],
+          use: { de: 'Ortung für kurze Zeit', en: 'Short-duration location tag' } },
+        { name: 'Tracking Tag', cap: 'Sensor & RF Processing 3 · Electronics Capability 3',
+          inputs: ['Electrical Parts', 'Civilian Software', 'Circuit Board'],
+          use: { de: 'Ortung, 6 Stunden Laufzeit', en: 'Location tag, 6 hours' } },
+        { name: 'Advanced Tracking Tag', cap: '—',
+          inputs: ['Electrical Parts', 'Military Software', 'CPU'],
+          use: { de: 'Ortung mit verlängerter Laufzeit', en: 'Extended-duration location tag' } }
+      ]
+    },
+    {
+      group: { de: 'Laboratory — Stimulanzien', en: 'Laboratory — stimulants' },
+      items: [
+        { name: 'Methylphenidate', cap: 'Storage Capacity 1', inputs: ['Glucose', 'Bromopyridine'],
+          use: { de: 'Wirkt 5 Minuten', en: 'Lasts 5 minutes' } },
+        { name: 'Fenethylline', cap: 'Analysis & Precision 1', inputs: ['Glucose', 'Theophylline'],
+          use: { de: 'Wirkt 3 Minuten', en: 'Lasts 3 minutes' } },
+        { name: 'EPO', cap: 'Heat Control 2', inputs: ['Empty Auto Injector', 'Vitamin B12', 'Iron Sucrose'],
+          use: { de: 'Wirkt 3 Minuten', en: 'Lasts 3 minutes' } },
+        { name: 'ORI-12', cap: 'Extraction & Reaction 4', inputs: ['Empty Auto Injector', 'Bone Density Stimulant'],
+          use: { de: 'Wirkt 4 Minuten', en: 'Lasts 4 minutes' } },
+        { name: 'HPR 3-S', cap: 'Analysis & Precision 6', inputs: ['Empty Auto Injector', 'Human Growth Hormone'],
+          use: { de: 'Wirkt 4 Minuten', en: 'Lasts 4 minutes' } },
+        { name: 'DT-OX', cap: 'Extraction & Reaction 9', inputs: ['Empty Auto Injector', 'Methylene Blue'],
+          use: { de: 'Wirkt 90 Sekunden', en: 'Lasts 90 seconds' } },
+        { name: 'Morphine', cap: '—', inputs: ['Empty Auto Injector', 'High-Quality Morphine Base', 'Saline'],
+          use: { de: 'Wirkt 4 Minuten', en: 'Lasts 4 minutes' } },
+        { name: 'Strychnine', cap: '—', inputs: ['Empty Auto Injector', 'Aniline', 'Methanol'],
+          use: { de: 'Wirkt 1 Minute', en: 'Lasts 1 minute' } }
+      ]
+    },
+    {
+      group: { de: 'Laboratory — Morphin-Kette', en: 'Laboratory — morphine chain' },
+      items: [
+        { name: 'Low-Quality Morphine Base', cap: 'Heat Control 1 · Extraction & Reaction 3 · Filtration & Processing 1 · Safety 1',
+          time: '1–2 h', inputs: ['Opium Gum', 'Garden Lime', 'Ammonium Chloride', 'Purified Water'],
+          use: { de: 'Grundstoff für 10% Morphine Solution', en: 'Feedstock for 10% Morphine Solution' } },
+        { name: 'Medium-Quality Morphine Base', cap: 'Heat Control 2 · Extraction & Reaction 7',
+          time: '1,5–2 h', inputs: ['Opium Gum', 'Garden Lime', 'Ammonium Chloride', 'Purified Water'],
+          use: { de: 'Grundstoff für Stabilized Morphine Sulfate und Gray Heroin', en: 'Feedstock for Stabilized Morphine Sulfate and Gray Heroin' } },
+        { name: 'High-Quality Morphine Base', cap: 'Heat Control 4 · Extraction & Reaction 8–9',
+          time: '2 h', inputs: ['Opium Gum', 'Garden Lime', 'Ammonium Chloride', 'Purified Water'],
+          use: { de: 'Grundstoff für Pure White Heroin, USP Morphine Sulfate und Morphine', en: 'Feedstock for Pure White Heroin, USP Morphine Sulfate and Morphine' } },
+        { name: '10% Morphine Solution', cap: 'Analysis & Precision 1 · Storage Capacity 1',
+          time: '1,5–5,5 h', inputs: ['Low-Quality Morphine Base', 'Citric Acid', 'Purified Water'] },
+        { name: 'Stabilized Morphine Sulfate Liquid', cap: 'Analysis & Precision 3 · Storage Capacity 4',
+          time: '2–5,5 h', inputs: ['Medium-Quality Morphine Base', 'Sulfuric Acid', 'Methylparaben', 'Saline'] },
+        { name: 'Gray Heroin', cap: 'Filtration & Processing 2 · Analysis & Precision 4', time: '2 h', single: true,
+          inputs: ['Medium-Quality Morphine Base', 'Acetic Anhydride', 'Sodium Carbonate', 'Chloroform'] },
+        { name: 'Pure White Heroin', cap: 'Filtration & Processing 2 · Analysis & Precision 8 · Safety 3', time: '2,5 h', single: true,
+          inputs: ['High-Quality Morphine Base', 'Acetic Anhydride', 'Ether', 'Hydrochloric Acid', 'Ethyl Alcohol'] },
+        { name: 'USP Morphine Sulfate', cap: 'Storage Capacity 6', time: '2,5 h', single: true,
+          inputs: ['High-Quality Morphine Base', 'Sulfuric Acid', 'Sodium Citrate', 'Edetate Disodium'] }
+      ]
+    }
+  ];
+
+  // Disassembly: Militärelektronik zerlegen, liefert die Zutaten für die
+  // Hacking-Tools. Läuft auch weiter, während man offline ist.
+  const DISASSEMBLY = [
+    ['Artillery Ballistic Calculator', 'CPU Card · LAF Artillery Data Logs', '12 h'],
+    ['Baget-53-31 Onboard Computer', 'Avionics Processor Board · Flight Data Drive', '12 h'],
+    ['Chemical Containment Container', 'Biohazard Canister', '12 h'],
+    ['Chemical Munitions Container', 'Sarin Canister', '6 h'],
+    ['Counter IED/Jammer Unit', 'Digital Synthesis Engine · Electronic Warfare Configuration Drive', '8 h'],
+    ['IMSI Catcher', 'Incriminating Phone Logs · Spoofing ASIC Module', '4 h'],
+    ['Last Line Defense Container', 'Nerve Gas Canister', '12 h'],
+    ['Manpack Tactical Radio', 'Encryption Key Drive · FPGA Module', '12 h'],
+    ['Portable SATCOM Terminal', 'Oven-Controlled Crystal Oscillator · Uplink Credentials Drive', '8 h'],
+    ['Radar Signal Processor', 'Deep-Space Observation Data Drive · High-Speed Digital Processor Board', '12 h'],
+    ['Radioisotope Fuel Cell', 'Plutonium Canister', '12 h'],
+    ['ST1122 Storage Computer', 'Incriminating Data Drive · Server RAM Module', '12 h'],
+    ['UNLRA Field Terminal', 'Multi-Bus Converter · UNLRA Relief Manifest', '4 h']
+  ];
+
   const SPOTS = [
     {
       tag: 'main',
@@ -1271,16 +1587,36 @@
   ];
 
   // Die Einkaufsliste wird aus den Stationen gerechnet, damit beide nie auseinanderlaufen.
-  const NEED = {};
-  const ALL_STATIONS = [];
-  ROOMS.forEach(room => room.stations.forEach(st => {
-    ALL_STATIONS.push(st);
-    Object.entries(st.cost).forEach(([m, q]) => { NEED[m] = (NEED[m] || 0) + q; });
-  }));
-  const MAT_KEYS = Object.keys(MAT).filter(k => NEED[k]);
-  const TOTAL_PARTS = Object.values(NEED).reduce((a, b) => a + b, 0);
-  const TOTAL_SPECIAL = SPECIALS.reduce((sum, s) => sum + s.need, 0);
+  // Beide Bedarfslisten werden aus den Stationsdaten gerechnet, damit eine
+  // korrigierte Kostenangabe nie aus dem Tritt gerät.
+  const NEED = { l1: {}, all: {} };
+  const ALL_LEVELS = [];   // flache Liste aller Ausbaustufen
+  let TOTAL_CASH = 0;
 
+  ROOMS.forEach(room => room.stations.forEach(st => {
+    st.levels.forEach(lv => {
+      const entry = { key: st.key + '-' + lv.lvl, station: st.name, room: room.name, lv: lv };
+      ALL_LEVELS.push(entry);
+      TOTAL_CASH += lv.cash || 0;
+      Object.entries(lv.cost).forEach(([m, q]) => {
+        NEED.all[m] = (NEED.all[m] || 0) + q;
+        if (lv.lvl === 1) NEED.l1[m] = (NEED.l1[m] || 0) + q;
+      });
+    });
+  }));
+
+  const MAT_KEYS = { l1: [], all: [] };
+  const TOTAL_PARTS = { l1: 0, all: 0 };
+  ['l1', 'all'].forEach(scope => {
+    MAT_KEYS[scope] = Object.keys(MAT).filter(k => NEED[scope][k]);
+    TOTAL_PARTS[scope] = Object.values(NEED[scope]).reduce((a, b) => a + b, 0);
+  });
+
+  const TOTAL_SPECIAL = SPECIALS.reduce((sum, s) => sum + s.need, 0);
+  const TOTAL_LEVELS = ALL_LEVELS.length;
+  const STATION_COUNT = ROOMS.reduce((n, r) => n + r.stations.length, 0);
+
+  let currentScope = 'l1';
   let state = { have: {}, built: {}, special: {} };
 
   function $(id) { return document.getElementById(id); }
@@ -1289,7 +1625,7 @@
   function buildMats() {
     const box = $('mats');
     box.innerHTML = '';
-    MAT_KEYS.forEach(k => {
+    MAT_KEYS[currentScope].forEach(k => {
       const el = document.createElement('div');
       el.className = 'mat';
       el.dataset.mat = k;
@@ -1304,6 +1640,12 @@
       el.querySelector('.nm').textContent = MAT[k].name;
       el.querySelector('.cat').textContent = t('cats')[MAT[k].cat];
       box.appendChild(el);
+    });
+
+    // Umschalter Stufe 1 / Komplettausbau
+    document.querySelectorAll('#scope button').forEach(b => {
+      b.classList.toggle('on', b.dataset.scope === currentScope);
+      b.setAttribute('aria-pressed', b.dataset.scope === currentScope ? 'true' : 'false');
     });
   }
 
@@ -1321,40 +1663,63 @@
       card.appendChild(hd);
 
       room.stations.forEach(st => {
-        const row = document.createElement('div');
-        row.className = 'station';
-        row.dataset.station = st.key;
-        const cid = 'st-' + st.key;
-        row.innerHTML =
-          '<input type="checkbox" id="' + cid + '">' +
-          '<div class="body">' +
-            '<label class="ttl" for="' + cid + '"><strong></strong><span class="dev"></span></label>' +
-            '<span class="fx"></span>' +
-            '<div class="cost"></div>' +
-          '</div>';
-        row.querySelector('strong').textContent = st.name;
-        row.querySelector('.dev').textContent = st.dev;
+        const block = document.createElement('div');
+        block.className = 'station';
+        block.dataset.station = st.key;
 
-        const fx = row.querySelector('.fx');
-        fx.textContent = st.fx;
-        if (st.pre) {
-          const pre = document.createElement('span');
-          pre.className = 'pre';
-          pre.textContent = ' · ' + st.pre[currentLanguage];
-          fx.appendChild(pre);
-        }
+        const sh = document.createElement('div');
+        sh.className = 'st-head';
+        sh.innerHTML = '<strong></strong><span class="st-prog"></span>';
+        sh.querySelector('strong').textContent = st.name;
+        block.appendChild(sh);
 
-        const cost = row.querySelector('.cost');
-        Object.entries(st.cost).forEach(([m, q]) => {
-          const chip = document.createElement('span');
-          chip.className = 'chip';
-          chip.dataset.mat = m;
-          chip.innerHTML = '<b>' + q + '&times;</b> ';
-          chip.appendChild(document.createTextNode(MAT[m].name));
-          cost.appendChild(chip);
+        st.levels.forEach(lv => {
+          const key = st.key + '-' + lv.lvl;
+          const cid = 'lv-' + key;
+          const row = document.createElement('div');
+          row.className = 'level';
+          row.dataset.level = key;
+          row.innerHTML =
+            '<input type="checkbox" id="' + cid + '">' +
+            '<div class="lv-body">' +
+              '<label class="lv-ttl" for="' + cid + '">' +
+                '<span class="lv-num"></span><strong></strong>' +
+              '</label>' +
+              '<span class="fx"></span>' +
+              '<div class="cost"></div>' +
+            '</div>';
+          row.querySelector('.lv-num').textContent = ['', 'I', 'II', 'III'][lv.lvl] || lv.lvl;
+          row.querySelector('.lv-ttl strong').textContent = lv.dev;
+
+          const fx = row.querySelector('.fx');
+          fx.textContent = lv.fx;
+          if (lv.req) {
+            const pre = document.createElement('span');
+            pre.className = 'pre';
+            pre.textContent = ' · ' + t('needs') + ' ' + lv.req;
+            fx.appendChild(pre);
+          }
+
+          const cost = row.querySelector('.cost');
+          Object.entries(lv.cost).forEach(([m, q]) => {
+            const chip = document.createElement('span');
+            chip.className = 'chip';
+            chip.dataset.mat = m;
+            chip.innerHTML = '<b>' + q + '&times;</b> ';
+            chip.appendChild(document.createTextNode(MAT[m].name));
+            cost.appendChild(chip);
+          });
+          if (lv.cash) {
+            const chip = document.createElement('span');
+            chip.className = 'chip cash';
+            chip.textContent = '$' + lv.cash.toLocaleString('de-DE');
+            cost.appendChild(chip);
+          }
+
+          block.appendChild(row);
         });
 
-        card.appendChild(row);
+        card.appendChild(block);
       });
 
       box.appendChild(card);
@@ -1424,28 +1789,111 @@
     });
   }
 
-  function buildTiers() {
-    const body = $('tiers');
+  // Sprungnavigation. Der aktive Eintrag wird beim Scrollen mitgeführt.
+  const NAV_IDS = ['material', 'stationen', 'rezepte', 'spezial', 'routen', 'fundorte'];
+
+  function buildNav() {
+    const box = $('pagenav');
+    box.innerHTML = '';
+    NAV_IDS.forEach((id, i) => {
+      const a = document.createElement('a');
+      a.href = '#' + id;
+      a.textContent = t('nav')[i];
+      a.dataset.target = id;
+      box.appendChild(a);
+    });
+  }
+
+  function markActiveNav() {
+    let active = NAV_IDS[0];
+    NAV_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 120) active = id;
+    });
+    document.querySelectorAll('#pagenav a').forEach(a => {
+      a.classList.toggle('active', a.dataset.target === active);
+    });
+  }
+
+  function buildCrafting() {
+    const box = $('crafting');
+    box.innerHTML = '';
+    CRAFTING.forEach(group => {
+      const card = document.createElement('div');
+      card.className = 'room';
+
+      const hd = document.createElement('header');
+      hd.innerHTML = '<h3></h3><span class="sub"></span>';
+      hd.querySelector('h3').textContent = group.group[currentLanguage];
+      hd.querySelector('.sub').textContent = group.items.length + ' ' + t('recipesWord');
+      card.appendChild(hd);
+
+      group.items.forEach(rec => {
+        const row = document.createElement('div');
+        row.className = 'recipe';
+
+        const head = document.createElement('div');
+        head.className = 'rc-head';
+        const nm = document.createElement('strong');
+        nm.textContent = rec.name;
+        head.appendChild(nm);
+        if (rec.time) {
+          const tm = document.createElement('span');
+          tm.className = 'rc-time';
+          tm.textContent = rec.time;
+          head.appendChild(tm);
+        }
+        if (rec.single) {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = t('oneSource');
+          head.appendChild(badge);
+        }
+        row.appendChild(head);
+
+        const cap = document.createElement('span');
+        cap.className = 'rc-cap';
+        cap.textContent = t('needsCap') + ': ' + rec.cap;
+        row.appendChild(cap);
+
+        const ins = document.createElement('div');
+        ins.className = 'cost';
+        rec.inputs.forEach(name => {
+          const chip = document.createElement('span');
+          chip.className = 'chip';
+          chip.textContent = name;
+          ins.appendChild(chip);
+        });
+        row.appendChild(ins);
+
+        if (rec.use) {
+          const use = document.createElement('span');
+          use.className = 'rc-use';
+          use.textContent = rec.use[currentLanguage];
+          row.appendChild(use);
+        }
+
+        card.appendChild(row);
+      });
+
+      box.appendChild(card);
+    });
+  }
+
+  function buildDisassembly() {
+    const body = $('disasm');
     body.innerHTML = '';
-    TIERS.forEach(row => {
+    DISASSEMBLY.forEach(([input, output, time]) => {
       const tr = document.createElement('tr');
-      const station = document.createElement('td');
-      station.textContent = row.station;
-      if (row.dev) {
-        const note = document.createElement('div');
-        note.className = 'dev-note';
-        note.textContent = row.dev;
-        station.appendChild(note);
-      }
-      const level = document.createElement('td');
-      level.textContent = row.level;
-      const mats = document.createElement('td');
-      mats.className = 'mono';
-      mats.textContent = row.mats;
-      const cash = document.createElement('td');
-      cash.className = 'mono';
-      cash.textContent = row.cash;
-      tr.append(station, level, mats, cash);
+      const a = document.createElement('td');
+      a.textContent = input;
+      const b = document.createElement('td');
+      b.className = 'mono';
+      b.textContent = output;
+      const c = document.createElement('td');
+      c.className = 'mono';
+      c.textContent = time;
+      tr.append(a, b, c);
       body.appendChild(tr);
     });
   }
@@ -1507,8 +1955,6 @@
     document.documentElement.lang = currentLanguage;
     $('h-title').textContent = t('title');
     $('h-lede').textContent = t('lede');
-    $('t-parts-lbl').textContent = t('partsLbl');
-    $('t-stations-lbl').textContent = t('stationsLbl');
     $('s1-h').textContent = t('s1h');
     $('s1-note').textContent = t('s1note');
     $('s2-h').textContent = t('s2h');
@@ -1522,13 +1968,15 @@
     $('s6-h').textContent = t('s6h');
     $('s6-note').textContent = t('s6note');
     $('t-special-lbl').textContent = t('specialLbl').replace('{n}', TOTAL_SPECIAL);
-    $('th-station').textContent = t('thStation');
-    $('th-level').textContent = t('thLevel');
-    $('th-material').textContent = t('thMaterial');
-    $('th-money').textContent = t('thMoney');
-    $('co-h').textContent = t('coH');
-    $('co-p1').textContent = t('coP1');
-    $('co-p2').textContent = t('coP2');
+    $('dis-h').textContent = t('disH');
+    $('dis-note').textContent = t('disNote');
+    $('th-input').textContent = t('thInput');
+    $('th-output').textContent = t('thOutput');
+    $('th-time').textContent = t('thTime');
+    $('t-stations-lbl').textContent = t('stationsLbl').replace('{n}', TOTAL_LEVELS);
+    document.querySelector('#scope [data-scope="l1"]').textContent = t('scopeL1');
+    document.querySelector('#scope [data-scope="all"]').textContent = t('scopeAll');
+    buildNav();
     $('f-reliability').textContent = t('reliability');
     $('f-note').textContent = t('footerNote');
     $('btn-reset').textContent = t('reset');
@@ -1538,9 +1986,10 @@
   }
 
   function updateView() {
+    const needMap = NEED[currentScope];
     let parts = 0;
-    MAT_KEYS.forEach(k => {
-      const need = NEED[k];
+    MAT_KEYS[currentScope].forEach(k => {
+      const need = needMap[k];
       const have = Math.min(state.have[k] || 0, need);
       parts += have;
       const el = document.querySelector('.mat[data-mat="' + k + '"]');
@@ -1553,17 +2002,27 @@
     });
 
     let built = 0;
-    ALL_STATIONS.forEach(st => {
-      const on = !!state.built[st.key];
+    ALL_LEVELS.forEach(entry => {
+      const on = !!state.built[entry.key];
       if (on) built++;
-      const row = document.querySelector('.station[data-station="' + st.key + '"]');
+      const row = document.querySelector('.level[data-level="' + entry.key + '"]');
       if (!row) return;
       row.querySelector('input').checked = on;
       row.classList.toggle('built', on);
-      row.querySelectorAll('.chip').forEach(chip => {
-        chip.classList.toggle('have', (state.have[chip.dataset.mat] || 0) >= st.cost[chip.dataset.mat]);
+      row.querySelectorAll('.chip[data-mat]').forEach(chip => {
+        chip.classList.toggle('have', (state.have[chip.dataset.mat] || 0) >= entry.lv.cost[chip.dataset.mat]);
       });
     });
+
+    // Fortschritt je Station, z. B. "2/3"
+    ROOMS.forEach(room => room.stations.forEach(st => {
+      const done = st.levels.filter(lv => state.built[st.key + '-' + lv.lvl]).length;
+      const el = document.querySelector('.station[data-station="' + st.key + '"] .st-prog');
+      if (el) {
+        el.textContent = done + '/' + st.levels.length;
+        el.classList.toggle('full', done === st.levels.length);
+      }
+    }));
 
     let specialParts = 0;
     SPECIALS.forEach(sp => {
@@ -1581,7 +2040,8 @@
     $('t-parts').textContent = parts;
     $('t-stations').textContent = built;
     $('t-special').textContent = specialParts;
-    $('t-bar').style.width = Math.round((parts / TOTAL_PARTS) * 100) + '%';
+    $('t-bar').style.width = Math.round((parts / TOTAL_PARTS[currentScope]) * 100) + '%';
+    $('t-parts-lbl').textContent = t('partsLbl').replace('{n}', TOTAL_PARTS[currentScope]);
   }
 
   // Speichern und Laden
@@ -1603,6 +2063,14 @@
         built: Object.assign({}, parsed.built || {}),
         special: Object.assign({}, parsed.special || {})
       };
+      // Stände aus der Vorversion kannten nur Stationen ohne Stufe.
+      // "storage" hieß damals die Kiste im Workshop.
+      Object.keys(state.built).forEach(k => {
+        if (k.indexOf('-') !== -1) return;
+        const target = (k === 'storage' ? 'wsstorage' : k) + '-1';
+        state.built[target] = true;
+        delete state.built[k];
+      });
     } catch (e) {
       state = { have: {}, built: {}, special: {} };
     }
@@ -1644,7 +2112,8 @@
     buildGates();
     buildMats();
     buildRooms();
-    buildTiers();
+    buildCrafting();
+    buildDisassembly();
     buildSpecials();
     buildRoutes();
     buildSpots();
@@ -1658,7 +2127,9 @@
     const btn = ev.target.closest('button[data-step]');
     if (!btn) return;
     const k = btn.closest('.mat').dataset.mat;
-    const next = Math.max(0, Math.min(NEED[k], (state.have[k] || 0) + Number(btn.dataset.step)));
+    // Obergrenze ist immer der Komplettbedarf, damit ein Umschalten der
+    // Ansicht die bereits gezählten Teile nicht abschneidet.
+    const next = Math.max(0, Math.min(NEED.all[k], (state.have[k] || 0) + Number(btn.dataset.step)));
     if (next === (state.have[k] || 0)) return;
     if (next === 0) delete state.have[k]; else state.have[k] = next;
     updateView();
@@ -1677,19 +2148,34 @@
     saveData();
   });
 
+  $('scope').addEventListener('click', ev => {
+    const btn = ev.target.closest('button[data-scope]');
+    if (!btn || btn.dataset.scope === currentScope) return;
+    currentScope = btn.dataset.scope;
+    try { localStorage.setItem('gzw-scope', currentScope); } catch (e) {}
+    buildMats();
+    updateView();
+  });
+
+  window.addEventListener('scroll', markActiveNav, { passive: true });
+
   $('rooms').addEventListener('change', ev => {
     const cb = ev.target.closest('input[type="checkbox"]');
     if (!cb) return;
-    const k = cb.closest('.station').dataset.station;
+    const k = cb.closest('.level').dataset.level;
     if (cb.checked) state.built[k] = true; else delete state.built[k];
     updateView();
     saveData();
   });
 
   // Initialisierung
-  try { currentLanguage = localStorage.getItem('gzw-language') || 'de'; } catch (e) {}
+  try {
+    currentLanguage = localStorage.getItem('gzw-language') || 'de';
+    currentScope = localStorage.getItem('gzw-scope') || 'l1';
+  } catch (e) {}
   loadData();
   renderAll();
+  markActiveNav();
 </script>
 
 </body>

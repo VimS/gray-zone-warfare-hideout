@@ -8,10 +8,13 @@ An interactive checklist for the materials you need to build out your Hideout in
 
 ## ✨ Features
 
-- 🧱 **52 parts, 28 materials** - the full level 1 build, summed up as one shopping list
+- 🧱 **Two shopping lists in one** - switch between level 1 (67 parts) and the full build-out (331 parts, 46 materials, $340,000)
 - ➕ **Counters** - track how many of each material you already have
-- ✅ **12 stations** - tick off what you have built across all three rooms
-- 🟢 **Live coverage** - a station's material turns green once you have enough of it
+- ✅ **15 stations, 36 upgrade levels** - every level individually tickable, with per-station progress
+- 🧪 **22 crafting recipes** - what the stations produce, with ingredients and the capability points required
+- ♻️ **13 disassembly recipes** - which military electronics yield which components
+- 🧭 **Page navigation** - sticky jump links that follow where you are
+- 🟢 **Live coverage** - a level's material turns green once you have enough of it
 - 🔬 **23 special parts** - the rare items levels 2 and 3 hinge on (Oscilloscope, Laser Tube, CNC Drill Bits, Tooling Coolant and the rest), with the total need across all levels and which station eats them
 - 🗺️ **9 loot routes** - sorted by location rather than by item, so you can see what a detour is worth
 - 📊 **Progress bar** - parts collected, stations built and special parts found at a glance
@@ -47,13 +50,15 @@ The Hideout unlocks at **Lab Rat 2 + Artisan 2**. Smuggling tasks need **Banshee
 ### Utility Room (1 station)
 Generator - powers everything else, so build it first.
 
-### Laboratory (6 stations)
-Heat Source • Extraction Vessel • Reaction Vessel • Filtration • Glassware • Analysis
+### Laboratory (8 stations)
+Heat Source • Extraction Vessel • Reaction Vessel • Filtration • Glassware • Analysis • Storage Equipment • Ventilation System
 
-### Electronics Workshop (5 stations)
-Hardware • Software • Micro Electronics • Machine Tools • Storage Equipment
+### Electronics Workshop (6 stations)
+Hardware • Software • Micro Electronics • Machine Tools • RF Sensors • Storage Equipment
 
-Level 1 builds cost materials only. Cash enters at level 3, roughly $30,000 to $45,000 per station.
+Not every station has three levels. Extraction Vessel, Filtration, Glassware, Analysis, Software, Machine Tools and RF Sensors stop at 2, and Ventilation System jumps straight from 1 to 3. That makes 36 levels in total, nine of which cost cash on top of materials - $340,000 for the complete build-out.
+
+Recipes are not bought or found: they unlock automatically once a room supplies enough capability points, and those points come from the station levels you have built.
 
 ## 🔬 Where the Rare Parts Cluster
 
@@ -66,13 +71,15 @@ Fort Narith's infirmary is the fallback for the lab items when the UNLRA lab is 
 
 ## 📐 How Accurate Is This?
 
-Everything here comes from community sources, **not** from official patch notes, so check it against the in-game build screen if in doubt.
+Everything here comes from community sources, **not** from official patch notes, so check it against the in-game build screen if in doubt. The three tiers of confidence:
 
-The level 1 costs agree across several independent guides. The locations are all player reports and none is a guaranteed spawn - loot draws from shared container pools, so the same crate can hold something entirely different next time. For **Zinc Electrode, Server CPU and Vapor Lamp** nobody has reported a location at all; they are marked as unknown rather than filled with a guess.
+**Build costs - cross-checked.** Summing the per-level costs of all 36 levels reproduces exactly the aggregate totals gzwhideout.com publishes independently: 92 Steel, 27 Mechanical Parts, 23 Plumbing Parts, 11 Construction Material, 11 Glass and $340,000. Two independent derivations landing on the same numbers is about as good as community data gets.
 
-Three stations (Laboratory Storage, Ventilation System, RF Sensors) have no fully documented level 1 recipe in public yet, so the shopping list covers 12 of the 15 stations.
+**Recipes - partly contested.** Sources disagree on the morphine chain's production times, so ranges are shown rather than a single figure. Gray Heroin, Pure White Heroin and USP Morphine Sulfate appear on only one of the four sites checked and carry a "single source" marker.
 
-Sources are listed at the bottom of the page. State: 0.5.1.1, station data checked in November 2026.
+**Locations - player reports only.** None is a guaranteed spawn; loot draws from shared container pools, so the same crate can hold something entirely different next time. For **Zinc Electrode, Server CPU and Vapor Lamp** nobody has reported a location at all; they are marked as unknown rather than filled with a guess.
+
+Sources are listed at the bottom of the page. State: 0.5.1.1, checked in November 2026.
 
 ## 💾 Data Storage
 

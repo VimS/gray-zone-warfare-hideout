@@ -8,10 +8,13 @@ Eine interaktive Checkliste für die Materialien, die du zum Ausbau deines Hideo
 
 ## ✨ Features
 
-- 🧱 **52 Teile, 28 Materialien** - der komplette Stufe-1-Ausbau als eine Einkaufsliste
+- 🧱 **Zwei Einkaufslisten in einer** - umschaltbar zwischen Stufe 1 (67 Teile) und Komplettausbau (331 Teile, 46 Materialien, 340.000 $)
 - ➕ **Zähler** - festhalten, wie viel du von jedem Material schon hast
-- ✅ **12 Stationen** - abhaken, was über alle drei Räume hinweg steht
-- 🟢 **Live-Abgleich** - ein Material an der Station wird grün, sobald du genug davon hast
+- ✅ **15 Stationen, 36 Ausbaustufen** - jede Stufe einzeln abhakbar, mit Fortschritt je Station
+- 🧪 **22 Craft-Rezepte** - was die Stationen herstellen, mit Zutaten und nötigen Kapazitätspunkten
+- ♻️ **13 Disassembly-Rezepte** - welche Militärelektronik welche Bauteile liefert
+- 🧭 **Sprungnavigation** - mitlaufende Marken, die zeigen wo du gerade bist
+- 🟢 **Live-Abgleich** - ein Material an der Stufe wird grün, sobald du genug davon hast
 - 🔬 **23 Spezialteile** - die seltenen Sachen, an denen Stufe 2 und 3 hängen (Oszilloskop, Laserröhre, CNC-Bohrer, Kühlschmiermittel und der Rest), mit Gesamtbedarf über alle Stufen und der Station, die sie frisst
 - 🗺️ **9 Loot-Routen** - nach Orten sortiert statt nach Gegenständen, damit du siehst, was ein Abstecher einbringt
 - 📊 **Fortschrittsbalken** - gesammelte Teile, gebaute Stationen und gefundene Spezialteile auf einen Blick
@@ -47,13 +50,15 @@ Das Hideout schaltet sich bei **Lab Rat 2 + Artisan 2** frei. Schmuggel-Aufträg
 ### Utility Room (1 Station)
 Generator - liefert den Strom für alles Weitere und gehört deshalb zuerst gebaut.
 
-### Laboratory (6 Stationen)
-Heat Source • Extraction Vessel • Reaction Vessel • Filtration • Glassware • Analysis
+### Laboratory (8 Stationen)
+Heat Source • Extraction Vessel • Reaction Vessel • Filtration • Glassware • Analysis • Storage Equipment • Ventilation System
 
-### Electronics Workshop (5 Stationen)
-Hardware • Software • Micro Electronics • Machine Tools • Storage Equipment
+### Electronics Workshop (6 Stationen)
+Hardware • Software • Micro Electronics • Machine Tools • RF Sensors • Storage Equipment
 
-Stufe-1-Bauten kosten ausschließlich Material. Geld kommt ab Stufe 3 dazu, grob $30.000 bis $45.000 pro Station.
+Nicht jede Station hat drei Stufen. Extraction Vessel, Filtration, Glassware, Analysis, Software, Machine Tools und RF Sensors enden bei 2, Ventilation System springt von 1 direkt auf 3. Macht zusammen 36 Stufen, neun davon kosten zusätzlich Geld - 340.000 $ für den Komplettausbau.
+
+Rezepte werden weder gekauft noch gefunden: Sie schalten sich automatisch frei, sobald ein Raum genug Kapazitätspunkte liefert, und die kommen aus den Stufen, die du gebaut hast.
 
 ## 🔬 Wo sich die seltenen Teile ballen
 
@@ -66,13 +71,15 @@ Die Infirmary in Fort Narith ist der Ausweichort für die Laborsachen, wenn das 
 
 ## 📐 Wie belastbar sind die Zahlen?
 
-Alles hier stammt aus Community-Quellen, **nicht** aus offiziellen Patch Notes - prüf es im Zweifel an der Baumaske im Spiel nach.
+Alles hier stammt aus Community-Quellen, **nicht** aus offiziellen Patch Notes - prüf es im Zweifel an der Baumaske im Spiel nach. Drei Stufen von Verlässlichkeit:
 
-Die Stufe-1-Kosten stimmen über mehrere unabhängige Guides überein. Die Fundorte sind durchweg Spielermeldungen, keiner davon ist ein garantierter Spawn - die Beute hängt an gemeinsamen Container-Pools, dieselbe Kiste kann beim nächsten Mal etwas ganz anderes enthalten. Bei **Zinc Electrode, Server CPU und Vapor Lamp** hat bisher niemand einen Fundort gemeldet; sie stehen als unbekannt da statt mit einer Vermutung gefüllt.
+**Baukosten - gegengeprüft.** Die Summe der Einzelkosten über alle 36 Stufen ergibt exakt die Gesamtwerte, die gzwhideout.com unabhängig davon ausweist: 92 Steel, 27 Mechanical Parts, 23 Plumbing Parts, 11 Construction Material, 11 Glass und 340.000 $. Zwei unabhängige Rechenwege auf demselben Ergebnis - besser wird es bei Community-Daten selten.
 
-Drei Stationen (Laboratory Storage, Ventilation System, RF Sensors) haben öffentlich noch kein vollständiges Stufe-1-Rezept, die Einkaufsliste deckt also 12 der 15 Stationen ab.
+**Rezepte - teilweise strittig.** Bei den Produktionszeiten der Morphin-Kette widersprechen sich die Quellen, deshalb stehen dort Spannen statt einer Zahl. Gray Heroin, Pure White Heroin und USP Morphine Sulfate tauchen nur auf einer von vier geprüften Seiten auf und sind als Einzelquelle markiert.
 
-Die Quellen stehen unten auf der Seite. Stand: 0.5.1.1, Stationsdaten geprüft im November 2026.
+**Fundorte - reine Spielermeldungen.** Keiner davon ist ein garantierter Spawn; die Beute hängt an gemeinsamen Container-Pools, dieselbe Kiste kann beim nächsten Mal etwas ganz anderes enthalten. Bei **Zinc Electrode, Server CPU und Vapor Lamp** hat bisher niemand einen Fundort gemeldet; sie stehen als unbekannt da statt mit einer Vermutung gefüllt.
+
+Die Quellen stehen unten auf der Seite. Stand: 0.5.1.1, geprüft im November 2026.
 
 ## 💾 Datenspeicherung
 
