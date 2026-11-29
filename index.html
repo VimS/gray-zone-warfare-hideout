@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gray Zone Warfare - Hideout Checkliste</title>
-  <meta name="description" content="Material-Checkliste für den Hideout-Ausbau in Gray Zone Warfare 0.5 Rogue Ops.">
+  <title>Gray Zone Warfare - Hideout Checklist</title>
+  <meta name="description" content="Material and recipe checklist for the hideout build-out in Gray Zone Warfare 0.5 Rogue Ops.">
   <style>
     /* Schriften liegen lokal im Repo, nichts wird von Google nachgeladen.
        Saira Condensed, Barlow und JetBrains Mono stehen unter der SIL Open
@@ -398,6 +398,90 @@
     }
 
     /* Materialkarten */
+    .mat-group { margin-bottom: 20px; }
+
+    .cat-h {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 5px;
+      margin-bottom: 9px;
+    }
+
+    .cat-h span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    .empty {
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 2px;
+      padding: 16px;
+      font-size: 0.92rem;
+    }
+
+    .mat.rare { border-left-color: var(--accent); border-left-width: 3px; }
+    .mat.rare.done { border-left-color: var(--ok); }
+
+    .rare-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted currentColor;
+    }
+
+    a.chip {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a.chip:hover { border-color: var(--accent); color: var(--accent); }
+    a.chip.rare { border-style: dashed; }
+
+    .flash {
+      animation: flash 1.6s ease-out;
+    }
+
+    @keyframes flash {
+      0%, 60% { box-shadow: 0 0 0 2px var(--accent); }
+      100% { box-shadow: 0 0 0 2px transparent; }
+    }
+
+    .mat, .special { scroll-margin-top: 64px; }
+
+    /* Rezept mit Haken */
+    .recipe input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .recipe.done { background: var(--accent-soft); }
+
+    .rc-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rc-head { cursor: pointer; }
+
+    /* Der äußere Container stapelt die Gruppen, das Raster steckt in .mats */
+    #mats {
+      display: flex;
+      flex-direction: column;
+    }
+
     .mats {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(216px, 1fr));
@@ -581,9 +665,9 @@
     .recipe {
       border-top: 1px solid var(--line);
       padding: 11px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 12px;
     }
 
     .rc-head {
@@ -902,20 +986,21 @@
     <h1 id="h-title">Hideout-Ausbau</h1>
     <p class="lede" id="h-lede"></p>
     <div class="toolbar">
-      <button type="button" class="lang-toggle" onclick="toggleLanguage()">🌐 English</button>
+      <button type="button" class="lang-toggle" onclick="toggleLanguage()">🌐 Deutsch</button>
       <button type="button" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
-      <button type="button" onclick="resetData()" id="btn-reset">🔄 Zurücksetzen</button>
+      <button type="button" onclick="resetData()" id="btn-reset">🔄 Reset</button>
     </div>
     <div class="gates" id="gates"></div>
   </header>
 
-  <nav class="pagenav" id="pagenav" aria-label="Seitennavigation"></nav>
+  <nav class="pagenav" id="pagenav"></nav>
 
   <div class="tally">
     <div class="stat"><span class="num" id="t-parts">0</span><span class="lbl" id="t-parts-lbl"></span></div>
     <div class="bar"><i id="t-bar"></i></div>
     <div class="stat"><span class="num" id="t-stations">0</span><span class="lbl" id="t-stations-lbl"></span></div>
     <div class="stat"><span class="num" id="t-special">0</span><span class="lbl" id="t-special-lbl"></span></div>
+    <div class="stat"><span class="num" id="t-recipes">0</span><span class="lbl" id="t-recipes-lbl"></span></div>
   </div>
 
   <section id="material">
@@ -924,7 +1009,10 @@
       <p class="note" id="s1-note"></p>
     </div>
     <div class="scope" id="scope">
+      <button type="button" data-scope="open"></button>
       <button type="button" data-scope="l1"></button>
+      <button type="button" data-scope="l2"></button>
+      <button type="button" data-scope="l3"></button>
       <button type="button" data-scope="all"></button>
     </div>
     <div class="mats" id="mats"></div>
@@ -997,7 +1085,7 @@
   const translations = {
     de: {
       title: 'Hideout-Ausbau',
-      lede: 'Alle Materialien für die zwölf Stationen auf Stufe 1 — zusammengerechnet als Einkaufsliste und einzeln pro Station. Zähler und Häkchen bleiben im Browser gespeichert.',
+      lede: 'Alle 36 Ausbaustufen über 15 Stationen, die 23 Spezialteile mit Fundorten und die 22 Craft-Rezepte. Die Einkaufsliste zeigt auf Wunsch nur, was dir für die noch offenen Stufen fehlt. Zähler und Häkchen bleiben im Browser gespeichert.',
       gates: [
         ['Freischaltung: ', 'Lab Rat 2', ' + ', 'Artisan 2'],
         ['Schmuggel-Aufträge: ', 'Banshee 3'],
@@ -1007,14 +1095,23 @@
       stationsLbl: 'von {n} Ausbaustufen',
       specialLbl: 'von {n} Spezialteilen',
       nav: ['Material', 'Stationen', 'Rezepte', 'Spezialteile', 'Loot-Routen', 'Fundorte'],
+      scopeOpen: 'Noch offen',
       scopeL1: 'Stufe 1',
-      scopeAll: 'Komplettausbau',
+      scopeL2: 'Stufe 2',
+      scopeL3: 'Stufe 3',
+      scopeAll: 'Alles',
+      recipesLbl: 'von {n} Rezepten',
+      partsWord: 'Teile',
+      rareWord: 'selten · Fundort',
+      noSpawn: 'selten · kein Fundort bekannt',
+      nothingOpen: 'Nichts offen — alle abgehakten Stufen sind vollständig. Wechsle die Ansicht, um den restlichen Bedarf zu sehen.',
+      navAria: 'Seitennavigation',
       needs: 'braucht',
       needsCap: 'Braucht',
       recipesWord: 'Rezepte',
       oneSource: 'nur eine Quelle',
       s1h: 'Einkaufsliste',
-      s1note: 'Umschaltbar: nur die erste Stufe aller fünfzehn Stationen, oder der komplette Ausbau über alle Stufen. Die Liste wird aus den Stationsdaten gerechnet, die Zähler gelten für beide Ansichten.',
+      s1note: '„Noch offen" zeigt nur, was für die Stufen fehlt, die du unten noch nicht abgehakt hast — hakst du eine Stufe ab, verschwindet ihr Material hier. Daneben jede Stufe einzeln und der Gesamtbedarf. Gruppiert nach Materialart, seltene Teile stehen in ihrer Gruppe oben und sind orange markiert; der Link daneben führt zum Fundort. Die Zähler gelten in allen Ansichten.',
       s2h: 'Stationen und Ausbaustufen',
       s2note: 'Jede Stufe einzeln zum Abhaken. Eine höhere Stufe setzt immer die darunter voraus, zusätzliche Bedingungen stehen in Rot dabei. Nicht jede Station hat drei Stufen — Ventilation springt sogar von 1 auf 3.',
       s3h: 'Rezepte',
@@ -1045,7 +1142,7 @@
     },
     en: {
       title: 'Hideout Build-Out',
-      lede: 'Every material for all twelve level 1 stations — summed up as a shopping list and broken down per station. Counters and checkmarks are kept in your browser.',
+      lede: 'All 36 upgrade levels across 15 stations, the 23 special parts with their locations, and the 22 crafting recipes. The shopping list can show only what the levels you have left still need. Counters and checkmarks are kept in your browser.',
       gates: [
         ['Unlock: ', 'Lab Rat 2', ' + ', 'Artisan 2'],
         ['Smuggling tasks: ', 'Banshee 3'],
@@ -1055,14 +1152,23 @@
       stationsLbl: 'of {n} upgrade levels',
       specialLbl: 'of {n} special parts',
       nav: ['Materials', 'Stations', 'Recipes', 'Special parts', 'Loot routes', 'Spawns'],
+      scopeOpen: 'Still open',
       scopeL1: 'Level 1',
-      scopeAll: 'Full build-out',
+      scopeL2: 'Level 2',
+      scopeL3: 'Level 3',
+      scopeAll: 'Everything',
+      recipesLbl: 'of {n} recipes',
+      partsWord: 'parts',
+      rareWord: 'rare · where to find',
+      noSpawn: 'rare · no known location',
+      nothingOpen: 'Nothing open — every level you ticked is complete. Switch the view to see the remaining need.',
+      navAria: 'Page navigation',
       needs: 'requires',
       needsCap: 'Requires',
       recipesWord: 'recipes',
       oneSource: 'single source',
       s1h: 'Shopping List',
-      s1note: 'Switchable: level 1 of all fifteen stations, or the full build-out across every level. The list is calculated from the station data, and the counters apply to both views.',
+      s1note: '"Still open" shows only what the levels you have not yet ticked below still need — tick a level and its materials disappear from here. Next to it, each level on its own and the full requirement. Grouped by material type, with rare parts sorted to the top of their group and marked in orange; the link beside them jumps to where to find it. The counters apply in every view.',
       s2h: 'Stations and Upgrade Levels',
       s2note: 'Every level individually tickable. A higher level always needs the one below it; additional conditions are shown in red. Not every station has three levels — Ventilation even jumps from 1 to 3.',
       s3h: 'Recipes',
@@ -1093,7 +1199,7 @@
     }
   };
 
-  let currentLanguage = 'de';
+  let currentLanguage = 'en';
 
   function t(key) {
     return translations[currentLanguage][key];
@@ -1366,7 +1472,7 @@
       }
     },
     {
-      name: 'Tiger Bay — UNLRA HQ, Labor',
+      name: { de: 'Tiger Bay — UNLRA HQ, Labor', en: 'Tiger Bay — UNLRA HQ laboratory' },
       items: ['Laser Tube', 'Complex Glass Electrode', 'Microscope', 'Mechanical Pipette', 'Crystal Prism'],
       detail: {
         de: 'Zwei codegesicherte Laborräume. Der Code liegt als Post-it im UN-Büro des Hauptgebäudes nebenan, alternativ hilft ein Hacking-Tool. Vorher den Strom kappen, sonst Alarm. Laser Tube hinter der rechten Codetür, oft am Boden. Complex Glass Electrode im rechten Raum, am Boden oder auf dem Tisch neben dem Mikroskop. Der ergiebigste Einzelraum im Spiel — und entsprechend oft schon leergeräumt.',
@@ -1390,7 +1496,7 @@
       }
     },
     {
-      name: 'Tiger Bay — Zementfabrik',
+      name: { de: 'Tiger Bay — Zementfabrik', en: 'Tiger Bay — cement factory' },
       items: ['Fine Metal Mesh', 'Stainless Steel Sheet'],
       detail: {
         de: 'Am Boden, unter anderem links vom Schuppen mit der mechanischen Codetür und unter den Carports.',
@@ -1414,7 +1520,7 @@
       }
     },
     {
-      name: 'Küchen & Restaurants',
+      name: { de: 'Küchen & Restaurants', en: 'Kitchens & restaurants' },
       items: ['Burner Head', 'Refrigerant'],
       detail: {
         de: 'Überall wo Herde stehen. Refrigerant ist eine blaue Druckflasche, die wie Deko aussieht: Golfplatz-Haus und Hotelküche im Midnight Sapphire, Bootsverleih am Blue Lagoon, blaues Haus bei 178,161 nahe Pha Lang Airfield. Burner Head zusätzlich im Küchenregal von YBL-1.',
@@ -1422,7 +1528,7 @@
       }
     },
     {
-      name: 'Drogenlabor 197,144 & LZ Golf 1',
+      name: { de: 'Drogenlabor 197,144 & LZ Golf 1', en: 'Drug lab 197,144 & LZ Golf 1' },
       items: ['Laboratory Flask', 'Chemicals'],
       detail: {
         de: 'Drogenlabor bei 197,144. Dazu nordwestlich von LZ Golf 1 das Bauernhaus bei 174,161 und das Straßenhaus bei 172,161. Chemicals gibt es außerdem in Kliniken, Apotheken und Laboren.',
@@ -1576,20 +1682,20 @@
   ];
 
   const SOURCES = [
-    ['gzwhideout.com — Stationen und Stufen', 'https://gzwhideout.com/'],
-    ['gzwiki.org — Item- und Stationsseiten mit Fundorten', 'https://gzwiki.org/en/items/cnc-drill-bits'],
+    [{ de: 'gzwhideout.com — Stationen und Stufen', en: 'gzwhideout.com — stations and levels' }, 'https://gzwhideout.com/'],
+    [{ de: 'gzwiki.org — Item- und Stationsseiten mit Fundorten', en: 'gzwiki.org — item and station pages with locations' }, 'https://gzwiki.org/en/items/cnc-drill-bits'],
     ['GZW Items — Hideout Upgrades', 'https://gzwitems.com/hideout'],
     ['GZW Wiki — Hideout Guide & Build Order', 'https://grayzonewarfaregame.wiki/hideout/hideout-guide/'],
     ['GZW Wiki — Materials & Spawns', 'https://grayzonewarfaregame.wiki/hideout/materials/'],
     ['games.gg — Rooms, Stations and Build Order', 'https://games.gg/gray-zone-warfare/guides/hideout-rooms-stations-build-order/'],
     ['Games Horizon — The Ultimate Hideout Guide', 'https://gameshorizon.com/guides/gray-zone-warfare-0-5-hideout-guide/'],
-    ['Fandom Wiki — Hideout (Stufe 2/3, teilweise)', 'https://gray-zone-warfare.fandom.com/wiki/Hideout']
+    [{ de: 'Fandom Wiki — Hideout (teilweise)', en: 'Fandom Wiki — Hideout (partial)' }, 'https://gray-zone-warfare.fandom.com/wiki/Hideout']
   ];
 
   // Die Einkaufsliste wird aus den Stationen gerechnet, damit beide nie auseinanderlaufen.
   // Beide Bedarfslisten werden aus den Stationsdaten gerechnet, damit eine
   // korrigierte Kostenangabe nie aus dem Tritt gerät.
-  const NEED = { l1: {}, all: {} };
+  const NEED = { l1: {}, l2: {}, l3: {}, all: {} };
   const ALL_LEVELS = [];   // flache Liste aller Ausbaustufen
   let TOTAL_CASH = 0;
 
@@ -1600,53 +1706,126 @@
       TOTAL_CASH += lv.cash || 0;
       Object.entries(lv.cost).forEach(([m, q]) => {
         NEED.all[m] = (NEED.all[m] || 0) + q;
-        if (lv.lvl === 1) NEED.l1[m] = (NEED.l1[m] || 0) + q;
+        const tier = 'l' + lv.lvl;
+        NEED[tier][m] = (NEED[tier][m] || 0) + q;
       });
     });
   }));
 
-  const MAT_KEYS = { l1: [], all: [] };
-  const TOTAL_PARTS = { l1: 0, all: 0 };
-  ['l1', 'all'].forEach(scope => {
-    MAT_KEYS[scope] = Object.keys(MAT).filter(k => NEED[scope][k]);
-    TOTAL_PARTS[scope] = Object.values(NEED[scope]).reduce((a, b) => a + b, 0);
+  const SCOPES = ['open', 'l1', 'l2', 'l3', 'all'];
+  const TOTAL_PARTS = {};
+  ['l1', 'l2', 'l3', 'all'].forEach(s => {
+    TOTAL_PARTS[s] = Object.values(NEED[s]).reduce((a, b) => a + b, 0);
   });
+
+  // Welche Materialien eine Station rückgibt, die noch nicht abgehakt ist.
+  // Deshalb wird "open" bei jedem Häkchen neu gerechnet.
+  function openNeed() {
+    const map = {};
+    ALL_LEVELS.forEach(entry => {
+      if (state.built[entry.key]) return;
+      Object.entries(entry.lv.cost).forEach(([m, q]) => { map[m] = (map[m] || 0) + q; });
+    });
+    return map;
+  }
+
+  function scopeNeed() {
+    return currentScope === 'open' ? openNeed() : NEED[currentScope];
+  }
+
+  // Lookup vom Anzeigenamen auf den Materialschlüssel, damit Rezeptzutaten
+  // auf die Einkaufsliste verlinken können, wo es eine Entsprechung gibt.
+  const MAT_BY_NAME = {};
+  Object.entries(MAT).forEach(([k, m]) => { MAT_BY_NAME[m.name] = k; });
+
+  const SPECIAL_BY_KEY = {};
+  SPECIALS.forEach(sp => { SPECIAL_BY_KEY[sp.key] = sp; });
+
+  const CAT_ORDER = ['struct', 'mech', 'chem', 'elec', 'tool'];
 
   const TOTAL_SPECIAL = SPECIALS.reduce((sum, s) => sum + s.need, 0);
   const TOTAL_LEVELS = ALL_LEVELS.length;
-  const STATION_COUNT = ROOMS.reduce((n, r) => n + r.stations.length, 0);
+  const TOTAL_RECIPES = CRAFTING.reduce((n, g) => n + g.items.length, 0);
 
-  let currentScope = 'l1';
-  let state = { have: {}, built: {}, special: {} };
+  let currentScope = 'open';
+  let state = { have: {}, built: {}, special: {}, recipes: {} };
 
   function $(id) { return document.getElementById(id); }
 
   // Aufbau der Oberfläche
   function buildMats() {
     const box = $('mats');
+    const need = scopeNeed();
     box.innerHTML = '';
-    MAT_KEYS[currentScope].forEach(k => {
-      const el = document.createElement('div');
-      el.className = 'mat';
-      el.dataset.mat = k;
-      el.innerHTML =
-        '<span class="nm"></span>' +
-        '<span class="cat"></span>' +
-        '<span class="ctrl">' +
-          '<button type="button" data-step="-1" aria-label="-">&minus;</button>' +
-          '<span class="cnt"></span>' +
-          '<button type="button" data-step="1" aria-label="+">+</button>' +
-        '</span>';
-      el.querySelector('.nm').textContent = MAT[k].name;
-      el.querySelector('.cat').textContent = t('cats')[MAT[k].cat];
-      box.appendChild(el);
+
+    const keys = Object.keys(MAT).filter(k => need[k]);
+
+    if (!keys.length) {
+      const done = document.createElement('p');
+      done.className = 'empty';
+      done.textContent = t('nothingOpen');
+      box.appendChild(done);
+    }
+
+    // Nach Kategorie gruppieren, innerhalb der Gruppe seltene Teile zuerst
+    CAT_ORDER.forEach(cat => {
+      const inCat = keys.filter(k => MAT[k].cat === cat);
+      if (!inCat.length) return;
+      inCat.sort((a, b) => (SPECIAL_BY_KEY[b] ? 1 : 0) - (SPECIAL_BY_KEY[a] ? 1 : 0));
+
+      const group = document.createElement('div');
+      group.className = 'mat-group';
+
+      const head = document.createElement('h3');
+      head.className = 'cat-h';
+      head.textContent = t('cats')[cat];
+      const count = document.createElement('span');
+      count.textContent = inCat.reduce((n, k) => n + need[k], 0) + ' ' + t('partsWord');
+      head.appendChild(count);
+      group.appendChild(head);
+
+      const grid = document.createElement('div');
+      grid.className = 'mats';
+      inCat.forEach(k => grid.appendChild(matCard(k)));
+      group.appendChild(grid);
+
+      box.appendChild(group);
     });
 
-    // Umschalter Stufe 1 / Komplettausbau
     document.querySelectorAll('#scope button').forEach(b => {
       b.classList.toggle('on', b.dataset.scope === currentScope);
       b.setAttribute('aria-pressed', b.dataset.scope === currentScope ? 'true' : 'false');
     });
+  }
+
+  function matCard(k) {
+    const sp = SPECIAL_BY_KEY[k];
+    const el = document.createElement('div');
+    el.className = 'mat' + (sp ? ' rare' : '');
+    el.id = 'mat-' + k;
+    el.dataset.mat = k;
+    el.innerHTML =
+      '<span class="nm"></span>' +
+      '<span class="cat"></span>' +
+      '<span class="ctrl">' +
+        '<button type="button" data-step="-1" aria-label="-">&minus;</button>' +
+        '<span class="cnt"></span>' +
+        '<button type="button" data-step="1" aria-label="+">+</button>' +
+      '</span>';
+    el.querySelector('.nm').textContent = MAT[k].name;
+
+    const cat = el.querySelector('.cat');
+    if (sp) {
+      // Seltenes Teil: Kürzestfassung des Fundorts, verlinkt auf den Eintrag
+      const link = document.createElement('a');
+      link.href = '#sp-' + k;
+      link.className = 'rare-link';
+      link.textContent = sp.unknown ? t('noSpawn') : t('rareWord');
+      cat.appendChild(link);
+    } else {
+      cat.textContent = t('cats')[MAT[k].cat];
+    }
+    return el;
   }
 
   function buildRooms() {
@@ -1702,8 +1881,10 @@
 
           const cost = row.querySelector('.cost');
           Object.entries(lv.cost).forEach(([m, q]) => {
-            const chip = document.createElement('span');
-            chip.className = 'chip';
+            // Jedes Material verlinkt auf seinen Eintrag in der Einkaufsliste
+            const chip = document.createElement('a');
+            chip.className = 'chip' + (SPECIAL_BY_KEY[m] ? ' rare' : '');
+            chip.href = '#mat-' + m;
             chip.dataset.mat = m;
             chip.innerHTML = '<b>' + q + '&times;</b> ';
             chip.appendChild(document.createTextNode(MAT[m].name));
@@ -1712,7 +1893,7 @@
           if (lv.cash) {
             const chip = document.createElement('span');
             chip.className = 'chip cash';
-            chip.textContent = '$' + lv.cash.toLocaleString('de-DE');
+            chip.textContent = '$' + lv.cash.toLocaleString(currentLanguage === 'de' ? 'de-DE' : 'en-US');
             cost.appendChild(chip);
           }
 
@@ -1732,6 +1913,7 @@
     SPECIALS.forEach(sp => {
       const el = document.createElement('div');
       el.className = 'special';
+      el.id = 'sp-' + sp.key;
       el.dataset.special = sp.key;
       el.innerHTML =
         '<span class="nm"></span>' +
@@ -1769,7 +1951,7 @@
 
       const head = document.createElement('span');
       head.className = 'rh';
-      head.textContent = route.name;
+      head.textContent = typeof route.name === 'string' ? route.name : route.name[currentLanguage];
 
       const items = document.createElement('div');
       items.className = 'ritems';
@@ -1831,9 +2013,20 @@
       group.items.forEach(rec => {
         const row = document.createElement('div');
         row.className = 'recipe';
+        row.dataset.recipe = rec.name;
 
-        const head = document.createElement('div');
+        const cid = 'rc-' + rec.name.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.id = cid;
+        row.appendChild(cb);
+
+        const bodyWrap = document.createElement('div');
+        bodyWrap.className = 'rc-body';
+
+        const head = document.createElement('label');
         head.className = 'rc-head';
+        head.setAttribute('for', cid);
         const nm = document.createElement('strong');
         nm.textContent = rec.name;
         head.appendChild(nm);
@@ -1849,30 +2042,34 @@
           badge.textContent = t('oneSource');
           head.appendChild(badge);
         }
-        row.appendChild(head);
+        bodyWrap.appendChild(head);
 
         const cap = document.createElement('span');
         cap.className = 'rc-cap';
         cap.textContent = t('needsCap') + ': ' + rec.cap;
-        row.appendChild(cap);
+        bodyWrap.appendChild(cap);
 
         const ins = document.createElement('div');
         ins.className = 'cost';
         rec.inputs.forEach(name => {
-          const chip = document.createElement('span');
+          // Zutaten, die auch Baumaterial sind, verlinken auf die Einkaufsliste
+          const key = MAT_BY_NAME[name];
+          const chip = document.createElement(key ? 'a' : 'span');
           chip.className = 'chip';
+          if (key) chip.href = '#mat-' + key;
           chip.textContent = name;
           ins.appendChild(chip);
         });
-        row.appendChild(ins);
+        bodyWrap.appendChild(ins);
 
         if (rec.use) {
           const use = document.createElement('span');
           use.className = 'rc-use';
           use.textContent = rec.use[currentLanguage];
-          row.appendChild(use);
+          bodyWrap.appendChild(use);
         }
 
+        row.appendChild(bodyWrap);
         card.appendChild(row);
       });
 
@@ -1945,7 +2142,7 @@
       a.href = url;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.textContent = label;
+      a.textContent = typeof label === 'string' ? label : label[currentLanguage];
       li.appendChild(a);
       box.appendChild(li);
     });
@@ -1974,8 +2171,12 @@
     $('th-output').textContent = t('thOutput');
     $('th-time').textContent = t('thTime');
     $('t-stations-lbl').textContent = t('stationsLbl').replace('{n}', TOTAL_LEVELS);
-    document.querySelector('#scope [data-scope="l1"]').textContent = t('scopeL1');
-    document.querySelector('#scope [data-scope="all"]').textContent = t('scopeAll');
+    SCOPES.forEach(s => {
+      const btn = document.querySelector('#scope [data-scope="' + s + '"]');
+      if (btn) btn.textContent = t('scope' + s.charAt(0).toUpperCase() + s.slice(1));
+    });
+    $('t-recipes-lbl').textContent = t('recipesLbl').replace('{n}', TOTAL_RECIPES);
+    $('pagenav').setAttribute('aria-label', t('navAria'));
     buildNav();
     $('f-reliability').textContent = t('reliability');
     $('f-note').textContent = t('footerNote');
@@ -1986,10 +2187,12 @@
   }
 
   function updateView() {
-    const needMap = NEED[currentScope];
+    const needMap = scopeNeed();
     let parts = 0;
-    MAT_KEYS[currentScope].forEach(k => {
+    let scopeTotal = 0;
+    Object.keys(needMap).forEach(k => {
       const need = needMap[k];
+      scopeTotal += need;
       const have = Math.min(state.have[k] || 0, need);
       parts += have;
       const el = document.querySelector('.mat[data-mat="' + k + '"]');
@@ -2040,8 +2243,24 @@
     $('t-parts').textContent = parts;
     $('t-stations').textContent = built;
     $('t-special').textContent = specialParts;
-    $('t-bar').style.width = Math.round((parts / TOTAL_PARTS[currentScope]) * 100) + '%';
-    $('t-parts-lbl').textContent = t('partsLbl').replace('{n}', TOTAL_PARTS[currentScope]);
+    $('t-bar').style.width = scopeTotal ? Math.round((parts / scopeTotal) * 100) + '%' : '100%';
+    $('t-parts-lbl').textContent = t('partsLbl').replace('{n}', scopeTotal);
+
+    let crafted = 0;
+    CRAFTING.forEach(g => g.items.forEach(rec => {
+      const on = !!state.recipes[rec.name];
+      if (on) crafted++;
+      const row = document.querySelector('.recipe[data-recipe="' + cssEscape(rec.name) + '"]');
+      if (!row) return;
+      row.querySelector('input').checked = on;
+      row.classList.toggle('done', on);
+    }));
+    $('t-recipes').textContent = crafted;
+  }
+
+  // Namen enthalten Zeichen wie "%" und "-", die in Selektoren stören
+  function cssEscape(s) {
+    return s.replace(/["\\]/g, '\\$&');
   }
 
   // Speichern und Laden
@@ -2061,7 +2280,8 @@
       state = {
         have: Object.assign({}, parsed.have || {}),
         built: Object.assign({}, parsed.built || {}),
-        special: Object.assign({}, parsed.special || {})
+        special: Object.assign({}, parsed.special || {}),
+        recipes: Object.assign({}, parsed.recipes || {})
       };
       // Stände aus der Vorversion kannten nur Stationen ohne Stufe.
       // "storage" hieß damals die Kiste im Workshop.
@@ -2072,14 +2292,15 @@
         delete state.built[k];
       });
     } catch (e) {
-      state = { have: {}, built: {}, special: {} };
+      state = { have: {}, built: {}, special: {}, recipes: {} };
     }
   }
 
   function resetData() {
     if (confirm(t('resetConfirm'))) {
-      state = { have: {}, built: {}, special: {} };
+      state = { have: {}, built: {}, special: {}, recipes: {} };
       try { localStorage.removeItem('gzw-hideout-data'); } catch (e) {}
+      buildMats();
       updateView();
     }
   }
@@ -2164,13 +2385,50 @@
     if (!cb) return;
     const k = cb.closest('.level').dataset.level;
     if (cb.checked) state.built[k] = true; else delete state.built[k];
+    // Die Ansicht "Noch offen" hängt direkt an den Häkchen
+    if (currentScope === 'open') buildMats();
     updateView();
     saveData();
   });
 
+  $('crafting').addEventListener('change', ev => {
+    const cb = ev.target.closest('input[type="checkbox"]');
+    if (!cb) return;
+    const name = cb.closest('.recipe').dataset.recipe;
+    if (cb.checked) state.recipes[name] = true; else delete state.recipes[name];
+    updateView();
+    saveData();
+  });
+
+  // Ein angesprungenes Material kurz hervorheben, sonst findet man es nicht
+  function flashTarget() {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    document.querySelectorAll('.flash').forEach(e => e.classList.remove('flash'));
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 1600);
+  }
+
+  window.addEventListener('hashchange', () => { flashTarget(); markActiveNav(); });
+
+  // Ein Material kann in der gerade gewählten Ansicht fehlen. Dann erst auf
+  // "Alles" umschalten, sonst läuft der Sprung ins Leere.
+  document.addEventListener('click', ev => {
+    const link = ev.target.closest('a[href^="#mat-"]');
+    if (!link) return;
+    const id = link.getAttribute('href').slice(1);
+    if (document.getElementById(id)) return;
+    currentScope = 'all';
+    try { localStorage.setItem('gzw-scope', currentScope); } catch (e) {}
+    buildMats();
+    updateView();
+  });
+
   // Initialisierung
   try {
-    currentLanguage = localStorage.getItem('gzw-language') || 'de';
+    currentLanguage = localStorage.getItem('gzw-language') || 'en';
     currentScope = localStorage.getItem('gzw-scope') || 'l1';
   } catch (e) {}
   loadData();
