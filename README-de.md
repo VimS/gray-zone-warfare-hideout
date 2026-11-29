@@ -12,9 +12,11 @@ Eine interaktive Checkliste für die Materialien, die du zum Ausbau deines Hideo
 - ➕ **Zähler** - festhalten, wie viel du von jedem Material schon hast
 - ✅ **12 Stationen** - abhaken, was über alle drei Räume hinweg steht
 - 🟢 **Live-Abgleich** - ein Material an der Station wird grün, sobald du genug davon hast
-- 📊 **Fortschrittsbalken** - gesammelte Teile und gebaute Stationen auf einen Blick
+- 🔬 **23 Spezialteile** - die seltenen Sachen, an denen Stufe 2 und 3 hängen (Oszilloskop, Laserröhre, CNC-Bohrer, Kühlschmiermittel und der Rest), mit Gesamtbedarf über alle Stufen und der Station, die sie frisst
+- 🗺️ **9 Loot-Routen** - nach Orten sortiert statt nach Gegenständen, damit du siehst, was ein Abstecher einbringt
+- 📊 **Fortschrittsbalken** - gesammelte Teile, gebaute Stationen und gefundene Spezialteile auf einen Blick
 - 🧭 **Baureihenfolge** - Voraussetzungen stehen dort, wo eine Station eine andere braucht
-- 🗺️ **Fundorte** - woher die Materialien kommen, mit Angabe der Verlässlichkeit
+- 🚩 **Ehrliche Lücken** - Teile, zu denen niemand einen Fundort gemeldet hat, stehen als unbekannt da statt geraten
 - 💾 **Auto-Speicher** - Fortschritt wird lokal im Browser gespeichert
 - 🌐 **Zweisprachig** - Deutsch & Englisch Unterstützung
 - 🌙 **Dark Mode** - komfortables dunkles Theme
@@ -52,13 +54,24 @@ Hardware • Software • Micro Electronics • Machine Tools • Storage Equipm
 
 Stufe-1-Bauten kosten ausschließlich Material. Geld kommt ab Stufe 3 dazu, grob $30.000 bis $45.000 pro Station.
 
+## 🔬 Wo sich die seltenen Teile ballen
+
+Zwei Orte decken den Großteil der Spezialteile ab:
+
+- **Northern Reach, Supply Yard** - Oscilloscope, HEPA Filter, CNC Drill Bits, Tooling Coolant, Stainless Steel Sheet, Fine Metal Mesh
+- **Tiger Bay, Labor im UNLRA HQ** - Laser Tube, Complex Glass Electrode, Microscope, Mechanical Pipette, Crystal Prism, alles aus einem codegesicherten Raum
+
+Die Infirmary in Fort Narith ist der Ausweichort für die Laborsachen, wenn das UNLRA-Labor schon leergeräumt ist. Der Rest steht auf der Seite.
+
 ## 📐 Wie belastbar sind die Zahlen?
 
-Die Stufe-1-Kosten stimmen über vier unabhängige Community-Guides hinweg überein. Sie stammen **nicht** aus offiziellen Patch Notes - prüf sie im Zweifel an der Baumaske im Spiel nach, besonders nach einem Hotfix.
+Alles hier stammt aus Community-Quellen, **nicht** aus offiziellen Patch Notes - prüf es im Zweifel an der Baumaske im Spiel nach.
 
-Stufe 2 und 3 sind öffentlich kaum dokumentiert. Nur sechs Rezepte sind durch eine Quelle belegt, der Rest steht in jedem geprüften Wiki leer. Diese Lücken sind als Lücken ausgewiesen und nicht geraten.
+Die Stufe-1-Kosten stimmen über mehrere unabhängige Guides überein. Die Fundorte sind durchweg Spielermeldungen, keiner davon ist ein garantierter Spawn - die Beute hängt an gemeinsamen Container-Pools, dieselbe Kiste kann beim nächsten Mal etwas ganz anderes enthalten. Bei **Zinc Electrode, Server CPU und Vapor Lamp** hat bisher niemand einen Fundort gemeldet; sie stehen als unbekannt da statt mit einer Vermutung gefüllt.
 
-Die Quellen stehen unten auf der Seite. Stand: Update 0.5 Rogue Ops (22. Oktober 2026), Hotfix 0.5.0.2.
+Drei Stationen (Laboratory Storage, Ventilation System, RF Sensors) haben öffentlich noch kein vollständiges Stufe-1-Rezept, die Einkaufsliste deckt also 12 der 15 Stationen ab.
+
+Die Quellen stehen unten auf der Seite. Stand: 0.5.1.1, Stationsdaten geprüft im November 2026.
 
 ## 💾 Datenspeicherung
 

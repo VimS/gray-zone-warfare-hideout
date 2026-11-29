@@ -12,9 +12,11 @@ An interactive checklist for the materials you need to build out your Hideout in
 - ➕ **Counters** - track how many of each material you already have
 - ✅ **12 stations** - tick off what you have built across all three rooms
 - 🟢 **Live coverage** - a station's material turns green once you have enough of it
-- 📊 **Progress bar** - parts collected and stations built at a glance
+- 🔬 **23 special parts** - the rare items levels 2 and 3 hinge on (Oscilloscope, Laser Tube, CNC Drill Bits, Tooling Coolant and the rest), with the total need across all levels and which station eats them
+- 🗺️ **9 loot routes** - sorted by location rather than by item, so you can see what a detour is worth
+- 📊 **Progress bar** - parts collected, stations built and special parts found at a glance
 - 🧭 **Build order** - prerequisites are called out where one station needs another
-- 🗺️ **Spawn notes** - where the materials come from, with confidence marked
+- 🚩 **Honest gaps** - items nobody has reported a location for are marked as such instead of guessed at
 - 💾 **Auto-save** - progress is kept locally in your browser
 - 🌐 **Bilingual** - switch between English and German
 - 🌙 **Dark Mode** - comfortable dark theme
@@ -52,13 +54,24 @@ Hardware • Software • Micro Electronics • Machine Tools • Storage Equipm
 
 Level 1 builds cost materials only. Cash enters at level 3, roughly $30,000 to $45,000 per station.
 
+## 🔬 Where the Rare Parts Cluster
+
+Two locations cover most of the special parts:
+
+- **Northern Reach, Supply Yard** - Oscilloscope, HEPA Filter, CNC Drill Bits, Tooling Coolant, Stainless Steel Sheet, Fine Metal Mesh
+- **Tiger Bay, UNLRA HQ laboratory** - Laser Tube, Complex Glass Electrode, Microscope, Mechanical Pipette, Crystal Prism, all from one code-locked room
+
+Fort Narith's infirmary is the fallback for the lab items when the UNLRA lab is already stripped. The page lists the rest.
+
 ## 📐 How Accurate Is This?
 
-The level 1 costs agree across four independent community guides. They are **not** from official patch notes, so check them against the in-game build screen if in doubt, especially after a hotfix.
+Everything here comes from community sources, **not** from official patch notes, so check it against the in-game build screen if in doubt.
 
-Levels 2 and 3 are largely undocumented in public. Only six recipes are backed up by a source; the rest are blank in every wiki checked. Those gaps are shown as gaps rather than guessed at.
+The level 1 costs agree across several independent guides. The locations are all player reports and none is a guaranteed spawn - loot draws from shared container pools, so the same crate can hold something entirely different next time. For **Zinc Electrode, Server CPU and Vapor Lamp** nobody has reported a location at all; they are marked as unknown rather than filled with a guess.
 
-Sources are listed at the bottom of the page. State: update 0.5 Rogue Ops (22 October 2026), hotfix 0.5.0.2.
+Three stations (Laboratory Storage, Ventilation System, RF Sensors) have no fully documented level 1 recipe in public yet, so the shopping list covers 12 of the 15 stations.
+
+Sources are listed at the bottom of the page. State: 0.5.1.1, station data checked in November 2026.
 
 ## 💾 Data Storage
 

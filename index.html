@@ -462,6 +462,134 @@
       color: var(--muted);
     }
 
+    /* Spezialteile */
+    .specials {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 8px;
+    }
+
+    .special {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--line);
+      border-radius: 2px;
+      padding: 10px 11px;
+      min-width: 0;
+    }
+
+    .special.done { border-left-color: var(--ok); }
+    .special.part { border-left-color: var(--accent); }
+    .special.unknown { border-left-color: var(--warn); }
+
+    .special .nm {
+      grid-column: 1;
+      grid-row: 1;
+      font-weight: 500;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .special .uses {
+      grid-column: 1;
+      grid-row: 2;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .special .spot {
+      grid-column: 1;
+      grid-row: 3;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .special.unknown .spot { color: var(--warn); }
+
+    .special .ctrl {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .special .cnt {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-width: 3.6em;
+      text-align: center;
+    }
+
+    .special .cnt .of {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .special button {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 5px;
+      margin-left: 6px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Loot-Routen */
+    .routes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .route {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 2px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .route .rh {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .route .ritems {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .route .detail {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
     /* Fundorte */
     ul.spots {
       list-style: none;
@@ -542,6 +670,7 @@
     <div class="stat"><span class="num" id="t-parts">0</span><span class="lbl" id="t-parts-lbl"></span></div>
     <div class="bar"><i id="t-bar"></i></div>
     <div class="stat"><span class="num" id="t-stations">0</span><span class="lbl" id="t-stations-lbl"></span></div>
+    <div class="stat"><span class="num" id="t-special">0</span><span class="lbl" id="t-special-lbl"></span></div>
   </div>
 
   <section>
@@ -587,6 +716,22 @@
 
   <section>
     <div class="sec-head">
+      <h2 id="s5-h"></h2>
+      <p class="note" id="s5-note"></p>
+    </div>
+    <div class="specials" id="specials"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 id="s6-h"></h2>
+      <p class="note" id="s6-note"></p>
+    </div>
+    <div class="routes" id="routes"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
       <h2 id="s4-h"></h2>
       <p class="note" id="s4-note"></p>
     </div>
@@ -614,14 +759,22 @@
       ],
       partsLbl: 'von 52 Teilen',
       stationsLbl: 'von 12 Stationen gebaut',
+      specialLbl: 'von {n} Spezialteilen',
       s1h: 'Einkaufsliste Stufe 1',
-      s1note: 'Die Summe über alle zwölf Stationen: 28 verschiedene Materialien, 52 Teile. Stufe-1-Bauten kosten ausschließlich Material, kein Geld.',
+      s1note: 'Die Summe über zwölf Stationen: 28 verschiedene Materialien, 52 Teile. Stufe-1-Bauten kosten ausschließlich Material, kein Geld. Drei weitere Stationen existieren — Laboratory Storage, Ventilation System und RF Sensors — deren Stufe-1-Rezept ist öffentlich noch nicht vollständig dokumentiert.',
       s2h: 'Stationen und Baureihenfolge',
       s2note: 'Einige Stationen setzen die Kapazität einer anderen voraus — die steht jeweils in Rot dabei. Der Generator liefert den Strom für alles Weitere und gehört deshalb zuerst gebaut.',
       s3h: 'Stufe 2 und 3',
       s3note: 'Hier ist der öffentliche Wissensstand lückenhaft. Für die meisten Stationen sind die höheren Stufen nirgends dokumentiert, die Spiele-Wikis führen sie noch als Platzhalter. Was belegt ist:',
       s4h: 'Woher das Zeug kommt',
       s4note: 'Die Spawns sind größtenteils zufällig und teilen sich gemeinsame Pools. Eine Ortsangabe ist deshalb eine Wahrscheinlichkeit, keine Garantie.',
+      s5h: 'Spezialteile',
+      s5note: 'Die seltenen Teile, an denen der Ausbau auf Stufe 2 und 3 tatsächlich hängt. Die Menge ist der Gesamtbedarf über alle Stationen und Stufen. Was davon schon in der Stufe-1-Liste oben steht, ist markiert.',
+      s6h: 'Loot-Routen',
+      s6note: 'Nach Orten sortiert statt nach Gegenständen — so siehst du, was ein Abstecher einbringt. Zwei Orte decken zusammen den Großteil der Spezialteile ab.',
+      specialsFor: 'Gebraucht für',
+      alsoLvl1: 'auch Stufe 1',
+      noLocation: 'Kein Fundort bekannt — bisher hat niemand einen gemeldet.',
       thStation: 'Station',
       thLevel: 'Stufe',
       thMaterial: 'Material',
@@ -629,7 +782,7 @@
       coH: 'Was du auf Stufe 3 einplanen solltest',
       coP1: 'Ab Stufe 3 kommt zum Material Geld dazu, nach Spielerberichten grob $30.000 bis $45.000 pro Station. Namentlich bekannt sind der Multiple Burner Array mit $40.000 und ein Stainless Steel Tank mit $45.000 — bei letzterem ist offen, zu welcher Station und Stufe er gehört.',
       coP2: 'Zwei gemeldete Eigenheiten: Die Karte des Cooling Fan springt von Stufe 1 direkt auf Stufe 3, und manche Karten zeigen ihr Rezept erst, wenn die vorhergehende Station steht. Beides ist Community-Bericht, nicht bestätigt.',
-      reliability: 'Belastbarkeit der Zahlen: Die Stufe-1-Kosten stimmen über vier unabhängige Guides hinweg überein. Sie stammen aber aus Community-Quellen, nicht aus offiziellen Patch Notes — prüf sie im Zweifel an der Baumaske im Spiel nach, besonders nach einem Hotfix. Stand: Update 0.5 Rogue Ops vom 22. Oktober 2026, Hotfix 0.5.0.2.',
+      reliability: 'Belastbarkeit der Zahlen: Alles hier stammt aus Community-Quellen, nicht aus offiziellen Patch Notes — prüf es im Zweifel an der Baumaske im Spiel nach. Die Stufe-1-Kosten stimmen über mehrere unabhängige Guides überein. Die Fundorte sind durchweg Spielermeldungen, keiner davon ist ein garantierter Spawn: Die Beute hängt an gemeinsamen Container-Pools, dieselbe Kiste kann beim nächsten Mal etwas ganz anderes enthalten. Bei Zinc Electrode, Server CPU und Vapor Lamp hat bisher niemand einen Fundort gemeldet. Stand: 0.5.1.1, Stationsdaten geprüft im November 2026.',
       footerNote: 'Speichert den Fortschritt lokal im Browser (localStorage). Nichts wird hochgeladen, und auf einem anderen Gerät fängst du bei null an.',
       reset: '🔄 Zurücksetzen',
       resetConfirm: 'Wirklich alle Zähler und Häkchen zurücksetzen?',
@@ -649,14 +802,22 @@
       ],
       partsLbl: 'of 52 parts',
       stationsLbl: 'of 12 stations built',
+      specialLbl: 'of {n} special parts',
       s1h: 'Shopping List, Level 1',
-      s1note: 'The sum across all twelve stations: 28 different materials, 52 parts. Level 1 builds cost materials only, no cash.',
+      s1note: 'The sum across twelve stations: 28 different materials, 52 parts. Level 1 builds cost materials only, no cash. Three further stations exist — Laboratory Storage, Ventilation System and RF Sensors — whose level 1 recipe is not fully documented in public yet.',
       s2h: 'Stations and Build Order',
       s2note: 'Some stations require capacity from another one — shown in red below. The generator powers everything else, so build it first.',
       s3h: 'Level 2 and 3',
       s3note: 'Public knowledge is patchy here. For most stations the higher levels are documented nowhere, and the game wikis still list them as placeholders. What is backed up:',
       s4h: 'Where the Stuff Comes From',
       s4note: 'Spawns are largely random and draw from shared pools. A location is therefore a probability, not a guarantee.',
+      s5h: 'Special Parts',
+      s5note: 'The rare parts the level 2 and 3 build-out actually hinges on. The quantity is the total need across all stations and levels. Anything that also appears in the level 1 list above is marked.',
+      s6h: 'Loot Routes',
+      s6note: 'Sorted by location rather than by item, so you can see what a detour yields. Two locations together cover most of the special parts.',
+      specialsFor: 'Needed for',
+      alsoLvl1: 'also level 1',
+      noLocation: 'No known location — nobody has reported one yet.',
       thStation: 'Station',
       thLevel: 'Level',
       thMaterial: 'Materials',
@@ -664,7 +825,7 @@
       coH: 'What to Budget for at Level 3',
       coP1: 'From level 3 on, cash is added on top of materials — player reports put it at roughly $30,000 to $45,000 per station. Two are known by name: the Multiple Burner Array at $40,000 and a Stainless Steel Tank at $45,000, though it is unclear which station and level the latter belongs to.',
       coP2: 'Two reported quirks: the Cooling Fan card jumps from level 1 straight to level 3, and some cards only reveal their recipe once the preceding station is built. Both are community reports, not confirmed.',
-      reliability: 'How solid these numbers are: the level 1 costs agree across four independent guides. They come from community sources rather than official patch notes, so check them against the in-game build screen if in doubt, especially after a hotfix. As of update 0.5 Rogue Ops, released 22 October 2026, hotfix 0.5.0.2.',
+      reliability: 'How solid these numbers are: everything here comes from community sources rather than official patch notes, so check it against the in-game build screen if in doubt. The level 1 costs agree across several independent guides. The locations are all player reports and none of them is a guaranteed spawn: loot draws from shared container pools, and the same crate can hold something entirely different next time. For Zinc Electrode, Server CPU and Vapor Lamp nobody has reported a location at all. As of 0.5.1.1, station data checked in November 2026.',
       footerNote: 'Progress is stored locally in your browser (localStorage). Nothing is uploaded, and on another device you start from zero.',
       reset: '🔄 Reset',
       resetConfirm: 'Really reset all counters and checkmarks?',
@@ -780,7 +941,152 @@
     { station: 'Heat Source', dev: 'Multiple Burner Array', level: 3, mats: '10 Steel, 5 Plumbing Parts, 5 Construction Material, 2 Burner Head, 2 Mechanical Parts', cash: '$40.000' },
     { station: 'Reaction Vessel', level: 2, mats: '4 Steel, 2 Chemicals, 1 Zinc Electrode', cash: '—' },
     { station: 'Hardware', level: 2, mats: '1 Motherboard, 1 Graphics Card, 1 CPU, 2 Plumbing Parts, 3 RAM, 1 Power Supply', cash: '—' },
-    { station: 'Hardware', level: 3, mats: '1 Motherboard, 1 Server CPU, 5 Electrical Parts, 4 RAM, 1 Power Supply', cash: '$45.000' }
+    { station: 'Hardware', level: 3, mats: '1 Motherboard, 1 Server CPU, 5 Electrical Parts, 4 RAM, 1 Power Supply', cash: '$45.000' },
+    { station: 'Machine Tools', dev: 'CNC System', level: 2, mats: '3 Steel, 2 Mechanical Parts, 1 Electrical Parts, 1 Tooling Coolant, 1 CNC Drill Bits · braucht 2 kW', cash: '—' }
+  ];
+
+  // Seltene Teile: Gesamtbedarf über alle Stationen und Stufen.
+  // "lvl1" markiert, was schon in der Stufe-1-Einkaufsliste oben steht.
+  const SPECIALS = [
+    { key: 'oscilloscope', name: 'Oscilloscope', need: 3, uses: 'Micro Electronics II ×1 · Micro Electronics III ×1 · RF Sensors II ×1',
+      spot: { de: 'Northern Reach Supply Yard & HQ · Tiger Bay Trade Depot · Toto Hardware in der Mall',
+              en: 'Northern Reach Supply Yard & HQ · Tiger Bay Trade Depot · Toto Hardware in the mall' } },
+    { key: 'lasertube', name: 'Laser Tube', need: 1, uses: 'RF Sensors II ×1',
+      spot: { de: 'Labor im UNLRA HQ (Tiger Bay) · Fort Narith Infirmary, Obergeschoss',
+              en: 'UNLRA HQ laboratory (Tiger Bay) · Fort Narith infirmary, upper floor' } },
+    { key: 'cncbits', name: 'CNC Drill Bits', need: 1, uses: 'Machine Tools II ×1',
+      spot: { de: 'Northern Reach Supply Yard, Südwest-Büro · Fort Narith HQ · Lakevale Sanctuary',
+              en: 'Northern Reach Supply Yard, southwest office · Fort Narith HQ · Lakevale Sanctuary' } },
+    { key: 'coolant', name: 'Tooling Coolant', need: 1, uses: 'Machine Tools II ×1',
+      spot: { de: 'Northern Reach Supply Yard (Schuppen und Südwest-Büro) · Tiger Bay Trade Depot. Gilt als selten.',
+              en: 'Northern Reach Supply Yard (shed and southwest office) · Tiger Bay Trade Depot. Considered rare.' } },
+    { key: 'burnerhead', name: 'Burner Head', need: 3, uses: 'Heat Source II ×1 · Heat Source III ×2',
+      spot: { de: 'Küchen und Restaurants mit Herd · YBL-1 Küchenregal · HQ-Gebäude in Tiger Bay und Fort Narith',
+              en: 'Kitchens and restaurants with stoves · YBL-1 kitchen shelves · HQ buildings at Tiger Bay and Fort Narith' } },
+    { key: 'zinc', name: 'Zinc Electrode', need: 1, uses: 'Reaction Vessel II ×1', unknown: true },
+    { key: 'servercpu', name: 'Server CPU', need: 1, uses: 'Hardware III ×1', unknown: true },
+    { key: 'hepa', name: 'HEPA Filter', need: 2, uses: 'Ventilation System II ×1 · III ×1', disputed: true,
+      spot: { de: 'Northern Reach Supply Yard (gleiche Schuppen wie Oscilloscope) und HQ-Garagen · Tiger Bay Trade Depot und Toto Hardware',
+              en: 'Northern Reach Supply Yard (same sheds as the oscilloscope) and HQ garages · Tiger Bay Trade Depot and Toto Hardware' } },
+    { key: 'siggen', name: 'Signal Generator', need: 2, uses: 'RF Sensors I ×1 · RF Sensors II ×1',
+      spot: { de: 'Zerstörte Campsites. Genauer ist nichts bekannt.',
+              en: 'Trashed campsites. Nothing more precise is known.' } },
+    { key: 'microscope', name: 'Microscope', need: 1, uses: 'Micro Electronics III ×1',
+      spot: { de: 'Labor im UNLRA HQ (Tiger Bay) · Fort Narith Infirmary, 2. Etage',
+              en: 'UNLRA HQ laboratory (Tiger Bay) · Fort Narith infirmary, 2nd floor' } },
+    { key: 'refrigerant', name: 'Refrigerant', need: 4, uses: 'Laboratory Storage I ×1 · II ×1 · III ×2',
+      spot: { de: 'Küchen. Blaue Druckflasche, sieht wie Deko aus. Midnight Sapphire, Blue Lagoon, Haus bei 178,161',
+              en: 'Kitchens. A blue cylinder that looks like decoration. Midnight Sapphire, Blue Lagoon, house at 178,161' } },
+    { key: 'waterpump', name: 'Water Pump', need: 1, uses: 'Extraction Vessel II ×1',
+      spot: { de: 'Blaue Building-Materials-Kisten, unter anderem am Small Marketplace',
+              en: 'Blue Building Materials Crates, among them the Small Marketplace' } },
+    { key: 'sssheet', name: 'Stainless Steel Sheet', need: 7, uses: 'Reaction Vessel III ×3 · Workshop Storage III ×4',
+      spot: { de: 'Northern Reach Supply Yard und bei den Büros · Tiger Bay Zementfabrik und Trade Depot',
+              en: 'Northern Reach Supply Yard and by the offices · Tiger Bay cement factory and Trade Depot' } },
+    { key: 'mesh', name: 'Fine Metal Mesh', need: 3, uses: 'Filtration II ×3',
+      spot: { de: 'Tiger Bay Zementfabrik und Trade Depot · Northern Reach Supply Yard. Gilt als sehr selten.',
+              en: 'Tiger Bay cement factory and Trade Depot · Northern Reach Supply Yard. Considered very rare.' } },
+    { key: 'electrode', name: 'Complex Glass Electrode', need: 1, lvl1: true, uses: 'Analysis I ×1',
+      spot: { de: 'Labor im UNLRA HQ (Tiger Bay) · Fort Narith Infirmary, oberste Etage',
+              en: 'UNLRA HQ laboratory (Tiger Bay) · Fort Narith infirmary, top floor' } },
+    { key: 'flask', name: 'Laboratory Flask', need: 2, lvl1: true, uses: 'Glassware I ×1 · Glassware II ×1',
+      spot: { de: 'Drogenlabor bei 197,144 · Bauernhaus 174,161 und Straßenhaus 172,161 nordwestlich von LZ Golf 1',
+              en: 'Drug lab at 197,144 · farmhouse 174,161 and roadside house 172,161 northwest of LZ Golf 1' } },
+    { key: 'indicator', name: 'Analog Indicator', need: 2, lvl1: true, uses: 'Extraction Vessel I ×1 · II ×1',
+      spot: { de: 'Werkzeugkisten. Einzelmeldung, mehr ist nicht bekannt.',
+              en: 'Toolboxes. Single report, nothing more is known.' } },
+    { key: 'silicone', name: 'Silicone Sealant', need: 1, lvl1: true, uses: 'Reaction Vessel I ×1',
+      spot: { de: 'Northern Reach · blaue Kisten an der Baustelle bei 150,168',
+              en: 'Northern Reach · blue crates at the construction site at 150,168' } },
+    { key: 'milsw', name: 'Military Software', need: 3, lvl1: true, uses: 'Software I ×1 · Software II ×2',
+      spot: { de: 'Militärische Orte: Fort Narith, YBL-1, Hunter’s Paradise, Airfield',
+              en: 'Military sites: Fort Narith, YBL-1, Hunter’s Paradise, airfield' } },
+    { key: 'chemicals', name: 'Chemicals', need: 2, uses: 'Reaction Vessel II ×2',
+      spot: { de: 'Kliniken, Apotheken und Labore · Drogenlabor bei 197,144 · Häuser bei LZ Golf 1',
+              en: 'Clinics, pharmacies and laboratories · drug lab at 197,144 · houses near LZ Golf 1' } },
+    { key: 'pipette', name: 'Mechanical Pipette', need: 1, uses: 'Glassware II ×1',
+      spot: { de: 'Labor im UNLRA HQ (Tiger Bay)',
+              en: 'UNLRA HQ laboratory (Tiger Bay)' } },
+    { key: 'prism', name: 'Crystal Prism', need: 1, uses: 'Analysis II ×1',
+      spot: { de: 'Kein bestätigter Fundort. Gemeldet in denselben Räumen wie die Complex Glass Electrode.',
+              en: 'No confirmed location. Reported in the same rooms as the Complex Glass Electrode.' } },
+    { key: 'vaporlamp', name: 'Vapor Lamp', need: 1, uses: 'Analysis II ×1', unknown: true }
+  ];
+
+  // Loot-Routen: nach Ort gruppiert, damit ein Abstecher sich lohnt
+  const ROUTES = [
+    {
+      name: 'Northern Reach — Supply Yard',
+      items: ['Oscilloscope', 'HEPA Filter', 'CNC Drill Bits', 'Tooling Coolant', 'Stainless Steel Sheet', 'Fine Metal Mesh'],
+      detail: {
+        de: 'Nordende der Basis. Oscilloscope und HEPA Filter liegen in den beiden kleinen Blechschuppen und im Gebäude links unten mitten im Hof, am Boden oder auf einer Palette. CNC Drill Bits und Tooling Coolant im Südwest-Büro. Stainless Steel Sheet und Fine Metal Mesh aus den blauen Building-Materials-Kisten im Hof und bei den Büros.',
+        en: 'North end of the base. Oscilloscope and HEPA Filter sit in the two small metal sheds and in the bottom-left building in the middle of the yard, on the ground or on a pallet. CNC Drill Bits and Tooling Coolant in the southwest office. Stainless Steel Sheet and Fine Metal Mesh from the blue Building Materials Crates in the yard and by the offices.'
+      }
+    },
+    {
+      name: 'Tiger Bay — UNLRA HQ, Labor',
+      items: ['Laser Tube', 'Complex Glass Electrode', 'Microscope', 'Mechanical Pipette', 'Crystal Prism'],
+      detail: {
+        de: 'Zwei codegesicherte Laborräume. Der Code liegt als Post-it im UN-Büro des Hauptgebäudes nebenan, alternativ hilft ein Hacking-Tool. Vorher den Strom kappen, sonst Alarm. Laser Tube hinter der rechten Codetür, oft am Boden. Complex Glass Electrode im rechten Raum, am Boden oder auf dem Tisch neben dem Mikroskop. Der ergiebigste Einzelraum im Spiel — und entsprechend oft schon leergeräumt.',
+        en: 'Two code-locked lab rooms. The code is on a post-it in the UN office of the main building next door; a hacking tool works too. Cut the power first or you set off the alarm. Laser Tube behind the right-hand coded door, often on the floor. Complex Glass Electrode in the right-hand room, on the floor or on the desk next to the microscope. The single richest room in the game — and correspondingly often already stripped.'
+      }
+    },
+    {
+      name: 'Fort Narith — Infirmary',
+      items: ['Laser Tube', 'Complex Glass Electrode', 'Microscope', 'Crystal Prism'],
+      detail: {
+        de: 'Zweite Etage, letzte Tür rechts vor den verschlossenen Türen, plus die umliegenden Büros. Laser Tube unter dem Schreibtisch im rechten Büro. Complex Glass Electrode auf dem Schreibtisch, im zweiten Büro oder auf einem Rollwagen. Die Alternative zum UNLRA-Labor, wenn das schon geplündert ist.',
+        en: 'Second floor, last door on the right before the locked doors, plus the offices around it. Laser Tube under the desk in the right-hand office. Complex Glass Electrode on the desk, in the second office or on a rolling cart. The alternative to the UNLRA lab when that one is already picked clean.'
+      }
+    },
+    {
+      name: 'Tiger Bay — Trade Depot',
+      items: ['Oscilloscope', 'Tooling Coolant', 'HEPA Filter', 'Stainless Steel Sheet', 'Fine Metal Mesh'],
+      detail: {
+        de: 'Oscilloscope in der großen Halle hinten links, unter den Wandregalen nahe der verschlossenen Tür. HEPA Filter im Hauptgebäude nahe der Codetür. Fine Metal Mesh draußen im Gelände an den Mauern — nicht in der Halle mit den Kartons.',
+        en: 'Oscilloscope in the big warehouse, back-left corner, under the wall shelves near the locked door. HEPA Filter in the main building near the code-locked door. Fine Metal Mesh outside in the compound near the walls — not in the cardboard-box warehouse.'
+      }
+    },
+    {
+      name: 'Tiger Bay — Zementfabrik',
+      items: ['Fine Metal Mesh', 'Stainless Steel Sheet'],
+      detail: {
+        de: 'Am Boden, unter anderem links vom Schuppen mit der mechanischen Codetür und unter den Carports.',
+        en: 'On the ground, among other places left of the shack with the mechanical code door and under the carports.'
+      }
+    },
+    {
+      name: 'Fort Narith — HQ',
+      items: ['CNC Drill Bits', 'Burner Head', 'Military Software'],
+      detail: {
+        de: 'CNC Drill Bits im Erdgeschoss, am Ende des linken Flurs vom Eingang, im Raum mit den Maschinen.',
+        en: 'CNC Drill Bits on the ground floor, at the end of the left corridor from the entrance, in the room with machinery.'
+      }
+    },
+    {
+      name: 'Lakevale Sanctuary (Asylum)',
+      items: ['CNC Drill Bits', 'HEPA Filter'],
+      detail: {
+        de: 'CNC Drill Bits in der Sargwerkstatt. HEPA Filter im Keller des neuen Sanatoriums, allerdings nur eine Einzelmeldung.',
+        en: 'CNC Drill Bits in the coffin workroom. HEPA Filter in the basement of the new sanitarium, though that is a single report.'
+      }
+    },
+    {
+      name: 'Küchen & Restaurants',
+      items: ['Burner Head', 'Refrigerant'],
+      detail: {
+        de: 'Überall wo Herde stehen. Refrigerant ist eine blaue Druckflasche, die wie Deko aussieht: Golfplatz-Haus und Hotelküche im Midnight Sapphire, Bootsverleih am Blue Lagoon, blaues Haus bei 178,161 nahe Pha Lang Airfield. Burner Head zusätzlich im Küchenregal von YBL-1.',
+        en: 'Anywhere there are stoves. Refrigerant is a blue cylinder that looks like decoration: golf course house and hotel kitchen at Midnight Sapphire, boat rental at Blue Lagoon, blue house at 178,161 near Pha Lang Airfield. Burner Head additionally on the kitchen shelves at YBL-1.'
+      }
+    },
+    {
+      name: 'Drogenlabor 197,144 & LZ Golf 1',
+      items: ['Laboratory Flask', 'Chemicals'],
+      detail: {
+        de: 'Drogenlabor bei 197,144. Dazu nordwestlich von LZ Golf 1 das Bauernhaus bei 174,161 und das Straßenhaus bei 172,161. Chemicals gibt es außerdem in Kliniken, Apotheken und Laboren.',
+        en: 'Drug lab at 197,144. Plus, northwest of LZ Golf 1, the farmhouse at 174,161 and the roadside house at 172,161. Chemicals also turn up in clinics, pharmacies and laboratories.'
+      }
+    }
   ];
 
   // Fundorte
@@ -836,6 +1142,9 @@
   ];
 
   const SOURCES = [
+    ['gzwhideout.com — Stationen und Stufen', 'https://gzwhideout.com/'],
+    ['gzwiki.org — Item- und Stationsseiten mit Fundorten', 'https://gzwiki.org/en/items/cnc-drill-bits'],
+    ['GZW Items — Hideout Upgrades', 'https://gzwitems.com/hideout'],
     ['GZW Wiki — Hideout Guide & Build Order', 'https://grayzonewarfaregame.wiki/hideout/hideout-guide/'],
     ['GZW Wiki — Materials & Spawns', 'https://grayzonewarfaregame.wiki/hideout/materials/'],
     ['games.gg — Rooms, Stations and Build Order', 'https://games.gg/gray-zone-warfare/guides/hideout-rooms-stations-build-order/'],
@@ -852,8 +1161,9 @@
   }));
   const MAT_KEYS = Object.keys(MAT).filter(k => NEED[k]);
   const TOTAL_PARTS = Object.values(NEED).reduce((a, b) => a + b, 0);
+  const TOTAL_SPECIAL = SPECIALS.reduce((sum, s) => sum + s.need, 0);
 
-  let state = { have: {}, built: {} };
+  let state = { have: {}, built: {}, special: {} };
 
   function $(id) { return document.getElementById(id); }
 
@@ -930,6 +1240,69 @@
       });
 
       box.appendChild(card);
+    });
+  }
+
+  function buildSpecials() {
+    const box = $('specials');
+    box.innerHTML = '';
+    SPECIALS.forEach(sp => {
+      const el = document.createElement('div');
+      el.className = 'special';
+      el.dataset.special = sp.key;
+      el.innerHTML =
+        '<span class="nm"></span>' +
+        '<span class="uses"></span>' +
+        '<span class="spot"></span>' +
+        '<span class="ctrl">' +
+          '<button type="button" data-step="-1" aria-label="-">&minus;</button>' +
+          '<span class="cnt"></span>' +
+          '<button type="button" data-step="1" aria-label="+">+</button>' +
+        '</span>';
+
+      const nm = el.querySelector('.nm');
+      nm.textContent = sp.name;
+      if (sp.lvl1) {
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = t('alsoLvl1');
+        nm.appendChild(badge);
+      }
+
+      el.querySelector('.uses').textContent = t('specialsFor') + ': ' + sp.uses;
+      el.querySelector('.spot').textContent = sp.unknown ? t('noLocation') : sp.spot[currentLanguage];
+      if (sp.unknown) el.classList.add('unknown');
+
+      box.appendChild(el);
+    });
+  }
+
+  function buildRoutes() {
+    const box = $('routes');
+    box.innerHTML = '';
+    ROUTES.forEach(route => {
+      const el = document.createElement('div');
+      el.className = 'route';
+
+      const head = document.createElement('span');
+      head.className = 'rh';
+      head.textContent = route.name;
+
+      const items = document.createElement('div');
+      items.className = 'ritems';
+      route.items.forEach(name => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = name;
+        items.appendChild(chip);
+      });
+
+      const detail = document.createElement('span');
+      detail.className = 'detail';
+      detail.textContent = route.detail[currentLanguage];
+
+      el.append(head, items, detail);
+      box.appendChild(el);
     });
   }
 
@@ -1026,6 +1399,11 @@
     $('s3-note').textContent = t('s3note');
     $('s4-h').textContent = t('s4h');
     $('s4-note').textContent = t('s4note');
+    $('s5-h').textContent = t('s5h');
+    $('s5-note').textContent = t('s5note');
+    $('s6-h').textContent = t('s6h');
+    $('s6-note').textContent = t('s6note');
+    $('t-special-lbl').textContent = t('specialLbl').replace('{n}', TOTAL_SPECIAL);
     $('th-station').textContent = t('thStation');
     $('th-level').textContent = t('thLevel');
     $('th-material').textContent = t('thMaterial');
@@ -1069,8 +1447,22 @@
       });
     });
 
+    let specialParts = 0;
+    SPECIALS.forEach(sp => {
+      const have = Math.min(state.special[sp.key] || 0, sp.need);
+      specialParts += have;
+      const el = document.querySelector('.special[data-special="' + sp.key + '"]');
+      if (!el) return;
+      el.querySelector('.cnt').innerHTML = have + '<span class="of">/' + sp.need + '</span>';
+      el.classList.toggle('done', have >= sp.need);
+      el.classList.toggle('part', have > 0 && have < sp.need);
+      el.querySelector('[data-step="-1"]').disabled = have === 0;
+      el.querySelector('[data-step="1"]').disabled = have >= sp.need;
+    });
+
     $('t-parts').textContent = parts;
     $('t-stations').textContent = built;
+    $('t-special').textContent = specialParts;
     $('t-bar').style.width = Math.round((parts / TOTAL_PARTS) * 100) + '%';
   }
 
@@ -1090,16 +1482,17 @@
       const parsed = JSON.parse(saved);
       state = {
         have: Object.assign({}, parsed.have || {}),
-        built: Object.assign({}, parsed.built || {})
+        built: Object.assign({}, parsed.built || {}),
+        special: Object.assign({}, parsed.special || {})
       };
     } catch (e) {
-      state = { have: {}, built: {} };
+      state = { have: {}, built: {}, special: {} };
     }
   }
 
   function resetData() {
     if (confirm(t('resetConfirm'))) {
-      state = { have: {}, built: {} };
+      state = { have: {}, built: {}, special: {} };
       try { localStorage.removeItem('gzw-hideout-data'); } catch (e) {}
       updateView();
     }
@@ -1134,6 +1527,8 @@
     buildMats();
     buildRooms();
     buildTiers();
+    buildSpecials();
+    buildRoutes();
     buildSpots();
     buildSources();
     loadTheme();
@@ -1148,6 +1543,18 @@
     const next = Math.max(0, Math.min(NEED[k], (state.have[k] || 0) + Number(btn.dataset.step)));
     if (next === (state.have[k] || 0)) return;
     if (next === 0) delete state.have[k]; else state.have[k] = next;
+    updateView();
+    saveData();
+  });
+
+  $('specials').addEventListener('click', ev => {
+    const btn = ev.target.closest('button[data-step]');
+    if (!btn) return;
+    const k = btn.closest('.special').dataset.special;
+    const sp = SPECIALS.find(s => s.key === k);
+    const next = Math.max(0, Math.min(sp.need, (state.special[k] || 0) + Number(btn.dataset.step)));
+    if (next === (state.special[k] || 0)) return;
+    if (next === 0) delete state.special[k]; else state.special[k] = next;
     updateView();
     saveData();
   });
