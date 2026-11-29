@@ -149,6 +149,13 @@
       --font-body: "Barlow", system-ui, -apple-system, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
 
+      /* Schriftskala. Alles in rem gegen die 16px der Wurzel, damit die
+         Stufen nicht gegen eine abweichende body-Größe driften. */
+      --fs-xs: 0.6875rem;   /* 11px — Metazeilen, Marken */
+      --fs-sm: 0.8125rem;   /* 13px — Sekundärtext, Zähler */
+      --fs-md: 0.9375rem;   /* 15px — Fließtext, Namen */
+      --fs-lg: 1.0625rem;   /* 17px — Zwischenüberschriften */
+
       color-scheme: light;
     }
 
@@ -172,7 +179,7 @@
       background: var(--bg);
       color: var(--fg);
       font-family: var(--font-body);
-      font-size: 15px;
+      font-size: var(--fs-md);
       line-height: 1.5;
     }
 
@@ -202,13 +209,13 @@
     }
 
     h3 {
-      font-size: 1.1rem;
+      font-size: var(--fs-lg);
       font-weight: 600;
     }
 
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: var(--fs-xs);
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--accent);
@@ -242,7 +249,7 @@
 
     .gate {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       padding: 5px 10px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -256,7 +263,7 @@
 
     button {
       font-family: var(--font-body);
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       color: var(--fg);
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -299,7 +306,7 @@
       font-family: var(--font-display);
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      font-size: 0.84rem;
+      font-size: var(--fs-sm);
       font-weight: 600;
       color: var(--muted);
       text-decoration: none;
@@ -350,13 +357,13 @@
 
     .tally .num {
       font-family: var(--font-mono);
-      font-size: 1.15rem;
+      font-size: var(--fs-lg);
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
     .tally .lbl {
-      font-size: 0.78rem;
+      font-size: var(--fs-xs);
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -393,7 +400,7 @@
 
     .sec-head .note {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: var(--fs-md);
       max-width: 70ch;
     }
 
@@ -405,7 +412,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.86rem;
+      font-size: var(--fs-sm);
       letter-spacing: 0.08em;
       color: var(--muted);
       border-bottom: 1px solid var(--line);
@@ -415,7 +422,7 @@
 
     .cat-h span {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-variant-numeric: tabular-nums;
       letter-spacing: 0;
     }
@@ -425,7 +432,7 @@
       border: 1px dashed var(--line);
       border-radius: 2px;
       padding: 16px;
-      font-size: 0.92rem;
+      font-size: var(--fs-md);
     }
 
     .mat.rare { border-left-color: var(--accent); border-left-width: 3px; }
@@ -433,7 +440,8 @@
 
     .rare-toggle {
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: var(--fs-xs);
+      line-height: 1.3;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
@@ -449,6 +457,10 @@
     .rare-toggle[aria-expanded="true"]::after { content: " \25B2"; }
     .rare-toggle[aria-expanded="false"]::after { content: " \25BC"; }
 
+    /* display: flex überstimmt sonst die Browser-Regel für [hidden],
+       dann stünde das Detail immer offen */
+    .mat-detail[hidden] { display: none; }
+
     .mat-detail {
       grid-column: 1 / -1;
       display: flex;
@@ -461,12 +473,13 @@
 
     .md-used {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: var(--fs-xs);
+      line-height: 1.5;
       color: var(--muted);
       overflow-wrap: anywhere;
     }
 
-    .md-where { font-size: 0.82rem; color: var(--muted); }
+    .md-where { font-size: var(--fs-sm); color: var(--muted); }
     .md-where.unknown { color: var(--warn); }
 
     a.chip {
@@ -486,7 +499,7 @@
       100% { box-shadow: 0 0 0 2px transparent; }
     }
 
-    .mat, .special { scroll-margin-top: 64px; }
+    .mat { scroll-margin-top: 64px; }
 
     /* Rezept mit Haken */
     .recipe input[type="checkbox"] {
@@ -524,12 +537,12 @@
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
-      gap: 4px 10px;
+      gap: 2px 10px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-left: 3px solid var(--line);
       border-radius: 2px;
-      padding: 9px 10px;
+      padding: 10px 11px;
       min-width: 0;
     }
 
@@ -539,7 +552,9 @@
     .mat .nm {
       grid-column: 1;
       grid-row: 1;
+      font-size: var(--fs-md);
       font-weight: 500;
+      line-height: 1.3;
       min-width: 0;
       overflow-wrap: anywhere;
     }
@@ -548,8 +563,9 @@
       grid-column: 1;
       grid-row: 2;
       font-family: var(--font-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.1em;
+      font-size: var(--fs-xs);
+      line-height: 1.3;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
     }
@@ -565,9 +581,9 @@
     .mat .cnt {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 0.9rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
-      min-width: 3.6em;
+      min-width: 3.4em;
       text-align: center;
     }
 
@@ -576,11 +592,16 @@
       font-weight: 400;
     }
 
-    .mat button {
+    /* Nur die Zählknöpfe, nicht jeder Button in der Karte — der Aufklapper
+       für seltene Teile ist auch einer und soll eine Textzeile bleiben.
+       Die Knopfgröße macht die Trefferfläche, nicht die Glyphe: die bleibt
+       auf der Sekundärstufe, damit sie den Materialnamen nicht überstimmt. */
+    .mat button[data-step] {
       width: 26px;
       height: 26px;
       padding: 0;
-      font-size: 1rem;
+      font-size: var(--fs-sm);
+      font-weight: 700;
       line-height: 1;
     }
 
@@ -605,7 +626,7 @@
 
     .room > header .sub {
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
     }
 
     .station { border-top: 1px solid var(--line); }
@@ -623,12 +644,12 @@
       font-family: var(--font-display);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      font-size: 0.98rem;
+      font-size: var(--fs-md);
     }
 
     .st-prog {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: var(--fs-xs);
       font-variant-numeric: tabular-nums;
       color: var(--muted);
     }
@@ -669,7 +690,7 @@
 
     .lv-num {
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--accent);
@@ -682,12 +703,12 @@
 
     .lv-ttl strong {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       font-weight: 700;
     }
 
     .fx {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: var(--muted);
     }
 
@@ -711,25 +732,25 @@
 
     .rc-time {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: var(--fs-xs);
       color: var(--accent);
     }
 
     .rc-cap,
     .rc-use {
-      font-size: 0.84rem;
+      font-size: var(--fs-sm);
       color: var(--muted);
     }
 
     .rc-cap {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
     }
 
     .sub-h {
       font-family: var(--font-display);
       text-transform: uppercase;
-      font-size: 1.1rem;
+      font-size: var(--fs-lg);
       margin-top: 28px;
       display: flex;
       align-items: baseline;
@@ -739,7 +760,7 @@
 
     .sub-prog {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: var(--fs-xs);
       font-variant-numeric: tabular-nums;
       color: var(--muted);
       text-transform: none;
@@ -789,7 +810,7 @@
     .ing-body label { cursor: pointer; overflow-wrap: anywhere; }
 
     .ing-src {
-      font-size: 0.78rem;
+      font-size: var(--fs-sm);
       color: var(--muted);
     }
 
@@ -808,7 +829,7 @@
 
     .chip {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: var(--fs-xs);
       padding: 3px 7px;
       border: 1px solid var(--line);
       border-radius: 2px;
@@ -832,7 +853,7 @@
     table {
       border-collapse: collapse;
       width: 100%;
-      font-size: 0.88rem;
+      font-size: var(--fs-sm);
     }
 
     th, td {
@@ -845,7 +866,7 @@
     th {
       font-family: var(--font-display);
       text-transform: uppercase;
-      font-size: 0.82rem;
+      font-size: var(--fs-sm);
       letter-spacing: 0.06em;
       background: var(--surface-2);
       white-space: nowrap;
@@ -855,121 +876,18 @@
 
     td.mono {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: var(--fs-xs);
     }
 
     td .dev-note {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       color: var(--muted);
-    }
-
-    .callout {
-      margin-top: 14px;
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--accent);
-      background: var(--surface);
-      padding: 12px 14px;
-      border-radius: 2px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .callout .hd {
-      font-family: var(--font-display);
-      text-transform: uppercase;
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .callout p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Spezialteile */
-    .specials {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 8px;
-    }
-
-    .special {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 4px 10px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--line);
-      border-radius: 2px;
-      padding: 10px 11px;
-      min-width: 0;
-    }
-
-    .special.done { border-left-color: var(--ok); }
-    .special.part { border-left-color: var(--accent); }
-    .special.unknown { border-left-color: var(--warn); }
-
-    .special .nm {
-      grid-column: 1;
-      grid-row: 1;
-      font-weight: 500;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .special .uses {
-      grid-column: 1;
-      grid-row: 2;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--muted);
-      overflow-wrap: anywhere;
-    }
-
-    .special .spot {
-      grid-column: 1;
-      grid-row: 3;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .special.unknown .spot { color: var(--warn); }
-
-    .special .ctrl {
-      grid-column: 2;
-      grid-row: 1 / span 3;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .special .cnt {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.9rem;
-      font-weight: 700;
-      min-width: 3.6em;
-      text-align: center;
-    }
-
-    .special .cnt .of {
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .special button {
-      width: 26px;
-      height: 26px;
-      padding: 0;
-      font-size: 1rem;
-      line-height: 1;
     }
 
     .badge {
       font-family: var(--font-mono);
-      font-size: 0.6rem;
+      font-size: var(--fs-xs);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 2px 5px;
@@ -1002,7 +920,7 @@
       font-family: var(--font-display);
       text-transform: uppercase;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: var(--fs-md);
     }
 
     .route .ritems {
@@ -1012,7 +930,7 @@
     }
 
     .route .detail {
-      font-size: 0.89rem;
+      font-size: var(--fs-sm);
       color: var(--muted);
     }
 
@@ -1034,7 +952,7 @@
 
     ul.spots .tagc {
       font-family: var(--font-mono);
-      font-size: 0.64rem;
+      font-size: var(--fs-xs);
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent);
@@ -1043,7 +961,7 @@
     ul.spots .what { font-weight: 500; }
 
     ul.spots .where {
-      font-size: 0.89rem;
+      font-size: var(--fs-sm);
       color: var(--muted);
     }
 
@@ -1058,7 +976,7 @@
 
     footer.page p,
     footer.page li {
-      font-size: 0.85rem;
+      font-size: var(--fs-sm);
       color: var(--muted);
     }
 
