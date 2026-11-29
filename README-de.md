@@ -15,8 +15,8 @@ Eine interaktive Checkliste für die Materialien, die du zum Ausbau deines Hideo
 - 🔗 **Alles untereinander verlinkt** - ein Material an einer Station oder in einem Rezept springt zu seinem Eintrag in der Einkaufsliste, bei Bedarf mit Ansichtswechsel
 - ➕ **Zähler** - festhalten, wie viel du von jedem Material schon hast
 - ✅ **15 Stationen, 36 Ausbaustufen** - jede Stufe einzeln abhakbar, mit Fortschritt je Station
-- 🧪 **22 Craft-Rezepte** - mit den nötigen Kapazitätspunkten
-- 🧫 **39 Zutaten zum Abhaken** - jede Rezeptzutat mit Herkunft, verlinkt aus den Rezepten, die sie brauchen
+- 🧪 **22 Craft-Rezepte** - jede Zutat direkt am Rezept abhaken; das Rezept meldet sich von selbst als bereit, sobald alle Zutaten stehen
+- 🧫 **44 Zutaten mit Herkunft** - jede Rezeptzutat mit Quelle, der Stand ist mit den Rezepten geteilt
 - ♻️ **13 Disassembly-Rezepte** - welche Militärelektronik welche Bauteile liefert, **und wo jedes Gerät zu finden ist**
 - 🧭 **Sprungnavigation** - mitlaufende Marken, die zeigen wo du gerade bist
 - 🟢 **Live-Abgleich** - ein Material an der Stufe wird grün, sobald du genug davon hast

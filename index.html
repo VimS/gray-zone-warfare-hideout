@@ -718,10 +718,35 @@
     .recipe {
       border-top: 1px solid var(--line);
       padding: 11px 14px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 6px 12px;
     }
+
+    /* Zutat als Schalter: Klick hakt sie ab, grün heißt vorhanden */
+    button.chip {
+      font-family: var(--font-mono);
+      cursor: pointer;
+      background: var(--bg);
+    }
+
+    button.chip.have,
+    a.chip.have,
+    .chip.have {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    button.chip.have::before { content: "\2713\00a0"; }
+
+    .rc-ready {
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ok);
+      display: none;
+    }
+
+    .recipe.done .rc-ready { display: inline; }
+    .recipe.done { background: var(--accent-soft); }
 
     .rc-head {
       display: flex;
@@ -1118,7 +1143,7 @@
       scopeL2: 'Stufe 2',
       scopeL3: 'Stufe 3',
       scopeAll: 'Alles',
-      recipesLbl: 'von {n} Rezepten',
+      recipesLbl: 'von {n} Rezepten bereit',
       partsWord: 'Teile',
       rareWord: 'selten · Fundort',
       noSpawn: 'selten · kein Fundort bekannt',
@@ -1139,6 +1164,9 @@
       disH: 'Disassembly',
       disNote: 'Militärelektronik im Hideout zerlegen. Liefert genau die Bauteile, die die Hacking-Tools brauchen, und läuft weiter, während du offline bist. Die Ausbeute landet im Lager der Electronics Workshop.',
       viaDisasm: 'Aus Disassembly',
+      viaBuild: 'Zugleich Baumaterial —',
+      toShoppingList: 'in der Einkaufsliste',
+      readyWord: 'bereit',
       viaCraft: 'Wird selbst hergestellt — siehe Morphin-Kette oben',
       viaMedbox: 'Medical Box',
       viaLoot: 'Loose loot, kein Ort dokumentiert',
@@ -1186,7 +1214,7 @@
       scopeL2: 'Level 2',
       scopeL3: 'Level 3',
       scopeAll: 'Everything',
-      recipesLbl: 'of {n} recipes',
+      recipesLbl: 'of {n} recipes ready',
       partsWord: 'parts',
       rareWord: 'rare · where to find',
       noSpawn: 'rare · no known location',
@@ -1207,6 +1235,9 @@
       disH: 'Disassembly',
       disNote: 'Break down military electronics in the hideout. It yields exactly the components the hacking tools need and keeps running while you are offline. The output lands in the Electronics Workshop storage.',
       viaDisasm: 'From disassembly',
+      viaBuild: 'Also a building material —',
+      toShoppingList: 'in the shopping list',
+      readyWord: 'ready',
       viaCraft: 'Crafted yourself — see the morphine chain above',
       viaMedbox: 'Medical Box',
       viaLoot: 'Loose loot, no location documented',
@@ -1731,6 +1762,14 @@
   //   medbox = Medical Box
   //   none   = Wiki hat überhaupt keine Angabe
   const INGREDIENTS = [
+    // Diese fünf sind zugleich Baumaterial und stehen oben in der
+    // Einkaufsliste — als Rezeptzutat brauchen sie trotzdem einen Haken.
+    { key: 'eparts', name: 'Electrical Parts', via: 'build', mat: 'eparts' },
+    { key: 'civsw', name: 'Civilian Software', via: 'build', mat: 'civsw' },
+    { key: 'circuit', name: 'Circuit Board', via: 'build', mat: 'circuit' },
+    { key: 'milsw', name: 'Military Software', via: 'build', mat: 'milsw' },
+    { key: 'cpu', name: 'CPU', via: 'build', mat: 'cpu' },
+
     { key: 'multibus', name: 'Multi-Bus Converter', via: 'disasm', from: 'UNLRA Field Terminal' },
     { key: 'cpucard', name: 'CPU Card', via: 'disasm', from: 'Artillery Ballistic Calculator' },
     { key: 'spoofing', name: 'Spoofing ASIC Module', via: 'disasm', from: 'IMSI Catcher' },
@@ -2183,18 +2222,11 @@
         row.className = 'recipe';
         row.dataset.recipe = rec.name;
 
-        const cid = 'rc-' + rec.name.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
-        const cb = document.createElement('input');
-        cb.type = 'checkbox';
-        cb.id = cid;
-        row.appendChild(cb);
-
         const bodyWrap = document.createElement('div');
         bodyWrap.className = 'rc-body';
 
-        const head = document.createElement('label');
+        const head = document.createElement('div');
         head.className = 'rc-head';
-        head.setAttribute('for', cid);
         const nm = document.createElement('strong');
         nm.textContent = rec.name;
         head.appendChild(nm);
@@ -2210,6 +2242,10 @@
           badge.textContent = t('oneSource');
           head.appendChild(badge);
         }
+        const ready = document.createElement('span');
+        ready.className = 'rc-ready';
+        ready.textContent = t('readyWord');
+        head.appendChild(ready);
         bodyWrap.appendChild(head);
 
         const cap = document.createElement('span');
@@ -2220,20 +2256,15 @@
         const ins = document.createElement('div');
         ins.className = 'cost';
         rec.inputs.forEach(name => {
-          // Baumaterial verlinkt in die Einkaufsliste, alles andere auf die
-          // Zutatenliste darunter
-          const matKey = MAT_BY_NAME[name];
+          // Jede Zutat wird direkt hier abgehakt, nicht erst in der Liste
           const ing = ING_BY_NAME[name];
-          const chip = document.createElement('a');
-          chip.className = 'chip';
+          const chip = document.createElement(ing ? 'button' : 'span');
+          chip.className = 'chip' + (ing ? ' chip-tick' : '');
           chip.textContent = name;
-          if (matKey) {
-            chip.href = '#mat-' + matKey;
-          } else if (ing) {
-            chip.href = '#ing-' + ing.key;
+          if (ing) {
+            chip.type = 'button';
             chip.dataset.ing = ing.key;
-          } else {
-            chip.removeAttribute('href');
+            chip.setAttribute('aria-pressed', 'false');
           }
           ins.appendChild(chip);
         });
@@ -2278,6 +2309,12 @@
         const link = document.createElement('a');
         link.href = '#disasm-' + ing.from.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
         link.textContent = ing.from;
+        src.appendChild(link);
+      } else if (ing.via === 'build') {
+        src.appendChild(document.createTextNode(t('viaBuild') + ' '));
+        const link = document.createElement('a');
+        link.href = '#mat-' + ing.mat;
+        link.textContent = t('toShoppingList');
         src.appendChild(link);
       } else if (ing.via === 'craft') {
         src.textContent = t('viaCraft');
@@ -2464,14 +2501,17 @@
     $('t-bar').style.width = scopeTotal ? Math.round((parts / scopeTotal) * 100) + '%' : '100%';
     $('t-parts-lbl').textContent = t('partsLbl').replace('{n}', scopeTotal);
 
+    // Ein Rezept gilt als bereit, sobald alle seine Zutaten abgehakt sind —
+    // das wird abgeleitet, nicht separat gepflegt.
     let crafted = 0;
     CRAFTING.forEach(g => g.items.forEach(rec => {
-      const on = !!state.recipes[rec.name];
-      if (on) crafted++;
+      const fertig = rec.inputs.every(n => {
+        const ing = ING_BY_NAME[n];
+        return ing ? !!state.ingredients[ing.key] : false;
+      });
+      if (fertig) crafted++;
       const row = document.querySelector('.recipe[data-recipe="' + cssEscape(rec.name) + '"]');
-      if (!row) return;
-      row.querySelector('input').checked = on;
-      row.classList.toggle('done', on);
+      if (row) row.classList.toggle('done', fertig);
     }));
     $('t-recipes').textContent = crafted;
 
@@ -2486,6 +2526,7 @@
       }
       document.querySelectorAll('.chip[data-ing="' + ing.key + '"]').forEach(c => {
         c.classList.toggle('have', on);
+        if (c.tagName === 'BUTTON') c.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
     });
     $('ing-prog').textContent = haveIng + '/' + TOTAL_INGREDIENTS;
@@ -2645,11 +2686,12 @@
     saveData();
   });
 
-  $('crafting').addEventListener('change', ev => {
-    const cb = ev.target.closest('input[type="checkbox"]');
-    if (!cb) return;
-    const name = cb.closest('.recipe').dataset.recipe;
-    if (cb.checked) state.recipes[name] = true; else delete state.recipes[name];
+  // Zutat direkt im Rezept abhaken
+  $('crafting').addEventListener('click', ev => {
+    const chip = ev.target.closest('.chip-tick');
+    if (!chip) return;
+    const k = chip.dataset.ing;
+    if (state.ingredients[k]) delete state.ingredients[k]; else state.ingredients[k] = true;
     updateView();
     saveData();
   });
