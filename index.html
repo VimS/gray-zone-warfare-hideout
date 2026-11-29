@@ -1085,6 +1085,14 @@
     <div class="mats" id="mats"></div>
   </section>
 
+  <section id="spezial">
+    <div class="sec-head">
+      <h2 id="s5-h"></h2>
+      <p class="note" id="s5-note"></p>
+    </div>
+    <div class="specials" id="specials"></div>
+  </section>
+
   <section id="stationen">
     <div class="sec-head">
       <h2 id="s2-h"></h2>
@@ -1119,14 +1127,6 @@
         <tbody id="disasm"></tbody>
       </table>
     </div>
-  </section>
-
-  <section id="spezial">
-    <div class="sec-head">
-      <h2 id="s5-h"></h2>
-      <p class="note" id="s5-note"></p>
-    </div>
-    <div class="specials" id="specials"></div>
   </section>
 
   <section id="routen">
@@ -1167,7 +1167,7 @@
       partsLbl: 'von {n} Teilen',
       stationsLbl: 'von {n} Ausbaustufen',
       specialLbl: 'von {n} Spezialteilen',
-      nav: ['Material', 'Stationen', 'Rezepte', 'Spezialteile', 'Loot-Routen', 'Fundorte'],
+      nav: ['Material', 'Spezialteile', 'Stationen', 'Rezepte', 'Loot-Routen', 'Fundorte'],
       scopeOpen: 'Noch offen',
       scopeL1: 'Stufe 1',
       scopeL2: 'Stufe 2',
@@ -1206,7 +1206,7 @@
       s4h: 'Woher das Zeug kommt',
       s4note: 'Die Spawns sind größtenteils zufällig und teilen sich gemeinsame Pools. Eine Ortsangabe ist deshalb eine Wahrscheinlichkeit, keine Garantie.',
       s5h: 'Spezialteile',
-      s5note: 'Die seltenen Teile, an denen der Ausbau auf Stufe 2 und 3 tatsächlich hängt. Die Menge ist der Gesamtbedarf über alle Stationen und Stufen. Was davon schon in der Stufe-1-Liste oben steht, ist markiert.',
+      s5note: 'Dieselben Teile wie oben, nur die seltenen davon und mit allem, was in eine Materialkarte nicht passt: Gesamtbedarf über alle Stufen, welche Station sie frisst, und wo sie zu finden sind. Unabhängig von der Ansicht oben — hier stehen sie immer alle.',
       s6h: 'Loot-Routen',
       s6note: 'Nach Orten sortiert statt nach Gegenständen — so siehst du, was ein Abstecher einbringt. Zwei Orte decken zusammen den Großteil der Spezialteile ab.',
       specialsFor: 'Gebraucht für',
@@ -1233,7 +1233,7 @@
       partsLbl: 'of {n} parts',
       stationsLbl: 'of {n} upgrade levels',
       specialLbl: 'of {n} special parts',
-      nav: ['Materials', 'Stations', 'Recipes', 'Special parts', 'Loot routes', 'Spawns'],
+      nav: ['Materials', 'Special parts', 'Stations', 'Recipes', 'Loot routes', 'Spawns'],
       scopeOpen: 'Still open',
       scopeL1: 'Level 1',
       scopeL2: 'Level 2',
@@ -1272,7 +1272,7 @@
       s4h: 'Where the Stuff Comes From',
       s4note: 'Spawns are largely random and draw from shared pools. A location is therefore a probability, not a guarantee.',
       s5h: 'Special Parts',
-      s5note: 'The rare parts the level 2 and 3 build-out actually hinges on. The quantity is the total need across all stations and levels. Anything that also appears in the level 1 list above is marked.',
+      s5note: 'The same parts as above, only the rare ones, with everything that does not fit on a material card: total need across all levels, which station consumes them, and where to find them. Independent of the view above — all of them are always listed here.',
       s6h: 'Loot Routes',
       s6note: 'Sorted by location rather than by item, so you can see what a detour yields. Two locations together cover most of the special parts.',
       specialsFor: 'Needed for',
@@ -2191,7 +2191,7 @@
   }
 
   // Sprungnavigation. Der aktive Eintrag wird beim Scrollen mitgeführt.
-  const NAV_IDS = ['material', 'stationen', 'rezepte', 'spezial', 'routen', 'fundorte'];
+  const NAV_IDS = ['material', 'spezial', 'stationen', 'rezepte', 'routen', 'fundorte'];
 
   function buildNav() {
     const box = $('pagenav');
