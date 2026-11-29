@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1054,7 +1054,7 @@
     <p class="lede" id="h-lede"></p>
     <div class="toolbar">
       <button type="button" class="lang-toggle" onclick="toggleLanguage()">🌐 Deutsch</button>
-      <button type="button" class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+      <button type="button" class="theme-toggle" onclick="toggleTheme()">☀️ Light Mode</button>
       <button type="button" onclick="resetData()" id="btn-reset">🔄 Reset</button>
     </div>
     <div class="gates" id="gates"></div>
@@ -2610,8 +2610,8 @@
   }
 
   function loadTheme() {
-    let saved = 'light';
-    try { saved = localStorage.getItem('gzw-theme') || 'light'; } catch (e) {}
+    let saved = 'dark';
+    try { saved = localStorage.getItem('gzw-theme') || 'dark'; } catch (e) {}
     document.documentElement.setAttribute('data-theme', saved);
     document.querySelector('.theme-toggle').textContent = saved === 'light' ? t('themeDark') : t('themeLight');
   }

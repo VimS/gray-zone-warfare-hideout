@@ -26,7 +26,7 @@ Eine interaktive Checkliste für die Materialien, die du zum Ausbau deines Hideo
 - 🚩 **Ehrliche Lücken** - Teile, zu denen niemand einen Fundort gemeldet hat, stehen als unbekannt da statt geraten
 - 💾 **Auto-Speicher** - Fortschritt wird lokal im Browser gespeichert
 - 🌐 **Zweisprachig** - Deutsch & Englisch Unterstützung
-- 🌙 **Dark Mode** - komfortables dunkles Theme
+- 🌙 **Dark Mode als Standard** - helles Theme einen Klick entfernt
 - 📱 **Responsive** - funktioniert auf Desktop, Tablet & Mobile
 - ⚡ **Offline** - wirklich eigenständig: die Schriften liegen im Repo, es wird nichts nachgeladen
 - 🔒 **Keine Cookies, kein Tracking** - kein Analytics, keine Drittanbieter, nichts verlässt dein Gerät

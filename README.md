@@ -26,7 +26,7 @@ An interactive checklist for the materials you need to build out your Hideout in
 - 🚩 **Honest gaps** - items nobody has reported a location for are marked as such instead of guessed at
 - 💾 **Auto-save** - progress is kept locally in your browser
 - 🌐 **Bilingual** - switch between English and German
-- 🌙 **Dark Mode** - comfortable dark theme
+- 🌙 **Dark by default** - with a light theme a click away
 - 📱 **Responsive** - works on desktop, tablet & mobile
 - ⚡ **Offline** - genuinely self-contained: fonts are in the repo, nothing is fetched from anywhere
 - 🔒 **No cookies, no tracking** - no analytics, no third-party requests, nothing leaves your device
