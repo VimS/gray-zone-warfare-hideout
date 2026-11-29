@@ -14,8 +14,9 @@ An interactive checklist for the materials you need to build out your Hideout in
 - 🔗 **Everything cross-linked** - a material on a station or in a recipe jumps to its entry in the shopping list, switching the view if needed
 - ➕ **Counters** - track how many of each material you already have
 - ✅ **15 stations, 36 upgrade levels** - every level individually tickable, with per-station progress
-- 🧪 **22 crafting recipes** - tickable, with ingredients and the capability points required
-- ♻️ **13 disassembly recipes** - which military electronics yield which components
+- 🧪 **22 crafting recipes** - with the capability points required
+- 🧫 **39 ingredients, tickable** - every recipe input, each saying where it comes from, linked from the recipes that use it
+- ♻️ **13 disassembly recipes** - which military electronics yield which components, **and where to find each device**
 - 🧭 **Page navigation** - sticky jump links that follow where you are
 - 🟢 **Live coverage** - a level's material turns green once you have enough of it
 - 🔬 **23 special parts** - the rare items levels 2 and 3 hinge on (Oscilloscope, Laser Tube, CNC Drill Bits, Tooling Coolant and the rest), with the total need across all levels and which station eats them
@@ -71,6 +72,10 @@ Two locations cover most of the special parts:
 - **Tiger Bay, UNLRA HQ laboratory** - Laser Tube, Complex Glass Electrode, Microscope, Mechanical Pipette, Crystal Prism, all from one code-locked room
 
 Fort Narith's infirmary is the fallback for the lab items when the UNLRA lab is already stripped. The page lists the rest.
+
+For the **hacking tool ingredients** the chain runs the other way: none of them is loot, they all come out of disassembling a specific device. The most productive are the UNLRA Field Terminal on the shack table at Blue Lagoon, the Counter IED/Jammer Unit in the container building at Northern Reach (around 171,152, under the camouflage netting) and the IMSI Catcher in the cafeteria south of the Hunter's Paradise shooting ranges.
+
+The **chemical and medical inputs** have no usable location data at all - eight are listed as plain "loose loot" with no place, eighteen have nothing, and no vendor sells any of them. The page says so rather than inventing spots: pick them up as you go.
 
 ## 📐 How Accurate Is This?
 

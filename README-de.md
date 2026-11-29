@@ -14,8 +14,9 @@ Eine interaktive Checkliste für die Materialien, die du zum Ausbau deines Hideo
 - 🔗 **Alles untereinander verlinkt** - ein Material an einer Station oder in einem Rezept springt zu seinem Eintrag in der Einkaufsliste, bei Bedarf mit Ansichtswechsel
 - ➕ **Zähler** - festhalten, wie viel du von jedem Material schon hast
 - ✅ **15 Stationen, 36 Ausbaustufen** - jede Stufe einzeln abhakbar, mit Fortschritt je Station
-- 🧪 **22 Craft-Rezepte** - abhakbar, mit Zutaten und nötigen Kapazitätspunkten
-- ♻️ **13 Disassembly-Rezepte** - welche Militärelektronik welche Bauteile liefert
+- 🧪 **22 Craft-Rezepte** - mit den nötigen Kapazitätspunkten
+- 🧫 **39 Zutaten zum Abhaken** - jede Rezeptzutat mit Herkunft, verlinkt aus den Rezepten, die sie brauchen
+- ♻️ **13 Disassembly-Rezepte** - welche Militärelektronik welche Bauteile liefert, **und wo jedes Gerät zu finden ist**
 - 🧭 **Sprungnavigation** - mitlaufende Marken, die zeigen wo du gerade bist
 - 🟢 **Live-Abgleich** - ein Material an der Stufe wird grün, sobald du genug davon hast
 - 🔬 **23 Spezialteile** - die seltenen Sachen, an denen Stufe 2 und 3 hängen (Oszilloskop, Laserröhre, CNC-Bohrer, Kühlschmiermittel und der Rest), mit Gesamtbedarf über alle Stufen und der Station, die sie frisst
@@ -71,6 +72,10 @@ Zwei Orte decken den Großteil der Spezialteile ab:
 - **Tiger Bay, Labor im UNLRA HQ** - Laser Tube, Complex Glass Electrode, Microscope, Mechanical Pipette, Crystal Prism, alles aus einem codegesicherten Raum
 
 Die Infirmary in Fort Narith ist der Ausweichort für die Laborsachen, wenn das UNLRA-Labor schon leergeräumt ist. Der Rest steht auf der Seite.
+
+Bei den **Zutaten der Hacking-Tools** läuft die Kette andersherum: Keine davon ist Loot, alle fallen beim Zerlegen eines bestimmten Geräts an. Am ergiebigsten sind das UNLRA Field Terminal auf dem Hüttentisch am Blue Lagoon, die Counter IED/Jammer Unit im Containergebäude in Northern Reach (ca. 171,152, unter dem Tarnnetz) und der IMSI Catcher in der Kantine südlich der Schießstände von Hunter's Paradise.
+
+Die **Chemie- und Medizin-Zutaten** haben überhaupt keine brauchbaren Fundortdaten - acht stehen als blankes „loose loot" ohne Ort, achtzehn haben gar nichts, und kein Händler verkauft sie. Die Seite sagt das so, statt Orte zu erfinden: einfach mitnehmen, was kommt.
 
 ## 📐 Wie belastbar sind die Zahlen?
 

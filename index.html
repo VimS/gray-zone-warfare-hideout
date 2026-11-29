@@ -699,7 +699,74 @@
       text-transform: uppercase;
       font-size: 1.1rem;
       margin-top: 28px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
     }
+
+    .sub-prog {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      text-transform: none;
+    }
+
+    /* Zutaten */
+    .ings {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ing {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3px 10px;
+      align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--line);
+      border-radius: 2px;
+      padding: 9px 11px;
+      min-width: 0;
+    }
+
+    .ing.done { border-left-color: var(--ok); }
+    .ing.via-disasm { border-left-color: var(--accent); }
+    .ing.via-disasm.done { border-left-color: var(--ok); }
+    .ing.via-none .ing-src { color: var(--warn); }
+
+    .ing input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .ing-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ing-body label { cursor: pointer; overflow-wrap: anywhere; }
+
+    .ing-src {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .ing-src a { color: var(--accent); }
+
+    .unknown-cell { color: var(--warn); font-style: italic; }
+
+    .ing, tr[id^="disasm-"] { scroll-margin-top: 64px; }
+    tr.flash td { background: var(--accent-soft); }
 
     .cost {
       display: flex;
@@ -1032,6 +1099,11 @@
       <p class="note" id="s3-note"></p>
     </div>
     <div id="crafting"></div>
+
+    <h3 class="sub-h"><span id="ing-h"></span><span id="ing-prog" class="sub-prog"></span></h3>
+    <p class="note" id="ing-note"></p>
+    <div class="ings" id="ingredients"></div>
+
     <h3 class="sub-h" id="dis-h"></h3>
     <p class="note" id="dis-note"></p>
     <div class="tw">
@@ -1041,6 +1113,7 @@
             <th id="th-input"></th>
             <th id="th-output"></th>
             <th id="th-time"></th>
+            <th id="th-where"></th>
           </tr>
         </thead>
         <tbody id="disasm"></tbody>
@@ -1116,11 +1189,20 @@
       s2note: 'Jede Stufe einzeln zum Abhaken. Eine höhere Stufe setzt immer die darunter voraus, zusätzliche Bedingungen stehen in Rot dabei. Nicht jede Station hat drei Stufen — Ventilation springt sogar von 1 auf 3.',
       s3h: 'Rezepte',
       s3note: 'Was die Stationen herstellen. Rezepte schalten sich automatisch frei, sobald der Raum genug Kapazitätspunkte liefert — es gibt keinen Rezeptkauf. Die Punkte stammen aus den Stufen, die du oben gebaut hast.',
+      ingH: 'Zutaten',
+      ingNote: 'Alles, was die Rezepte verbrauchen, zum Abhaken. Die Elektronik-Zutaten fallen beim Zerlegen an — der Link führt zum Gerät und damit zu seinem Fundort. Bei Chemie und Medizin sieht es dünn aus: Das Wiki nennt für acht nur „loose loot" ohne Ort und für achtzehn gar nichts. Die fallen offenbar beim normalen Looten an, gezielt suchen lohnt nicht.',
       disH: 'Disassembly',
       disNote: 'Militärelektronik im Hideout zerlegen. Liefert genau die Bauteile, die die Hacking-Tools brauchen, und läuft weiter, während du offline bist. Die Ausbeute landet im Lager der Electronics Workshop.',
+      viaDisasm: 'Aus Disassembly',
+      viaCraft: 'Wird selbst hergestellt — siehe Morphin-Kette oben',
+      viaMedbox: 'Medical Box',
+      viaLoot: 'Loose loot, kein Ort dokumentiert',
+      viaNone: 'Kein Fundort dokumentiert',
+      noLocationShort: 'nicht dokumentiert',
       thInput: 'Gerät',
       thOutput: 'Ergibt',
       thTime: 'Dauer',
+      thWhere: 'Fundort des Geräts',
       s4h: 'Woher das Zeug kommt',
       s4note: 'Die Spawns sind größtenteils zufällig und teilen sich gemeinsame Pools. Eine Ortsangabe ist deshalb eine Wahrscheinlichkeit, keine Garantie.',
       s5h: 'Spezialteile',
@@ -1138,7 +1220,7 @@
       themeDark: '🌙 Dark Mode',
       themeLight: '☀️ Light Mode',
       cats: { struct: 'Bau', mech: 'Mechanik', chem: 'Chemie', elec: 'Elektronik', tool: 'Werkzeug' },
-      tags: { main: 'Hauptquelle', confirmed: 'Bestätigt', reported: 'Gemeldet', nofixed: 'Kein fester Spawn', pc: 'PC-Teile' }
+      tags: { main: 'Hauptquelle', confirmed: 'Bestätigt', reported: 'Gemeldet', nofixed: 'Kein fester Spawn', pc: 'PC-Teile', disasm: 'Zum Zerlegen', craft: 'Craft-Zutaten' }
     },
     en: {
       title: 'Hideout Build-Out',
@@ -1173,11 +1255,20 @@
       s2note: 'Every level individually tickable. A higher level always needs the one below it; additional conditions are shown in red. Not every station has three levels — Ventilation even jumps from 1 to 3.',
       s3h: 'Recipes',
       s3note: 'What the stations produce. Recipes unlock automatically once the room supplies enough capability points — there is no recipe to buy. Those points come from the levels you built above.',
+      ingH: 'Ingredients',
+      ingNote: 'Everything the recipes consume, ready to tick off. The electronics ingredients come out of disassembly — the link takes you to the device and with it to where it spawns. Chemicals and medical inputs look thin: the wiki gives eight of them only "loose loot" with no place, and eighteen nothing at all. They evidently turn up through ordinary looting, so hunting for them specifically is not worth it.',
       disH: 'Disassembly',
       disNote: 'Break down military electronics in the hideout. It yields exactly the components the hacking tools need and keeps running while you are offline. The output lands in the Electronics Workshop storage.',
+      viaDisasm: 'From disassembly',
+      viaCraft: 'Crafted yourself — see the morphine chain above',
+      viaMedbox: 'Medical Box',
+      viaLoot: 'Loose loot, no location documented',
+      viaNone: 'No location documented',
+      noLocationShort: 'not documented',
       thInput: 'Device',
       thOutput: 'Yields',
       thTime: 'Time',
+      thWhere: 'Where the device spawns',
       s4h: 'Where the Stuff Comes From',
       s4note: 'Spawns are largely random and draw from shared pools. A location is therefore a probability, not a guarantee.',
       s5h: 'Special Parts',
@@ -1195,7 +1286,7 @@
       themeDark: '🌙 Dark Mode',
       themeLight: '☀️ Light Mode',
       cats: { struct: 'Structural', mech: 'Mechanical', chem: 'Chemical', elec: 'Electronic', tool: 'Tools' },
-      tags: { main: 'Main source', confirmed: 'Confirmed', reported: 'Reported', nofixed: 'No fixed spawn', pc: 'PC parts' }
+      tags: { main: 'Main source', confirmed: 'Confirmed', reported: 'Reported', nofixed: 'No fixed spawn', pc: 'PC parts', disasm: 'For disassembly', craft: 'Crafting inputs' }
     }
   };
 
@@ -1465,10 +1556,10 @@
   const ROUTES = [
     {
       name: 'Northern Reach — Supply Yard',
-      items: ['Oscilloscope', 'HEPA Filter', 'CNC Drill Bits', 'Tooling Coolant', 'Stainless Steel Sheet', 'Fine Metal Mesh'],
+      items: ['Oscilloscope', 'HEPA Filter', 'CNC Drill Bits', 'Tooling Coolant', 'Stainless Steel Sheet', 'Fine Metal Mesh', 'Counter IED/Jammer Unit'],
       detail: {
-        de: 'Nordende der Basis. Oscilloscope und HEPA Filter liegen in den beiden kleinen Blechschuppen und im Gebäude links unten mitten im Hof, am Boden oder auf einer Palette. CNC Drill Bits und Tooling Coolant im Südwest-Büro. Stainless Steel Sheet und Fine Metal Mesh aus den blauen Building-Materials-Kisten im Hof und bei den Büros.',
-        en: 'North end of the base. Oscilloscope and HEPA Filter sit in the two small metal sheds and in the bottom-left building in the middle of the yard, on the ground or on a pallet. CNC Drill Bits and Tooling Coolant in the southwest office. Stainless Steel Sheet and Fine Metal Mesh from the blue Building Materials Crates in the yard and by the offices.'
+        de: 'Nordende der Basis. Oscilloscope und HEPA Filter liegen in den beiden kleinen Blechschuppen und im Gebäude links unten mitten im Hof, am Boden oder auf einer Palette. CNC Drill Bits und Tooling Coolant im Südwest-Büro. Stainless Steel Sheet und Fine Metal Mesh aus den blauen Building-Materials-Kisten im Hof und bei den Büros. Einen Abstecher wert: Die Counter IED/Jammer Unit liegt auf einem Tisch im zweistöckigen Containergebäude zwischen HQ und Armory, unter dem Tarnnetz bei etwa 171,152 — ohne Tür und ohne Code. Zerlegt ergibt sie die Digital Synthesis Engine fürs Superior Hacking Tool.',
+        en: 'North end of the base. Oscilloscope and HEPA Filter sit in the two small metal sheds and in the bottom-left building in the middle of the yard, on the ground or on a pallet. CNC Drill Bits and Tooling Coolant in the southwest office. Stainless Steel Sheet and Fine Metal Mesh from the blue Building Materials Crates in the yard and by the offices. Worth the detour: the Counter IED/Jammer Unit sits on a table in the two-storey container building between HQ and armory, under the camouflage netting at around 171,152 — no door, no code. Disassembled it gives the Digital Synthesis Engine for the Superior Hacking Tool.'
       }
     },
     {
@@ -1489,7 +1580,7 @@
     },
     {
       name: 'Tiger Bay — Trade Depot',
-      items: ['Oscilloscope', 'Tooling Coolant', 'HEPA Filter', 'Stainless Steel Sheet', 'Fine Metal Mesh'],
+      items: ['Oscilloscope', 'Tooling Coolant', 'HEPA Filter', 'Stainless Steel Sheet', 'Fine Metal Mesh', 'Chemical Munitions Container'],
       detail: {
         de: 'Oscilloscope in der großen Halle hinten links, unter den Wandregalen nahe der verschlossenen Tür. HEPA Filter im Hauptgebäude nahe der Codetür. Fine Metal Mesh draußen im Gelände an den Mauern — nicht in der Halle mit den Kartons.',
         en: 'Oscilloscope in the big warehouse, back-left corner, under the wall shelves near the locked door. HEPA Filter in the main building near the code-locked door. Fine Metal Mesh outside in the compound near the walls — not in the cardboard-box warehouse.'
@@ -1505,10 +1596,10 @@
     },
     {
       name: 'Fort Narith — HQ',
-      items: ['CNC Drill Bits', 'Burner Head', 'Military Software'],
+      items: ['CNC Drill Bits', 'Burner Head', 'Military Software', 'Baget-53-31 Onboard Computer', 'Missile Seeker Head'],
       detail: {
-        de: 'CNC Drill Bits im Erdgeschoss, am Ende des linken Flurs vom Eingang, im Raum mit den Maschinen.',
-        en: 'CNC Drill Bits on the ground floor, at the end of the left corridor from the entrance, in the room with machinery.'
+        de: 'CNC Drill Bits im Erdgeschoss, am Ende des linken Flurs vom Eingang, im Raum mit den Maschinen. Der Baget-53-31 Onboard Computer liegt im Wartungsraum im Erdgeschoss und ein zweiter im Süd-Hangar beim Jet; zerlegt liefert er das Avionics Processor Board fürs Advanced Hacking Tool. Missile Seeker Heads sitzen an den Raketenrohren der Jets.',
+        en: 'CNC Drill Bits on the ground floor, at the end of the left corridor from the entrance, in the room with machinery. The Baget-53-31 Onboard Computer sits in the ground-floor maintenance room and a second one in the south hangar by the jet; disassembled it yields the Avionics Processor Board for the Advanced Hacking Tool. Missile Seeker Heads sit on the missile tubes of the jets.'
       }
     },
     {
@@ -1533,6 +1624,51 @@
       detail: {
         de: 'Drogenlabor bei 197,144. Dazu nordwestlich von LZ Golf 1 das Bauernhaus bei 174,161 und das Straßenhaus bei 172,161. Chemicals gibt es außerdem in Kliniken, Apotheken und Laboren.',
         en: 'Drug lab at 197,144. Plus, northwest of LZ Golf 1, the farmhouse at 174,161 and the roadside house at 172,161. Chemicals also turn up in clinics, pharmacies and laboratories.'
+      }
+    },
+    {
+      name: 'Sawmill',
+      kind: 'disasm',
+      items: ['Artillery Ballistic Calculator', 'IMSI Catcher'],
+      detail: {
+        de: 'Artillery Ballistic Calculator auf dem Bürotisch und im großen Saal auf dem Bocktisch neben der Laterne, zwischen Lagekarte und Artilleriegranaten. Beides im Spiel bestätigt. Der IMSI Catcher auf dem Bürotisch ist eine Einzelmeldung. Zerlegt ergibt das CPU Card und Spoofing ASIC Module, also zwei der drei Zutaten des Basic Hacking Tool.',
+        en: 'Artillery Ballistic Calculator on the office table and, in the big hall, on the trestle table beside the lantern between the situation map and the artillery shells. Both confirmed in game. The IMSI Catcher on the office desk is a single report. Disassembled these give CPU Card and Spoofing ASIC Module, two of the three inputs to the Basic Hacking Tool.'
+      }
+    },
+    {
+      name: 'Hunter’s Paradise',
+      kind: 'disasm',
+      items: ['IMSI Catcher', 'Military Software'],
+      detail: {
+        de: 'IMSI Catcher auf einem Tisch im Kantinengebäude südlich der Schießstände — zweimal im Spiel bestätigt und damit der verlässlichste Spawn dafür. Ein zweiter steckt in einem codegesicherten Raum.',
+        en: 'IMSI Catcher on a table in the cafeteria building south of the shooting ranges — confirmed in game twice, which makes it the most reliable spawn for it. A second one sits in a keypad-locked room.'
+      }
+    },
+    {
+      name: 'Blue Lagoon',
+      kind: 'disasm',
+      items: ['UNLRA Field Terminal', 'Burner Head', 'Refrigerant'],
+      detail: {
+        de: 'UNLRA Field Terminal auf dem Tisch in der Hütte, mehrfach bestätigt. Liefert beim Zerlegen den Multi-Bus Converter, die dritte Zutat des Basic Hacking Tool. Weitere gemeldete Stellen: Picknicktische vor dem Campsite, verlassene Hütte rechts am Eingang, Aktenschränke im behelfsmäßigen Versteck hinter einer Hacking-Tür. Im Bootsverleih liegen außerdem Burner Head und Refrigerant.',
+        en: 'UNLRA Field Terminal on the table in the shack, confirmed repeatedly. Disassembling it yields the Multi-Bus Converter, the third input to the Basic Hacking Tool. Further reported spots: picnic tables before the campsite, the abandoned shack on the right as you enter, and the filing cabinets in the makeshift hideout behind a hacking-tool door. The boat rental also holds Burner Head and Refrigerant.'
+      }
+    },
+    {
+      name: 'Midnight Sapphire',
+      kind: 'disasm',
+      items: ['ST1122 Storage Computer', 'Refrigerant'],
+      detail: {
+        de: 'ST1122 Storage Computer im Serverraum des Platzwarts, ein zweiter im Hotel hinter der Supply-Closet-Kartentür unter dem Haupttisch. Zerlegt ergibt er das Server RAM Module für das Advanced Hacking Tool. Refrigerant in der Golfplatz- und der Hotelküche.',
+        en: 'ST1122 Storage Computer in the groundskeeper’s server room, a second one in the hotel behind the supply closet key card door, under the main table. Disassembled it gives the Server RAM Module for the Advanced Hacking Tool. Refrigerant in the golf course and hotel kitchens.'
+      }
+    },
+    {
+      name: { de: 'Occupied Villa & Villa Luisa', en: 'Occupied Villa & Villa Luisa' },
+      kind: 'disasm',
+      items: ['Portable SATCOM Terminal', 'Drone Interceptor'],
+      detail: {
+        de: 'Portable SATCOM Terminal auf dem Schreibtisch vor dem Commander’s Office in der zweiten Etage der Occupied Villa, im Spiel bestätigt. Darin steckt der Oven-Controlled Crystal Oscillator für das Superior Hacking Tool. Der Drone Interceptor liegt in der Villa Luisa im Abstellraum neben der Garage.',
+        en: 'Portable SATCOM Terminal on the desk in front of the Commander’s Office on the second floor of the Occupied Villa, confirmed in game. It holds the Oven-Controlled Crystal Oscillator for the Superior Hacking Tool. The Drone Interceptor sits in Villa Luisa, in the storage room next to the garage.'
       }
     }
   ];
@@ -1615,19 +1751,82 @@
   // Disassembly: Militärelektronik zerlegen, liefert die Zutaten für die
   // Hacking-Tools. Läuft auch weiter, während man offline ist.
   const DISASSEMBLY = [
-    ['Artillery Ballistic Calculator', 'CPU Card · LAF Artillery Data Logs', '12 h'],
-    ['Baget-53-31 Onboard Computer', 'Avionics Processor Board · Flight Data Drive', '12 h'],
-    ['Chemical Containment Container', 'Biohazard Canister', '12 h'],
-    ['Chemical Munitions Container', 'Sarin Canister', '6 h'],
-    ['Counter IED/Jammer Unit', 'Digital Synthesis Engine · Electronic Warfare Configuration Drive', '8 h'],
-    ['IMSI Catcher', 'Incriminating Phone Logs · Spoofing ASIC Module', '4 h'],
-    ['Last Line Defense Container', 'Nerve Gas Canister', '12 h'],
-    ['Manpack Tactical Radio', 'Encryption Key Drive · FPGA Module', '12 h'],
-    ['Portable SATCOM Terminal', 'Oven-Controlled Crystal Oscillator · Uplink Credentials Drive', '8 h'],
-    ['Radar Signal Processor', 'Deep-Space Observation Data Drive · High-Speed Digital Processor Board', '12 h'],
-    ['Radioisotope Fuel Cell', 'Plutonium Canister', '12 h'],
-    ['ST1122 Storage Computer', 'Incriminating Data Drive · Server RAM Module', '12 h'],
-    ['UNLRA Field Terminal', 'Multi-Bus Converter · UNLRA Relief Manifest', '4 h']
+    { in: 'Artillery Ballistic Calculator', out: 'CPU Card · LAF Artillery Data Logs', time: '12 h',
+      where: { de: 'Sawmill: Bürotisch, und im großen Saal auf dem Bocktisch neben der Laterne', en: 'Sawmill: office table, and the trestle table beside the lantern in the big hall' } },
+    { in: 'Baget-53-31 Onboard Computer', out: 'Avionics Processor Board · Flight Data Drive', time: '12 h',
+      where: { de: 'Fort Narith: Süd-Hangar mit dem Jet, und Wartungsraum im Erdgeschoss des HQ', en: 'Fort Narith: south hangar with the jet, and the ground-floor maintenance room in the HQ' } },
+    { in: 'Chemical Containment Container', out: 'Biohazard Canister', time: '12 h' },
+    { in: 'Chemical Munitions Container', out: 'Sarin Canister', time: '6 h',
+      where: { de: 'Tiger Bay Trade Depot: Nebenraum der Haupthalle hinter der Codetür', en: 'Tiger Bay Trade Depot: side room off the main hall, behind the keypad door' } },
+    { in: 'Counter IED/Jammer Unit', out: 'Digital Synthesis Engine · Electronic Warfare Configuration Drive', time: '8 h',
+      where: { de: 'Northern Reach: Tisch im zweistöckigen Containergebäude zwischen HQ und Armory, unter dem Tarnnetz (ca. 171,152). Keine Tür, kein Code. Dazu der verschlossene Serverraum im HQ.', en: 'Northern Reach: table in the two-storey container building between HQ and armory, under the camouflage netting (around 171,152). No door, no code. Plus the locked server office in the HQ.' } },
+    { in: 'IMSI Catcher', out: 'Incriminating Phone Logs · Spoofing ASIC Module', time: '4 h',
+      where: { de: 'Hunter’s Paradise: Tisch im Kantinengebäude südlich der Schießstände, zweimal bestätigt. Dazu Pha Lang Airfield Hauptgebäude und Sawmill-Bürotisch.', en: 'Hunter’s Paradise: table in the cafeteria building south of the shooting ranges, confirmed twice. Plus Pha Lang Airfield main building and the Sawmill office desk.' } },
+    { in: 'Last Line Defense Container', out: 'Nerve Gas Canister', time: '12 h',
+      where: { de: 'Nur „loose loot", kein Ort genannt', en: 'Only "loose loot", no place given' } },
+    { in: 'Manpack Tactical Radio', out: 'Encryption Key Drive · FPGA Module', time: '12 h' },
+    { in: 'Portable SATCOM Terminal', out: 'Oven-Controlled Crystal Oscillator · Uplink Credentials Drive', time: '8 h',
+      where: { de: 'Occupied Villa: Schreibtisch vor dem Commander’s Office, zweite Etage', en: 'Occupied Villa: desk in front of the Commander’s Office, second floor' } },
+    { in: 'Radar Signal Processor', out: 'Deep-Space Observation Data Drive · High-Speed Digital Processor Board', time: '12 h',
+      where: { de: 'RLSL-1 HQ: Serverraum', en: 'RLSL-1 HQ: server room' } },
+    { in: 'Radioisotope Fuel Cell', out: 'Plutonium Canister', time: '12 h' },
+    { in: 'ST1122 Storage Computer', out: 'Incriminating Data Drive · Server RAM Module', time: '12 h',
+      where: { de: 'Midnight Sapphire: Serverraum des Platzwarts, und im Hotel hinter der Supply-Closet-Kartentür unter dem Haupttisch', en: 'Midnight Sapphire: groundskeeper’s server room, and in the hotel behind the supply closet key card door, under the main table' } },
+    { in: 'UNLRA Field Terminal', out: 'Multi-Bus Converter · UNLRA Relief Manifest', time: '4 h',
+      where: { de: 'Blue Lagoon: Tisch in der Hütte, mehrfach bestätigt', en: 'Blue Lagoon: table in the shack, confirmed repeatedly' } }
+  ];
+
+  // Zutaten der Craft-Rezepte. "via" sagt, woher sie kommen:
+  //   build  = steht schon als Baumaterial in der Einkaufsliste
+  //   craft  = wird selbst im Hideout hergestellt
+  //   disasm = fällt beim Zerlegen des genannten Geräts an
+  //   loot   = Wiki kennt nur "loose loot", keinen Ort
+  //   medbox = Medical Box
+  //   none   = Wiki hat überhaupt keine Angabe
+  const INGREDIENTS = [
+    { key: 'multibus', name: 'Multi-Bus Converter', via: 'disasm', from: 'UNLRA Field Terminal' },
+    { key: 'cpucard', name: 'CPU Card', via: 'disasm', from: 'Artillery Ballistic Calculator' },
+    { key: 'spoofing', name: 'Spoofing ASIC Module', via: 'disasm', from: 'IMSI Catcher' },
+    { key: 'fpga', name: 'FPGA Module', via: 'disasm', from: 'Manpack Tactical Radio' },
+    { key: 'avionics', name: 'Avionics Processor Board', via: 'disasm', from: 'Baget-53-31 Onboard Computer' },
+    { key: 'serverram', name: 'Server RAM Module', via: 'disasm', from: 'ST1122 Storage Computer' },
+    { key: 'oscillator', name: 'Oven-Controlled Crystal Oscillator', via: 'disasm', from: 'Portable SATCOM Terminal' },
+    { key: 'hsdpb', name: 'High-Speed Digital Processor Board', via: 'disasm', from: 'Radar Signal Processor' },
+    { key: 'synthesis', name: 'Digital Synthesis Engine', via: 'disasm', from: 'Counter IED/Jammer Unit' },
+
+    { key: 'lqmb', name: 'Low-Quality Morphine Base', via: 'craft' },
+    { key: 'mqmb', name: 'Medium-Quality Morphine Base', via: 'craft' },
+    { key: 'hqmb', name: 'High-Quality Morphine Base', via: 'craft' },
+
+    { key: 'autoinjector', name: 'Empty Auto Injector', via: 'medbox' },
+
+    { key: 'opium', name: 'Opium Gum', via: 'loot' },
+    { key: 'gardenlime', name: 'Garden Lime', via: 'loot' },
+    { key: 'purifiedwater', name: 'Purified Water', via: 'loot' },
+    { key: 'citric', name: 'Citric Acid', via: 'loot' },
+    { key: 'sulfuric', name: 'Sulfuric Acid', via: 'loot' },
+    { key: 'chloroform', name: 'Chloroform', via: 'loot' },
+    { key: 'methanol', name: 'Methanol', via: 'loot' },
+    { key: 'hgh', name: 'Human Growth Hormone', via: 'loot' },
+
+    { key: 'ammonium', name: 'Ammonium Chloride', via: 'none' },
+    { key: 'methylparaben', name: 'Methylparaben', via: 'none' },
+    { key: 'saline', name: 'Saline', via: 'none' },
+    { key: 'aceticanhydride', name: 'Acetic Anhydride', via: 'none' },
+    { key: 'sodiumcarbonate', name: 'Sodium Carbonate', via: 'none' },
+    { key: 'ether', name: 'Ether', via: 'none' },
+    { key: 'hydrochloric', name: 'Hydrochloric Acid', via: 'none' },
+    { key: 'ethylalcohol', name: 'Ethyl Alcohol', via: 'none' },
+    { key: 'sodiumcitrate', name: 'Sodium Citrate', via: 'none' },
+    { key: 'edetate', name: 'Edetate Disodium', via: 'none' },
+    { key: 'aniline', name: 'Aniline', via: 'none' },
+    { key: 'methyleneblue', name: 'Methylene Blue', via: 'none' },
+    { key: 'glucose', name: 'Glucose', via: 'none' },
+    { key: 'bromopyridine', name: 'Bromopyridine', via: 'none' },
+    { key: 'theophylline', name: 'Theophylline', via: 'none' },
+    { key: 'vitaminb12', name: 'Vitamin B12', via: 'none' },
+    { key: 'ironsucrose', name: 'Iron Sucrose', via: 'none' },
+    { key: 'bonedensity', name: 'Bone Density Stimulant', via: 'none' }
   ];
 
   const SPOTS = [
@@ -1669,6 +1868,22 @@
       where: {
         de: 'Laut Wiki ohne festen Fundort. Dynamos kommen über Industriecontainer herein, eine andere Quelle nennt Wartungsregale und Mitarbeiterbereiche. Hier hilft nur Masse an durchsuchten Containern.',
         en: 'No fixed spawn according to the wiki. Dynamos arrive through industrial containers; another source points to maintenance shelves and employee areas. Volume of containers searched is what helps here.'
+      }
+    },
+    {
+      tag: 'disasm',
+      what: { de: 'Elektronik-Zutaten der Hacking-Tools', en: 'Electronics inputs for the hacking tools' },
+      where: {
+        de: 'Keine davon wird gefunden, alle fallen beim Zerlegen an. Die ergiebigsten Geräte und ihre Orte: UNLRA Field Terminal auf dem Tisch in der Hütte am Blue Lagoon, Counter IED/Jammer Unit im Containergebäude zwischen HQ und Armory in Northern Reach (ca. 171,152, unter dem Tarnnetz), IMSI Catcher im Kantinengebäude südlich der Schießstände in Hunter’s Paradise, Artillery Ballistic Calculator im Sawmill, ST1122 Storage Computer im Midnight Sapphire, Portable SATCOM Terminal in der Occupied Villa. Die vollständige Tabelle steht bei den Rezepten.',
+        en: 'None of these is found as loot; they all come out of disassembly. The most productive devices and their spots: UNLRA Field Terminal on the shack table at Blue Lagoon, Counter IED/Jammer Unit in the container building between HQ and armory at Northern Reach (around 171,152, under the camouflage netting), IMSI Catcher in the cafeteria building south of the shooting ranges at Hunter’s Paradise, Artillery Ballistic Calculator at the Sawmill, ST1122 Storage Computer at Midnight Sapphire, Portable SATCOM Terminal in the Occupied Villa. The full table sits with the recipes.'
+      }
+    },
+    {
+      tag: 'craft',
+      what: { de: 'Chemie und Medizin für die Laborrezepte', en: 'Chemicals and medical inputs for the lab recipes' },
+      where: {
+        de: 'Hier gibt es schlicht nichts Belastbares. Von 27 Zutaten führt das Wiki für acht nur „loose loot" ohne jeden Ort, für den Empty Auto Injector die Medical Box, und für die übrigen achtzehn überhaupt keine Angabe. Keine davon verkauft ein Händler. Das heißt im Ergebnis: mitnehmen was kommt, gezielt suchen funktioniert nicht.',
+        en: 'There is simply nothing solid here. Of 27 inputs the wiki gives eight only "loose loot" with no place at all, the Medical Box for the Empty Auto Injector, and nothing whatsoever for the remaining eighteen. No vendor sells any of them. Which in practice means: pick them up as you find them, hunting for them specifically does not work.'
       }
     },
     {
@@ -1741,6 +1956,10 @@
   const SPECIAL_BY_KEY = {};
   SPECIALS.forEach(sp => { SPECIAL_BY_KEY[sp.key] = sp; });
 
+  const ING_BY_NAME = {};
+  INGREDIENTS.forEach(ing => { ING_BY_NAME[ing.name] = ing; });
+  const TOTAL_INGREDIENTS = INGREDIENTS.length;
+
   const CAT_ORDER = ['struct', 'mech', 'chem', 'elec', 'tool'];
 
   const TOTAL_SPECIAL = SPECIALS.reduce((sum, s) => sum + s.need, 0);
@@ -1748,7 +1967,7 @@
   const TOTAL_RECIPES = CRAFTING.reduce((n, g) => n + g.items.length, 0);
 
   let currentScope = 'open';
-  let state = { have: {}, built: {}, special: {}, recipes: {} };
+  let state = { have: {}, built: {}, special: {}, recipes: {}, ingredients: {} };
 
   function $(id) { return document.getElementById(id); }
 
@@ -2052,12 +2271,21 @@
         const ins = document.createElement('div');
         ins.className = 'cost';
         rec.inputs.forEach(name => {
-          // Zutaten, die auch Baumaterial sind, verlinken auf die Einkaufsliste
-          const key = MAT_BY_NAME[name];
-          const chip = document.createElement(key ? 'a' : 'span');
+          // Baumaterial verlinkt in die Einkaufsliste, alles andere auf die
+          // Zutatenliste darunter
+          const matKey = MAT_BY_NAME[name];
+          const ing = ING_BY_NAME[name];
+          const chip = document.createElement('a');
           chip.className = 'chip';
-          if (key) chip.href = '#mat-' + key;
           chip.textContent = name;
+          if (matKey) {
+            chip.href = '#mat-' + matKey;
+          } else if (ing) {
+            chip.href = '#ing-' + ing.key;
+            chip.dataset.ing = ing.key;
+          } else {
+            chip.removeAttribute('href');
+          }
           ins.appendChild(chip);
         });
         bodyWrap.appendChild(ins);
@@ -2077,20 +2305,67 @@
     });
   }
 
+  function buildIngredients() {
+    const box = $('ingredients');
+    box.innerHTML = '';
+    INGREDIENTS.forEach(ing => {
+      const el = document.createElement('div');
+      el.className = 'ing via-' + ing.via;
+      el.id = 'ing-' + ing.key;
+      el.dataset.ing = ing.key;
+
+      const cid = 'ingcb-' + ing.key;
+      el.innerHTML =
+        '<input type="checkbox" id="' + cid + '">' +
+        '<div class="ing-body">' +
+          '<label for="' + cid + '"><strong></strong></label>' +
+          '<span class="ing-src"></span>' +
+        '</div>';
+      el.querySelector('strong').textContent = ing.name;
+
+      const src = el.querySelector('.ing-src');
+      if (ing.via === 'disasm') {
+        src.appendChild(document.createTextNode(t('viaDisasm') + ': '));
+        const link = document.createElement('a');
+        link.href = '#disasm-' + ing.from.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
+        link.textContent = ing.from;
+        src.appendChild(link);
+      } else if (ing.via === 'craft') {
+        src.textContent = t('viaCraft');
+      } else if (ing.via === 'medbox') {
+        src.textContent = t('viaMedbox');
+      } else if (ing.via === 'loot') {
+        src.textContent = t('viaLoot');
+      } else {
+        src.textContent = t('viaNone');
+      }
+
+      box.appendChild(el);
+    });
+  }
+
   function buildDisassembly() {
     const body = $('disasm');
     body.innerHTML = '';
-    DISASSEMBLY.forEach(([input, output, time]) => {
+    DISASSEMBLY.forEach(row => {
       const tr = document.createElement('tr');
+      tr.id = 'disasm-' + row.in.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase();
       const a = document.createElement('td');
-      a.textContent = input;
+      a.textContent = row.in;
       const b = document.createElement('td');
       b.className = 'mono';
-      b.textContent = output;
+      b.textContent = row.out;
       const c = document.createElement('td');
       c.className = 'mono';
-      c.textContent = time;
-      tr.append(a, b, c);
+      c.textContent = row.time;
+      const d = document.createElement('td');
+      if (row.where) {
+        d.textContent = row.where[currentLanguage];
+      } else {
+        d.className = 'unknown-cell';
+        d.textContent = t('noLocationShort');
+      }
+      tr.append(a, b, c, d);
       body.appendChild(tr);
     });
   }
@@ -2165,8 +2440,11 @@
     $('s6-h').textContent = t('s6h');
     $('s6-note').textContent = t('s6note');
     $('t-special-lbl').textContent = t('specialLbl').replace('{n}', TOTAL_SPECIAL);
+    $('ing-h').textContent = t('ingH');
+    $('ing-note').textContent = t('ingNote');
     $('dis-h').textContent = t('disH');
     $('dis-note').textContent = t('disNote');
+    $('th-where').textContent = t('thWhere');
     $('th-input').textContent = t('thInput');
     $('th-output').textContent = t('thOutput');
     $('th-time').textContent = t('thTime');
@@ -2256,6 +2534,21 @@
       row.classList.toggle('done', on);
     }));
     $('t-recipes').textContent = crafted;
+
+    let haveIng = 0;
+    INGREDIENTS.forEach(ing => {
+      const on = !!state.ingredients[ing.key];
+      if (on) haveIng++;
+      const el = document.querySelector('.ing[data-ing="' + ing.key + '"]');
+      if (el) {
+        el.querySelector('input').checked = on;
+        el.classList.toggle('done', on);
+      }
+      document.querySelectorAll('.chip[data-ing="' + ing.key + '"]').forEach(c => {
+        c.classList.toggle('have', on);
+      });
+    });
+    $('ing-prog').textContent = haveIng + '/' + TOTAL_INGREDIENTS;
   }
 
   // Namen enthalten Zeichen wie "%" und "-", die in Selektoren stören
@@ -2281,7 +2574,8 @@
         have: Object.assign({}, parsed.have || {}),
         built: Object.assign({}, parsed.built || {}),
         special: Object.assign({}, parsed.special || {}),
-        recipes: Object.assign({}, parsed.recipes || {})
+        recipes: Object.assign({}, parsed.recipes || {}),
+        ingredients: Object.assign({}, parsed.ingredients || {})
       };
       // Stände aus der Vorversion kannten nur Stationen ohne Stufe.
       // "storage" hieß damals die Kiste im Workshop.
@@ -2292,13 +2586,13 @@
         delete state.built[k];
       });
     } catch (e) {
-      state = { have: {}, built: {}, special: {}, recipes: {} };
+      state = { have: {}, built: {}, special: {}, recipes: {}, ingredients: {} };
     }
   }
 
   function resetData() {
     if (confirm(t('resetConfirm'))) {
-      state = { have: {}, built: {}, special: {}, recipes: {} };
+      state = { have: {}, built: {}, special: {}, recipes: {}, ingredients: {} };
       try { localStorage.removeItem('gzw-hideout-data'); } catch (e) {}
       buildMats();
       updateView();
@@ -2334,6 +2628,7 @@
     buildMats();
     buildRooms();
     buildCrafting();
+    buildIngredients();
     buildDisassembly();
     buildSpecials();
     buildRoutes();
@@ -2387,6 +2682,15 @@
     if (cb.checked) state.built[k] = true; else delete state.built[k];
     // Die Ansicht "Noch offen" hängt direkt an den Häkchen
     if (currentScope === 'open') buildMats();
+    updateView();
+    saveData();
+  });
+
+  $('ingredients').addEventListener('change', ev => {
+    const cb = ev.target.closest('input[type="checkbox"]');
+    if (!cb) return;
+    const k = cb.closest('.ing').dataset.ing;
+    if (cb.checked) state.ingredients[k] = true; else delete state.ingredients[k];
     updateView();
     saveData();
   });
