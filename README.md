@@ -15,8 +15,8 @@ An interactive checklist for the materials you need to build out your Hideout in
 - 🔗 **Everything cross-linked** - a material on a station or in a recipe jumps to its entry in the shopping list, switching the view if needed
 - ➕ **Counters** - track how many of each material you already have
 - ✅ **15 stations, 36 upgrade levels** - every level individually tickable, with per-station progress
-- 🧪 **22 crafting recipes** - tick each ingredient right on the recipe; a recipe marks itself ready once all of its inputs are ticked
-- 🧫 **44 ingredients with sources** - every recipe input, each saying where it comes from, sharing its state with the recipes that use it
+- 🧪 **22 crafting recipes** - each one shows how many times you can build it from what you hold; clicking an ingredient books one in
+- 🧮 **Ingredient inventory** - 44 inputs with a stock count each, every one saying where it comes from
 - ♻️ **13 disassembly recipes** - which military electronics yield which components, **and where to find each device**
 - 🧭 **Page navigation** - sticky jump links that follow where you are
 - 🟢 **Live coverage** - a level's material turns green once you have enough of it

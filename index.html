@@ -734,7 +734,6 @@
       color: var(--ok);
     }
 
-    button.chip.have::before { content: "\2713\00a0"; }
 
     .rc-ready {
       font-family: var(--font-mono);
@@ -801,9 +800,9 @@
 
     .ing {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: 1fr auto;
       gap: 3px 10px;
-      align-items: start;
+      align-items: center;
       background: var(--surface);
       border: 1px solid var(--line);
       border-left: 3px solid var(--line);
@@ -817,12 +816,35 @@
     .ing.via-disasm.done { border-left-color: var(--ok); }
     .ing.via-none .ing-src { color: var(--warn); }
 
-    .ing input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--accent);
-      cursor: pointer;
+    .ing .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ing .cnt {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      min-width: 2.2em;
+      text-align: center;
+    }
+
+    .ing button[data-step] {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .chip-n {
+      margin-left: 6px;
+      padding-left: 6px;
+      border-left: 1px solid currentColor;
+      font-variant-numeric: tabular-nums;
     }
 
     .ing-body {
@@ -1143,7 +1165,7 @@
       scopeL2: 'Stufe 2',
       scopeL3: 'Stufe 3',
       scopeAll: 'Alles',
-      recipesLbl: 'von {n} Rezepten bereit',
+      recipesLbl: 'von {n} Rezepten baubar',
       partsWord: 'Teile',
       rareWord: 'selten · Fundort',
       noSpawn: 'selten · kein Fundort bekannt',
@@ -1160,13 +1182,15 @@
       s3h: 'Rezepte',
       s3note: 'Was die Stationen herstellen. Rezepte schalten sich automatisch frei, sobald der Raum genug Kapazitätspunkte liefert — es gibt keinen Rezeptkauf. Die Punkte stammen aus den Stufen, die du oben gebaut hast.',
       ingH: 'Zutaten',
-      ingNote: 'Alles, was die Rezepte verbrauchen, zum Abhaken. Die Elektronik-Zutaten fallen beim Zerlegen an — der Link führt zum Gerät und damit zu seinem Fundort. Bei Chemie und Medizin sieht es dünn aus: Das Wiki nennt für acht nur „loose loot" ohne Ort und für achtzehn gar nichts. Die fallen offenbar beim normalen Looten an, gezielt suchen lohnt nicht.',
+      ingNote: 'Dein Bestand an Zutaten. Die Stückzahl zählt hoch, woraus sich am Rezept ergibt, wie oft du es bauen kannst — jedes braucht von jeder Zutat genau eine Einheit. Am Rezept selbst bucht ein Klick auf die Zutat eine dazu; abziehen geht nur hier, damit ein Fehlklick keinen Bestand löscht. Die Elektronik-Zutaten fallen beim Zerlegen an, der Link führt zum Gerät und damit zu seinem Fundort. Bei Chemie und Medizin sieht es dünn aus: Das Wiki nennt für acht nur „loose loot" ohne Ort und für achtzehn gar nichts.',
       disH: 'Disassembly',
       disNote: 'Militärelektronik im Hideout zerlegen. Liefert genau die Bauteile, die die Hacking-Tools brauchen, und läuft weiter, während du offline bist. Die Ausbeute landet im Lager der Electronics Workshop.',
       viaDisasm: 'Aus Disassembly',
       viaBuild: 'Zugleich Baumaterial —',
       toShoppingList: 'in der Einkaufsliste',
       readyWord: 'bereit',
+      craftable: '{n}× baubar',
+      addOne: 'Eine dazubuchen',
       viaCraft: 'Wird selbst hergestellt — siehe Morphin-Kette oben',
       viaMedbox: 'Medical Box',
       viaLoot: 'Loose loot, kein Ort dokumentiert',
@@ -1214,7 +1238,7 @@
       scopeL2: 'Level 2',
       scopeL3: 'Level 3',
       scopeAll: 'Everything',
-      recipesLbl: 'of {n} recipes ready',
+      recipesLbl: 'of {n} recipes craftable',
       partsWord: 'parts',
       rareWord: 'rare · where to find',
       noSpawn: 'rare · no known location',
@@ -1231,13 +1255,15 @@
       s3h: 'Recipes',
       s3note: 'What the stations produce. Recipes unlock automatically once the room supplies enough capability points — there is no recipe to buy. Those points come from the levels you built above.',
       ingH: 'Ingredients',
-      ingNote: 'Everything the recipes consume, ready to tick off. The electronics ingredients come out of disassembly — the link takes you to the device and with it to where it spawns. Chemicals and medical inputs look thin: the wiki gives eight of them only "loose loot" with no place, and eighteen nothing at all. They evidently turn up through ordinary looting, so hunting for them specifically is not worth it.',
+      ingNote: 'Your stock of ingredients. The count drives how often a recipe can be built, shown on the recipe itself — each one needs exactly one unit of every input. On a recipe, clicking an ingredient adds one; taking one away only works here, so a misclick cannot wipe a count. The electronics ingredients come out of disassembly, and the link takes you to the device and with it to where it spawns. Chemicals and medical inputs look thin: the wiki gives eight of them only "loose loot" with no place, and eighteen nothing at all.',
       disH: 'Disassembly',
       disNote: 'Break down military electronics in the hideout. It yields exactly the components the hacking tools need and keeps running while you are offline. The output lands in the Electronics Workshop storage.',
       viaDisasm: 'From disassembly',
       viaBuild: 'Also a building material —',
       toShoppingList: 'in the shopping list',
       readyWord: 'ready',
+      craftable: '{n}x craftable',
+      addOne: 'Add one',
       viaCraft: 'Crafted yourself — see the morphine chain above',
       viaMedbox: 'Medical Box',
       viaLoot: 'Loose loot, no location documented',
@@ -2260,11 +2286,15 @@
           const ing = ING_BY_NAME[name];
           const chip = document.createElement(ing ? 'button' : 'span');
           chip.className = 'chip' + (ing ? ' chip-tick' : '');
-          chip.textContent = name;
+          chip.appendChild(document.createTextNode(name));
           if (ing) {
             chip.type = 'button';
             chip.dataset.ing = ing.key;
-            chip.setAttribute('aria-pressed', 'false');
+            chip.title = t('addOne');
+            const stock = document.createElement('b');
+            stock.className = 'chip-n';
+            stock.textContent = '0';
+            chip.appendChild(stock);
           }
           ins.appendChild(chip);
         });
@@ -2294,13 +2324,16 @@
       el.id = 'ing-' + ing.key;
       el.dataset.ing = ing.key;
 
-      const cid = 'ingcb-' + ing.key;
       el.innerHTML =
-        '<input type="checkbox" id="' + cid + '">' +
         '<div class="ing-body">' +
-          '<label for="' + cid + '"><strong></strong></label>' +
+          '<strong></strong>' +
           '<span class="ing-src"></span>' +
-        '</div>';
+        '</div>' +
+        '<span class="ctrl">' +
+          '<button type="button" data-step="-1" aria-label="-">&minus;</button>' +
+          '<span class="cnt"></span>' +
+          '<button type="button" data-step="1" aria-label="+">+</button>' +
+        '</span>';
       el.querySelector('strong').textContent = ing.name;
 
       const src = el.querySelector('.ing-src');
@@ -2501,32 +2534,36 @@
     $('t-bar').style.width = scopeTotal ? Math.round((parts / scopeTotal) * 100) + '%' : '100%';
     $('t-parts-lbl').textContent = t('partsLbl').replace('{n}', scopeTotal);
 
-    // Ein Rezept gilt als bereit, sobald alle seine Zutaten abgehakt sind —
-    // das wird abgeleitet, nicht separat gepflegt.
-    let crafted = 0;
+    // Jedes Rezept braucht von jeder Zutat genau eine Einheit. Wie oft es
+    // sich bauen lässt, ist damit der kleinste Bestand über alle Zutaten.
+    let craftable = 0;
     CRAFTING.forEach(g => g.items.forEach(rec => {
-      const fertig = rec.inputs.every(n => {
+      const moeglich = rec.inputs.reduce((min, n) => {
         const ing = ING_BY_NAME[n];
-        return ing ? !!state.ingredients[ing.key] : false;
-      });
-      if (fertig) crafted++;
+        return Math.min(min, ing ? (state.ingredients[ing.key] || 0) : 0);
+      }, Infinity);
+      if (moeglich > 0) craftable++;
       const row = document.querySelector('.recipe[data-recipe="' + cssEscape(rec.name) + '"]');
-      if (row) row.classList.toggle('done', fertig);
+      if (!row) return;
+      row.classList.toggle('done', moeglich > 0);
+      row.querySelector('.rc-ready').textContent = t('craftable').replace('{n}', moeglich);
     }));
-    $('t-recipes').textContent = crafted;
+    $('t-recipes').textContent = craftable;
 
     let haveIng = 0;
     INGREDIENTS.forEach(ing => {
-      const on = !!state.ingredients[ing.key];
-      if (on) haveIng++;
+      const n = state.ingredients[ing.key] || 0;
+      if (n > 0) haveIng++;
       const el = document.querySelector('.ing[data-ing="' + ing.key + '"]');
       if (el) {
-        el.querySelector('input').checked = on;
-        el.classList.toggle('done', on);
+        el.querySelector('.cnt').textContent = n;
+        el.classList.toggle('done', n > 0);
+        el.querySelector('[data-step="-1"]').disabled = n === 0;
       }
       document.querySelectorAll('.chip[data-ing="' + ing.key + '"]').forEach(c => {
-        c.classList.toggle('have', on);
-        if (c.tagName === 'BUTTON') c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        c.classList.toggle('have', n > 0);
+        const stock = c.querySelector('.chip-n');
+        if (stock) stock.textContent = n;
       });
     });
     $('ing-prog').textContent = haveIng + '/' + TOTAL_INGREDIENTS;
@@ -2558,9 +2595,15 @@
         recipes: Object.assign({}, parsed.recipes || {}),
         ingredients: Object.assign({}, parsed.ingredients || {})
       };
+      // Zutaten waren erst Haken, jetzt Bestände: true wird zu einem Stück.
+      let migriertZutaten = false;
+      Object.entries(state.ingredients).forEach(([k, v]) => {
+        if (v === true) { state.ingredients[k] = 1; migriertZutaten = true; }
+      });
+
       // Früher hatten die seltenen Teile eigene Zähler in einem eigenen
       // Abschnitt. Deren Stand wandert in die normalen Materialzähler.
-      let migriert = Object.keys(state.special).length > 0;
+      let migriert = Object.keys(state.special).length > 0 || migriertZutaten;
       Object.entries(state.special).forEach(([k, n]) => {
         if (MAT[k]) state.have[k] = Math.max(state.have[k] || 0, n);
       });
@@ -2677,23 +2720,29 @@
     saveData();
   });
 
-  $('ingredients').addEventListener('change', ev => {
-    const cb = ev.target.closest('input[type="checkbox"]');
-    if (!cb) return;
-    const k = cb.closest('.ing').dataset.ing;
-    if (cb.checked) state.ingredients[k] = true; else delete state.ingredients[k];
-    updateView();
-    saveData();
+  // Inventar: Bestand je Zutat hoch- und runterzählen
+  $('ingredients').addEventListener('click', ev => {
+    const btn = ev.target.closest('button[data-step]');
+    if (!btn) return;
+    const k = btn.closest('.ing').dataset.ing;
+    setStock(k, (state.ingredients[k] || 0) + Number(btn.dataset.step));
   });
 
-  // Zutat direkt im Rezept abhaken
+  function setStock(k, n) {
+    const next = Math.max(0, Math.min(999, n));
+    if (next === (state.ingredients[k] || 0)) return;
+    if (next === 0) delete state.ingredients[k]; else state.ingredients[k] = next;
+    updateView();
+    saveData();
+  }
+
+  // Am Rezept eine Zutat dazubuchen. Absichtlich nur nach oben — das
+  // Abziehen gehört ins Inventar, damit ein Fehlklick keinen Bestand löscht.
   $('crafting').addEventListener('click', ev => {
     const chip = ev.target.closest('.chip-tick');
     if (!chip) return;
     const k = chip.dataset.ing;
-    if (state.ingredients[k]) delete state.ingredients[k]; else state.ingredients[k] = true;
-    updateView();
-    saveData();
+    setStock(k, (state.ingredients[k] || 0) + 1);
   });
 
   // Ein angesprungenes Material kurz hervorheben, sonst findet man es nicht
