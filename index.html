@@ -431,11 +431,43 @@
     .mat.rare { border-left-color: var(--accent); border-left-width: 3px; }
     .mat.rare.done { border-left-color: var(--ok); }
 
-    .rare-link {
+    .rare-toggle {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--accent);
-      text-decoration: none;
+      background: none;
+      border: 0;
       border-bottom: 1px dotted currentColor;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
     }
+
+    .rare-toggle:hover { color: var(--fg); }
+    .rare-toggle[aria-expanded="true"]::after { content: " \25B2"; }
+    .rare-toggle[aria-expanded="false"]::after { content: " \25BC"; }
+
+    .mat-detail {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+    }
+
+    .md-used {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .md-where { font-size: 0.82rem; color: var(--muted); }
+    .md-where.unknown { color: var(--warn); }
 
     a.chip {
       text-decoration: none;
@@ -1077,20 +1109,13 @@
     </div>
     <div class="scope" id="scope">
       <button type="button" data-scope="open"></button>
+      <button type="button" data-scope="rare"></button>
       <button type="button" data-scope="l1"></button>
       <button type="button" data-scope="l2"></button>
       <button type="button" data-scope="l3"></button>
       <button type="button" data-scope="all"></button>
     </div>
     <div class="mats" id="mats"></div>
-  </section>
-
-  <section id="spezial">
-    <div class="sec-head">
-      <h2 id="s5-h"></h2>
-      <p class="note" id="s5-note"></p>
-    </div>
-    <div class="specials" id="specials"></div>
   </section>
 
   <section id="stationen">
@@ -1167,8 +1192,10 @@
       partsLbl: 'von {n} Teilen',
       stationsLbl: 'von {n} Ausbaustufen',
       specialLbl: 'von {n} Spezialteilen',
-      nav: ['Material', 'Spezialteile', 'Stationen', 'Rezepte', 'Loot-Routen', 'Fundorte'],
+      nav: ['Material', 'Stationen', 'Rezepte', 'Loot-Routen', 'Fundorte'],
       scopeOpen: 'Noch offen',
+      scopeRare: 'Nur seltene',
+      usedBy: 'Gebraucht für',
       scopeL1: 'Stufe 1',
       scopeL2: 'Stufe 2',
       scopeL3: 'Stufe 3',
@@ -1233,8 +1260,10 @@
       partsLbl: 'of {n} parts',
       stationsLbl: 'of {n} upgrade levels',
       specialLbl: 'of {n} special parts',
-      nav: ['Materials', 'Special parts', 'Stations', 'Recipes', 'Loot routes', 'Spawns'],
+      nav: ['Materials', 'Stations', 'Recipes', 'Loot routes', 'Spawns'],
       scopeOpen: 'Still open',
+      scopeRare: 'Rare only',
+      usedBy: 'Needed for',
       scopeL1: 'Level 1',
       scopeL2: 'Level 2',
       scopeL3: 'Level 3',
@@ -1927,7 +1956,7 @@
     });
   }));
 
-  const SCOPES = ['open', 'l1', 'l2', 'l3', 'all'];
+  const SCOPES = ['open', 'rare', 'l1', 'l2', 'l3', 'all'];
   const TOTAL_PARTS = {};
   ['l1', 'l2', 'l3', 'all'].forEach(s => {
     TOTAL_PARTS[s] = Object.values(NEED[s]).reduce((a, b) => a + b, 0);
@@ -1945,7 +1974,13 @@
   }
 
   function scopeNeed() {
-    return currentScope === 'open' ? openNeed() : NEED[currentScope];
+    if (currentScope === 'open') return openNeed();
+    if (currentScope === 'rare') {
+      const map = {};
+      RARE_KEYS.forEach(k => { if (NEED.all[k]) map[k] = NEED.all[k]; });
+      return map;
+    }
+    return NEED[currentScope];
   }
 
   // Lookup vom Anzeigenamen auf den Materialschlüssel, damit Rezeptzutaten
@@ -1955,6 +1990,19 @@
 
   const SPECIAL_BY_KEY = {};
   SPECIALS.forEach(sp => { SPECIAL_BY_KEY[sp.key] = sp; });
+  const RARE_KEYS = SPECIALS.map(sp => sp.key).filter(k => MAT[k]);
+
+  // Wer ein Material verbraucht, wird aus den Stationsdaten erzeugt statt
+  // von Hand gepflegt — sonst driften die beiden Angaben auseinander.
+  const USED_BY = {};
+  const ROMAN = ['', 'I', 'II', 'III'];
+  ROOMS.forEach(room => room.stations.forEach(st => {
+    st.levels.forEach(lv => {
+      Object.entries(lv.cost).forEach(([m, q]) => {
+        (USED_BY[m] = USED_BY[m] || []).push(st.name + ' ' + (ROMAN[lv.lvl] || lv.lvl) + ' ×' + q);
+      });
+    });
+  }));
 
   const ING_BY_NAME = {};
   INGREDIENTS.forEach(ing => { ING_BY_NAME[ing.name] = ing; });
@@ -1962,7 +2010,7 @@
 
   const CAT_ORDER = ['struct', 'mech', 'chem', 'elec', 'tool'];
 
-  const TOTAL_SPECIAL = SPECIALS.reduce((sum, s) => sum + s.need, 0);
+  const TOTAL_SPECIAL = RARE_KEYS.reduce((sum, k) => sum + (NEED.all[k] || 0), 0);
   const TOTAL_LEVELS = ALL_LEVELS.length;
   const TOTAL_RECIPES = CRAFTING.reduce((n, g) => n + g.items.length, 0);
 
@@ -2035,12 +2083,30 @@
 
     const cat = el.querySelector('.cat');
     if (sp) {
-      // Seltenes Teil: Kürzestfassung des Fundorts, verlinkt auf den Eintrag
-      const link = document.createElement('a');
-      link.href = '#sp-' + k;
-      link.className = 'rare-link';
-      link.textContent = sp.unknown ? t('noSpawn') : t('rareWord');
-      cat.appendChild(link);
+      // Seltenes Teil: Detail klappt in der Karte auf, statt wegzuspringen
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rare-toggle';
+      btn.dataset.detail = k;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = sp.unknown ? t('noSpawn') : t('rareWord');
+      cat.appendChild(btn);
+
+      const detail = document.createElement('div');
+      detail.className = 'mat-detail';
+      detail.hidden = true;
+
+      const used = document.createElement('span');
+      used.className = 'md-used';
+      used.textContent = t('usedBy') + ': ' + (USED_BY[k] || []).join(' · ');
+      detail.appendChild(used);
+
+      const where = document.createElement('span');
+      where.className = 'md-where' + (sp.unknown ? ' unknown' : '');
+      where.textContent = sp.unknown ? t('noLocation') : sp.spot[currentLanguage];
+      detail.appendChild(where);
+
+      el.appendChild(detail);
     } else {
       cat.textContent = t('cats')[MAT[k].cat];
     }
@@ -2126,41 +2192,6 @@
     });
   }
 
-  function buildSpecials() {
-    const box = $('specials');
-    box.innerHTML = '';
-    SPECIALS.forEach(sp => {
-      const el = document.createElement('div');
-      el.className = 'special';
-      el.id = 'sp-' + sp.key;
-      el.dataset.special = sp.key;
-      el.innerHTML =
-        '<span class="nm"></span>' +
-        '<span class="uses"></span>' +
-        '<span class="spot"></span>' +
-        '<span class="ctrl">' +
-          '<button type="button" data-step="-1" aria-label="-">&minus;</button>' +
-          '<span class="cnt"></span>' +
-          '<button type="button" data-step="1" aria-label="+">+</button>' +
-        '</span>';
-
-      const nm = el.querySelector('.nm');
-      nm.textContent = sp.name;
-      if (sp.lvl1) {
-        const badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = t('alsoLvl1');
-        nm.appendChild(badge);
-      }
-
-      el.querySelector('.uses').textContent = t('specialsFor') + ': ' + sp.uses;
-      el.querySelector('.spot').textContent = sp.unknown ? t('noLocation') : sp.spot[currentLanguage];
-      if (sp.unknown) el.classList.add('unknown');
-
-      box.appendChild(el);
-    });
-  }
-
   function buildRoutes() {
     const box = $('routes');
     box.innerHTML = '';
@@ -2191,7 +2222,7 @@
   }
 
   // Sprungnavigation. Der aktive Eintrag wird beim Scrollen mitgeführt.
-  const NAV_IDS = ['material', 'spezial', 'stationen', 'rezepte', 'routen', 'fundorte'];
+  const NAV_IDS = ['material', 'stationen', 'rezepte', 'routen', 'fundorte'];
 
   function buildNav() {
     const box = $('pagenav');
@@ -2435,8 +2466,6 @@
     $('s3-note').textContent = t('s3note');
     $('s4-h').textContent = t('s4h');
     $('s4-note').textContent = t('s4note');
-    $('s5-h').textContent = t('s5h');
-    $('s5-note').textContent = t('s5note');
     $('s6-h').textContent = t('s6h');
     $('s6-note').textContent = t('s6note');
     $('t-special-lbl').textContent = t('specialLbl').replace('{n}', TOTAL_SPECIAL);
@@ -2505,17 +2534,10 @@
       }
     }));
 
+    // Die seltenen Teile zählen jetzt über dieselben Zähler wie alles andere
     let specialParts = 0;
-    SPECIALS.forEach(sp => {
-      const have = Math.min(state.special[sp.key] || 0, sp.need);
-      specialParts += have;
-      const el = document.querySelector('.special[data-special="' + sp.key + '"]');
-      if (!el) return;
-      el.querySelector('.cnt').innerHTML = have + '<span class="of">/' + sp.need + '</span>';
-      el.classList.toggle('done', have >= sp.need);
-      el.classList.toggle('part', have > 0 && have < sp.need);
-      el.querySelector('[data-step="-1"]').disabled = have === 0;
-      el.querySelector('[data-step="1"]').disabled = have >= sp.need;
+    RARE_KEYS.forEach(k => {
+      specialParts += Math.min(state.have[k] || 0, NEED.all[k] || 0);
     });
 
     $('t-parts').textContent = parts;
@@ -2577,6 +2599,13 @@
         recipes: Object.assign({}, parsed.recipes || {}),
         ingredients: Object.assign({}, parsed.ingredients || {})
       };
+      // Früher hatten die seltenen Teile eigene Zähler in einem eigenen
+      // Abschnitt. Deren Stand wandert in die normalen Materialzähler.
+      Object.entries(state.special).forEach(([k, n]) => {
+        if (MAT[k]) state.have[k] = Math.max(state.have[k] || 0, n);
+      });
+      state.special = {};
+
       // Stände aus der Vorversion kannten nur Stationen ohne Stufe.
       // "storage" hieß damals die Kiste im Workshop.
       Object.keys(state.built).forEach(k => {
@@ -2630,7 +2659,6 @@
     buildCrafting();
     buildIngredients();
     buildDisassembly();
-    buildSpecials();
     buildRoutes();
     buildSpots();
     buildSources();
@@ -2652,16 +2680,14 @@
     saveData();
   });
 
-  $('specials').addEventListener('click', ev => {
-    const btn = ev.target.closest('button[data-step]');
+  // Detail eines seltenen Teils in der Karte auf- und zuklappen
+  $('mats').addEventListener('click', ev => {
+    const btn = ev.target.closest('button[data-detail]');
     if (!btn) return;
-    const k = btn.closest('.special').dataset.special;
-    const sp = SPECIALS.find(s => s.key === k);
-    const next = Math.max(0, Math.min(sp.need, (state.special[k] || 0) + Number(btn.dataset.step)));
-    if (next === (state.special[k] || 0)) return;
-    if (next === 0) delete state.special[k]; else state.special[k] = next;
-    updateView();
-    saveData();
+    const detail = btn.closest('.mat').querySelector('.mat-detail');
+    const open = detail.hidden;
+    detail.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
   $('scope').addEventListener('click', ev => {

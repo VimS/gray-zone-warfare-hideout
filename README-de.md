@@ -9,8 +9,9 @@ Eine interaktive Checkliste für die Materialien, die du zum Ausbau deines Hideo
 ## ✨ Features
 
 - 🎯 **Einkaufsliste, die deinem Fortschritt folgt** - „Noch offen" zeigt nur, was die *nicht* abgehakten Stufen brauchen; die Liste schrumpft beim Bauen
-- 🧱 **Fünf Ansichten** - noch offen, Stufe 1, Stufe 2, Stufe 3 oder Komplettausbau (331 Teile, 46 Materialien, 340.000 $)
-- 🗂️ **Nach Materialart gruppiert** - Bau, Mechanik, Chemie, Elektronik, Werkzeug, seltene Teile je Gruppe oben und auf ihren Fundort verlinkt
+- 🧱 **Sechs Ansichten** - noch offen, nur seltene, Stufe 1, Stufe 2, Stufe 3 oder Komplettausbau (331 Teile, 46 Materialien, 340.000 $)
+- 🗂️ **Nach Materialart gruppiert** - Bau, Mechanik, Chemie, Elektronik, Werkzeug, seltene Teile je Gruppe oben
+- 💎 **Seltene Teile bringen ihr Detail mit** - ein Klick auf die Karte klappt auf, welche Ausbaustufen sie verbrauchen und wo sie spawnen, an Ort und Stelle
 - 🔗 **Alles untereinander verlinkt** - ein Material an einer Station oder in einem Rezept springt zu seinem Eintrag in der Einkaufsliste, bei Bedarf mit Ansichtswechsel
 - ➕ **Zähler** - festhalten, wie viel du von jedem Material schon hast
 - ✅ **15 Stationen, 36 Ausbaustufen** - jede Stufe einzeln abhakbar, mit Fortschritt je Station

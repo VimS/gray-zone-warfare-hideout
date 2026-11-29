@@ -9,8 +9,9 @@ An interactive checklist for the materials you need to build out your Hideout in
 ## ✨ Features
 
 - 🎯 **Shopping list that follows your progress** - "Still open" lists only what the levels you have *not* ticked still need, so the list shrinks as you build
-- 🧱 **Five views** - still open, level 1, level 2, level 3, or the full build-out (331 parts, 46 materials, $340,000)
-- 🗂️ **Grouped by material type** - structural, mechanical, chemical, electronic, tools, with rare parts sorted to the top of each group and linked to where they spawn
+- 🧱 **Six views** - still open, rare only, level 1, level 2, level 3, or the full build-out (331 parts, 46 materials, $340,000)
+- 🗂️ **Grouped by material type** - structural, mechanical, chemical, electronic, tools, with rare parts sorted to the top of each group
+- 💎 **Rare parts carry their own detail** - one click on a card unfolds which station levels consume it and where it spawns, in place, without leaving the list
 - 🔗 **Everything cross-linked** - a material on a station or in a recipe jumps to its entry in the shopping list, switching the view if needed
 - ➕ **Counters** - track how many of each material you already have
 - ✅ **15 stations, 36 upgrade levels** - every level individually tickable, with per-station progress
